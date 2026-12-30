@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLAYERS | XboxHomebrew.store</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="Records, achievements and friends in the online games on XboxHomebrew.store">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cyan:#00f7ff;--magenta:#ff00ea;--green:#00ff41;--amber:#ffaa00;--dark:#0a0015;--card-bg:rgba(0,0,0,0.75)}
+body{font-family:'Orbitron',sans-serif;background:radial-gradient(ellipse at 50% 0%,#1a002e 0%,#000 70%);background-color:#000;color:#fff;min-height:100vh;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.025) 0px,rgba(255,255,255,.025) 1px,transparent 1px,transparent 3px);z-index:9999}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(0,247,255,.2);background:rgba(0,0,0,.6);backdrop-filter:blur(8px);position:sticky;top:0;z-index:100;gap:16px;flex-wrap:wrap}
+.logo-link{text-decoration:none;display:flex;align-items:center;gap:14px}
+.logo-mark{display:block;height:42px;width:auto;filter:drop-shadow(0 0 7px rgba(255,0,234,.45))}
+.logo-text{font-size:1.1rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+nav a{color:var(--cyan);text-decoration:none;font-size:.7rem;letter-spacing:2px;margin-left:28px;transition:color .2s,text-shadow .2s}
+nav a:hover{color:var(--magenta);text-shadow:0 0 10px var(--magenta)}
+nav a.active{color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
+.hero{text-align:center;padding:48px 20px 24px}
+.hero h1{font-size:2.6rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-family:'Share Tech Mono',monospace;color:rgba(0,247,255,.6);font-size:.8rem;letter-spacing:2px;margin-top:10px;line-height:1.6}
+.controls{display:flex;gap:12px;padding:0 40px 18px;flex-wrap:wrap}
+.controls input,.controls select{background:rgba(0,0,0,.7);border:1px solid rgba(0,247,255,.35);color:#fff;padding:11px 14px;font-family:'Share Tech Mono',monospace;font-size:.8rem;outline:none}
+.controls select option{background:#0a0015}
+.btn{font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:2px;padding:10px 16px;border:1px solid var(--cyan);color:var(--cyan);background:transparent;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:disabled{opacity:.3;cursor:default}
+.btn-dl{border-color:var(--green);color:var(--green)}
+.label{font-size:.6rem;letter-spacing:3px;color:rgba(0,247,255,.5);margin:14px 0 6px}
+.empty{text-align:center;padding:60px 20px;font-family:'Share Tech Mono',monospace;color:rgba(0,247,255,.35);font-size:.8rem;grid-column:1/-1}
+@media (max-width:700px){
+  header{padding:14px 16px}
+  nav a{margin-left:14px;font-size:.6rem}
+  .controls{padding-left:16px;padding-right:16px}
+  .hero h1{font-size:1.7rem}
+}
+[hidden]{display:none!important}
+main{max-width:640px;margin:0 auto;padding:0 16px 60px}
+.box{background:var(--card-bg);border:1px solid rgba(0,247,255,.15);padding:20px;margin-bottom:16px}
+.box input{width:100%;background:rgba(0,0,0,.7);border:1px solid rgba(0,247,255,.35);color:#fff;padding:11px 14px;font-family:'Share Tech Mono',monospace;font-size:.85rem;outline:none;margin-bottom:10px}
+.box input:focus{border-color:var(--cyan)}
+.say{font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--amber);margin-top:10px}
+.small,small{font-family:'Share Tech Mono',monospace;font-size:.72rem;line-height:1.6;color:rgba(255,255,255,.55);margin:8px 0}
+.two{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-family:'Share Tech Mono',monospace;font-size:.85rem;overflow-wrap:anywhere}
+.small a{color:var(--cyan)}
+.warn{color:var(--amber);font-weight:400}
+nav{line-height:2}
+.ok{color:var(--green)}
+main{max-width:1000px}
+.box form{display:flex;gap:8px;flex-wrap:wrap}
+.box form input{flex:1;min-width:180px;width:auto;margin:0}
+.box form .say{flex-basis:100%;margin:0}
+.controls{padding:0 0 12px}
+.controls select{flex:1;min-width:150px}
+a.btn:hover,.btn:hover:not(:disabled){box-shadow:0 0 12px rgba(0,247,255,.35)}
+.line a{color:var(--cyan);text-decoration:none}
+.line a:hover{color:var(--magenta)}
+.line .rank{color:rgba(0,247,255,.5);margin-right:10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2);margin-right:10px}
+.dot.on{background:var(--green);box-shadow:0 0 8px var(--green)}
+.num{color:var(--green);white-space:nowrap}
+.tick input{width:auto!important;margin:0 8px 0 0!important;vertical-align:middle}
+.tick{display:block;font-family:'Share Tech Mono',monospace;font-size:.78rem;padding:6px 0;cursor:pointer}
+/* Gamerscore */
+.gs{white-space:nowrap;color:#fff}
+.gs::before{content:"G";display:inline-block;width:1.45em;height:1.45em;line-height:1.45em;border-radius:50%;background:var(--green);color:#000;font:900 .72em/1.45em 'Orbitron',sans-serif;text-align:center;margin-right:.45em;vertical-align:.08em}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs a{margin:0;flex:1;min-width:112px;text-align:center;padding:12px 8px;font-size:.62rem;letter-spacing:1px;color:var(--cyan);text-decoration:none;border:1px solid rgba(0,247,255,.25);background:rgba(0,0,0,.5);white-space:nowrap}
+.tabs a:hover{border-color:var(--cyan)}
+.tabs a.active{background:var(--cyan);color:#000;box-shadow:0 0 14px rgba(0,247,255,.4)}
+.tabs b,.count{display:inline-block;padding:1px 6px;margin-left:6px;border-radius:9px;background:var(--magenta);color:#000;font:900 .58rem 'Orbitron',sans-serif}
+:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+/* people */
+.face{flex:none;width:40px;height:40px;line-height:38px;text-align:center;font-weight:900;font-size:.95rem;color:#fff;border:1px solid rgba(255,255,255,.35);position:relative}
+.face i{position:absolute;right:-5px;bottom:-5px;margin:0;border:2px solid #000;width:13px;height:13px}
+.face i:not(.on){background:#555}
+.who{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.who>span{min-width:0}
+.person{flex-wrap:wrap}
+/* achievements */
+.bar{height:6px;background:rgba(255,255,255,.12);margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--magenta))}
+.gameHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:4px}
+.gameHead h2{font-size:1rem;letter-spacing:1px}
+.awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin:14px 0 6px}
+.award{display:flex;gap:12px;border:1px solid rgba(255,255,255,.12);padding:12px;font-size:.72rem;background:rgba(255,255,255,.02)}
+.award img{width:60px;height:60px;flex:none;filter:grayscale(1) brightness(.55);object-fit:cover}
+.award.has{border-color:rgba(255,170,0,.7);background:rgba(255,170,0,.06)}
+.award.has img,.award.plain img{filter:none}
+.award div{flex:1;min-width:0}
+.award b{color:rgba(255,255,255,.75);line-height:1.5}
+.award.has b{color:var(--amber)}
+.award small{display:block;margin:3px 0 0}
+.award .edit{font:inherit;background:none;border:0;color:var(--cyan);text-decoration:underline;cursor:pointer;padding:4px 8px 0 0;font-size:.6rem}
+.got{display:inline-flex;align-items:center;gap:10px}
+.got img{width:32px;height:32px}
+/* messages */
+.chat{display:grid;grid-template-columns:260px 1fr;gap:16px;min-height:420px}
+.chat .list{border-right:1px solid rgba(0,247,255,.15);padding-right:12px;overflow-y:auto;max-height:560px}
+.thread{display:flex;width:100%;gap:12px;align-items:center;text-align:left;padding:10px 8px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);color:#fff;cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:.85rem}
+.thread:hover,.thread.active{background:rgba(0,247,255,.09)}
+.thread>span:not(.face){flex:1;min-width:0}
+.thread small{display:block;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.talk{display:flex;flex-direction:column;min-width:0}
+.talkHead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(0,247,255,.15);flex-wrap:wrap}
+#says{flex:1;height:400px;overflow-y:auto;padding:12px 4px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:78%;align-self:flex-start;background:rgba(255,255,255,.08);padding:9px 12px;font-family:'Share Tech Mono',monospace;font-size:.85rem;line-height:1.5;overflow-wrap:anywhere}
+.msg.mine{align-self:flex-end;background:rgba(0,247,255,.16)}
+.msg small{display:block;margin:4px 0 0;font-size:.65rem}
+.msg button{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0 0 0 8px;opacity:.8}
+audio{height:36px;width:260px;max-width:100%;display:block}
+.dayLine{align-self:center;font-family:'Share Tech Mono',monospace;font-size:.68rem;color:rgba(255,255,255,.45)}
+#write{padding-top:12px;align-items:center}
+#rec{padding-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.live{color:#ff4d6d;font-family:'Share Tech Mono',monospace;font-size:.85rem}
+.live::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff4d6d;margin-right:8px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+/* events */
+.event{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);font-family:'Share Tech Mono',monospace;font-size:.82rem;line-height:1.6}
+.event.over{opacity:.5}
+.when{text-align:center;border:1px solid rgba(0,247,255,.35);align-self:start;padding-bottom:6px}
+.when b{display:block;background:var(--cyan);color:#000;font:900 .62rem/2 'Orbitron',sans-serif}
+.when strong{display:block;font:900 1.5rem/1.5 'Orbitron',sans-serif}
+.event h3{font:700 .92rem/1.5 'Orbitron',sans-serif;overflow-wrap:anywhere}
+.event .two{justify-content:flex-start;margin-top:10px}
+#plan{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#plan label{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:rgba(0,247,255,.7)}
+#plan label>input,#plan label>select{display:block;width:100%;min-width:0;margin-top:4px;background:rgba(0,0,0,.7);border:1px solid rgba(0,247,255,.35);color:#fff;color-scheme:dark;padding:11px 12px;font-family:'Share Tech Mono',monospace;font-size:.85rem}
+#plan select option{background:#0a0015}
+#plan .wide{grid-column:1/-1}
+@media(max-width:760px){
+  .chat{grid-template-columns:1fr}
+  .chat .list{border:0;padding:0;max-height:none}
+  .chat.open .list,.chat:not(.open) .talk{display:none}
+  #plan{grid-template-columns:1fr}
+  .event{grid-template-columns:70px 1fr;gap:12px}
+  .tabs a{min-width:30%;letter-spacing:0;font-size:.58rem;padding:12px 4px}
+}
+@media(min-width:761px){#back{display:none}}
+@media(prefers-reduced-motion:reduce){.live::before{animation:none}}
+</style>
+<link rel="stylesheet" href="/menu.css">
+</head>
+<body>
+<header>
+  <a class="logo-link" href="/"><img class="logo-mark" src="/logo.svg" alt="" width="468" height="416"><span class="logo-text">XBOXHOMEBREW</span></a>
+  <nav aria-label="Site">
+    <a href="/">HOME</a>
+    <a href="/browse/">STORE</a>
+    <a href="/maps/">HALO MAPS</a>
+    <a href="/timesplitters/">TIMESPLITTERS MAPS</a>
+    <a href="/submit/">SUBMIT AN APP</a>
+    <a href="/players/" class="active">PLAYERS</a>
+    <a href="/account/">ACCOUNT</a>
+  </nav>
+</header>
+
+<script src="/social.js"></script>
+<section class="hero"><h1 id="title">PLAYERS</h1><p id="sub">Friends, messages, achievements and game nights</p></section>
+
+<main>
+  <nav class="tabs" id="tabs" aria-label="Players"></nav>
+  <div class="box" id="signIn" hidden><p class="small">Friends, messages and your own achievements: sign in, and link your Xbox once.</p><a class="btn btn-dl" href="/account/?next=/players/">SIGN IN</a></div>
+  <p class="say" id="say" role="status"></p>
+
+  <section data-tab="profile" hidden><div class="box" id="profile"></div></section>
+
+  <section data-tab="friends" hidden>
+    <div class="box">
+      <div id="asks"></div>
+      <div id="list"></div>
+      <div class="label">ADD A FRIEND</div>
+      <form id="add"><input name="name" placeholder="Their name here" aria-label="Name" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" required>
+        <button class="btn btn-dl">ASK</button></form>
+      <div id="met"></div>
+      <div id="rest"></div>
+    </div>
+    <div class="box">
+      <div class="label">PRIVACY</div>
+      <label class="tick"><input type="checkbox" id="presence"> My friends see when I play, and what</label>
+      <label class="tick"><input type="checkbox" id="boards"> Everybody sees my records, achievements and Gamerscore</label>
+    </div>
+  </section>
+
+  <section data-tab="messages" hidden>
+    <div class="box chat" id="chat">
+      <div class="list" id="threads"></div>
+      <div class="talk">
+        <div class="talkHead" id="talkHead"></div>
+        <div id="says" role="log" aria-label="Messages" tabindex="0"></div>
+        <form id="write" hidden><input name="text" placeholder="Write a message" aria-label="Message" maxlength="500" autocomplete="off" required>
+          <button class="btn btn-dl">SEND</button><button class="btn" type="button" id="mic">🎤 VOICE</button></form>
+        <div id="rec" hidden></div>
+      </div>
+    </div>
+    <p class="small">Only friends can write to each other. Voice messages are kept for 30 days. Our staff can read a message only if the person who got it reports it.</p>
+  </section>
+
+  <section data-tab="achievements" hidden>
+    <div id="awards"></div>
+    <div class="box"><div class="label">HIGHEST GAMERSCORE</div><div id="scores"></div></div>
+  </section>
+
+  <section data-tab="events" hidden>
+    <div class="box"><div id="events"></div></div>
+    <details class="box" id="planBox" hidden><summary class="btn btn-dl">PLAN A GAME NIGHT</summary>
+      <form id="plan" style="margin-top:16px">
+        <label class="wide">What to call it<input name="title" maxlength="60" minlength="3" required></label>
+        <label>Game<select name="game"></select></label>
+        <label id="otherGame">Which game<input name="gameName" maxlength="40"></label>
+        <label>When, your own time<input name="at" type="datetime-local" required></label>
+        <label>How long<select name="minutes"><option value="60">1 hour</option><option value="120" selected>2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option><option value="360">6 hours</option></select></label>
+        <label>Who can see it<select name="who"><option value="friends">My friends</option><option value="all">Everybody</option></select></label>
+        <label class="wide">Anything else to know<input name="text" maxlength="300"></label>
+        <button class="btn btn-dl wide">PLAN IT</button>
+      </form>
+    </details>
+  </section>
+
+  <section data-tab="records" hidden>
+    <div class="box">
+      <div class="controls"><select id="game" aria-label="Game"></select><select id="board" aria-label="Board"></select><select id="map" aria-label="Map"></select></div>
+      <div id="rows"></div>
+      <p class="small"><span class="ok">✓</span> Two consoles in the match sent in the same numbers.</p>
+    </div>
+    <div class="box"><div class="label">LATELY</div><div id="news"></div></div>
+  </section>
+
+  <section data-tab="reports" hidden><div class="box"><div id="reports"></div></div></section>
+</main>
+
+<div class="more">
+  <a href="https://github.com/Team-Resurgent" target="_blank" rel="noopener">Team Resurgent on GitHub</a>
+  <a href="https://discord.gg/VcdSfajQGK" target="_blank" rel="noopener">Xbox-Scene Discord</a>
+  <a href="/upload/">Team file upload</a>
+  <a href="/admin">Admin</a>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const num = n => Number(n).toLocaleString('en');
+const who = n => `<a href="/players/?name=${encodeURIComponent(n)}">${esc(n)}</a>`;
+const day = t => new Date(t).toLocaleDateString();
+const clock = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const score = n => `<span class="gs" title="Gamerscore">${num(n)}</span>`;
+const line = (left, right = '', more = '') => `<div class="line ${more}">${left}<span class="two">${right}</span></div>`;
+const button = (what, name, words, more = '') => `<button class="btn ${more}" data-what="${what}" data-name="${esc(name)}">${words}</button>`;
+const none = words => `<p class="small">${words}</p>`;
+const say = words => { $('say').textContent = words ?? ''; };
+const hue = name => [...name.toLowerCase()].reduce((h, c) => (h * 31 + c.codePointAt(0)) % 360, 7);
+const face = (name, on) => `<span class="face" aria-hidden="true" style="background:hsl(${hue(name)} 60% 28%)">${esc([...name][0].toUpperCase())}${on === undefined ? '' : `<i class="dot ${on ? 'on' : ''}"></i>`}</span>`;
+function ago(t) {
+  const m = Math.round((Date.now() - t) / 60000);
+  return m < 2 ? 'just now' : m < 60 ? `${m} minutes ago` : m < 120 ? 'an hour ago' : m < 1440 ? `${Math.floor(m / 60)} hours ago` : m < 2880 ? 'yesterday' : m < 43200 ? `${Math.floor(m / 1440)} days ago` : day(t);
+}
+
+async function call(path, body, type = 'application/json') {
+  const r = await fetch('/api/social/v1' + path, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': type }, body: type === 'application/json' ? JSON.stringify(body) : body });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(d.message ?? 'Something went wrong'), { status: r.status });
+  return d;
+}
+
+let games = [], mine = null, talking = null, open = 'friends';
+
+// ── Tabs ─────────────────────────────────────────────────────────────────────
+// what is after # is the tab, and who one talks to: #messages/bob
+const profileOf = new URLSearchParams(location.search).get('name');
+function drawTabs() {
+  const waiting = { friends: mine?.asks.length, messages: mine?.unread };
+  const all = [...(mine ? ['friends', 'messages'] : []), 'achievements', 'events', 'records', ...(mine?.staff ? ['reports'] : [])];
+  $('tabs').innerHTML = all.map(t => `<a href="/players/#${t}" ${t === open ? 'class="active" aria-current="page"' : ''}>${t.toUpperCase()}${waiting[t] ? `<b>${waiting[t]}</b>` : ''}</a>`).join('');
+  showWaiting((waiting.friends ?? 0) + (waiting.messages ?? 0));
+}
+const loads = { friends: async () => {}, messages: loadThreads, achievements: loadAwards, events: loadEvents, records: loadRecords, reports: loadReports, profile: () => loadProfile(profileOf) };
+async function go() {
+  const [tab, name] = location.hash.slice(1).split('/');
+  const may = t => Object.hasOwn(loads, t) && t !== 'profile' && (mine || !['friends', 'messages'].includes(t)) && (t !== 'reports' || mine?.staff);
+  open = may(tab) ? tab : profileOf ? 'profile' : mine ? 'friends' : 'achievements';
+  let to = null;
+  try { to = open === 'messages' && name ? decodeURIComponent(name) : null; } catch { /* a broken address */ }
+  if (to !== talking) { stopRecording(); $('write').reset(); }
+  talking = to;
+  document.querySelectorAll('[data-tab]').forEach(s => { s.hidden = s.dataset.tab !== open; });
+  $('title').textContent = open === 'profile' ? profileOf : 'PLAYERS';
+  $('signIn').hidden = !!mine;
+  say('');
+  drawTabs();
+  await loads[open]().catch(e => say(e.message));
+}
+addEventListener('hashchange', go);
+
+// ── Friends ──────────────────────────────────────────────────────────────────
+const doing = p => (p.online ? `${esc(p.gameName)}${p.text ? ' · ' + esc(p.text) : ''}${p.open ? ' · <b class="ok">you can join</b>' : ''}` : p.seen ? `last played ${ago(p.seen)}` : 'not playing');
+function drawMe(d) {
+  mine = d;
+  const person = f => line(`<span class="who">${face(f.name, f.online)}<span>${who(f.name)}${f.score ? ' &nbsp;' + score(f.score) : ''}<br><small>${doing(f)}</small></span></span>`,
+    `<a class="btn btn-dl" href="/players/#messages/${encodeURIComponent(f.name)}">MESSAGE</a>` + button('drop', f.name, 'REMOVE'), 'person');
+  const on = d.friends.filter(f => f.online), off = d.friends.filter(f => !f.online);
+  $('asks').innerHTML = d.asks.length ? '<div class="label">WANT TO BE FRIENDS</div>' + d.asks.map(n => line(`<span class="who">${face(n)}<span>${who(n)}</span></span>`, button('yes', n, 'YES', 'btn-dl') + button('no', n, 'NO') + button('block', n, 'BLOCK'), 'person')).join('') : '';
+  $('list').innerHTML = (on.length ? `<div class="label">PLAYING NOW (${on.length})</div>` + on.map(person).join('') : '')
+    + (off.length ? `<div class="label">${on.length ? 'NOT PLAYING' : 'FRIENDS'} (${off.length})</div>` + off.map(person).join('') : '')
+    || none('No friends yet. Ask somebody by name, or play a match with them and they show up here.');
+  $('met').innerHTML = d.met.length ? '<div class="label">PLAYED WITH</div>' + d.met.map(m => line(`<span class="who">${face(m.name)}<span>${who(m.name)}<br><small>${esc(m.game)} · ${day(m.at)}</small></span></span>`, button('ask', m.name, 'ASK', 'btn-dl'), 'person')).join('') : '';
+  $('rest').innerHTML = (d.asked.length ? none(`Asked, no answer yet: ${d.asked.map(esc).join(', ')}`) : '')
+    + (d.blocked.length ? '<div class="label">BLOCKED</div>' + d.blocked.map(n => line(`<span>${esc(n)}</span>`, button('unblock', n, 'UNBLOCK'))).join('') : '');
+  for (const k of ['presence', 'boards']) $(k).checked = d.settings[k];
+  drawTabs();
+}
+const refresh = () => call('/me').then(drawMe, e => { if (e.status === 401) mine = null; });
+async function friend(what, name) {
+  say('');
+  try {
+    const d = await call('/friends', { what, name });
+    drawMe(d);
+    if (open === 'profile') await loadProfile(profileOf);
+    say({ asked: `Asked ${name}.`, friends: `You and ${name} are friends.`, blocked: `${name} is blocked.` }[d.state]);
+  } catch (e) { say(e.message); }
+}
+$('add').onsubmit = async e => { e.preventDefault(); const f = e.target; await friend('ask', f.elements.name.value.trim()); f.reset(); };
+for (const k of ['presence', 'boards']) $(k).onchange = () => call('/settings', { [k]: $(k).checked }).catch(e => { say(e.message); refresh(); });
+
+// ── Messages ─────────────────────────────────────────────────────────────────
+let shown = null, drawn = '';
+const short = m => (m.mine ? 'You: ' : '') + (m.voice ? '🎤 voice message' : esc(m.text));
+async function loadThreads() {
+  const list = await call('/threads');
+  const known = new Set(list.map(t => t.name));
+  const rest = (mine?.friends ?? []).filter(f => !known.has(f.name)).map(f => ({ name: f.name, friend: true, unread: 0 }));
+  const on = new Set((mine?.friends ?? []).filter(f => f.online).map(f => f.name));
+  $('threads').innerHTML = [...list, ...rest].map(t => `<button class="thread ${t.name === talking ? 'active' : ''}" data-talk="${esc(t.name)}">${face(t.name, on.has(t.name))}<span>${esc(t.name)}${t.unread ? `<b class="count">${t.unread}</b>` : ''}<small>${t.last ? short(t.last) : 'Say hello'}</small></span></button>`).join('')
+    || none('Add a friend first, then you can write to them here.');
+  $('chat').classList.toggle('open', !!talking);
+  if (talking) return loadThread();
+  shown = null; drawn = '';
+  $('talkHead').innerHTML = $('says').innerHTML = '';
+  $('write').hidden = true;
+  if (list.length || rest.length) $('says').innerHTML = none('Choose who to write to.');
+}
+async function loadThread() {
+  const name = talking, d = await call('/threads/' + encodeURIComponent(name));
+  if (name !== talking) return;                       // (somebody else was chosen meanwhile)
+  // older ones that were opened stay
+  const old = shown?.name === d.name && d.more ? shown.list.filter(m => m.id < d.list[0].id) : [];
+  shown = { ...d, list: [...old, ...d.list], more: old.length ? shown.more : d.more };
+  drawThread();
+  const last = d.list.at(-1)?.id;
+  if (last && !document.hidden) { const r = await call('/messages/read', { name: d.name, id: last }); if (mine) { mine.unread = r.unread; drawTabs(); } }
+}
+function drawThread(keep = false) {
+  const d = shown, box = $('says');
+  $('talkHead').innerHTML = `<span class="who"><button class="btn" id="back" data-act="back" aria-label="Back to all messages">←</button>${who(d.name)}</span>${d.list.length ? '<button class="btn" data-act="clear">EMPTY IT</button>' : ''}`;
+  $('talkHead').querySelector('a').style.cssText = 'color:var(--cyan);text-decoration:none';
+  $('write').hidden = !d.friend || !$('rec').hidden;
+  let was = '';
+  const seen = d.list.filter(m => m.mine && m.id <= d.seen).at(-1)?.id;
+  const html = (d.more ? '<button class="btn" data-act="older">OLDER ONES</button>' : '') + (d.list.map(m => {
+    const on = day(m.at), head = on !== was ? `<span class="dayLine">${on}</span>` : '';
+    was = on;
+    return `${head}<div class="msg ${m.mine ? 'mine' : ''}">${m.voice ? `<audio controls preload="none" src="/api/social/v1/voice/${m.id}" aria-label="Voice message, ${Math.round(m.voice)} seconds"></audio>` : esc(m.text)}
+      <small>${clock(m.at)}${m.voice ? ` · ${Math.round(m.voice)} s` : ''}${m.id === seen ? ' · seen' : ''}<button data-act="${m.mine ? 'delete' : 'report'}" data-id="${m.id}">${m.mine ? 'delete' : 'report'}</button></small></div>`;
+  }).join('') || none(d.friend ? 'Nothing yet. Say hello.' : 'Nothing here.')) + (d.friend ? '' : none('You are not friends any more, so you cannot write to each other.'));
+  if (html === drawn) return;                         // (a recording that plays goes on)
+  const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 60, first = !drawn, from = box.scrollHeight - box.scrollTop;
+  if (!first && !keep && [...box.querySelectorAll('audio')].some(a => !a.paused)) { box.addEventListener('pause', () => drawThread(), { once: true, capture: true }); return; }
+  box.innerHTML = drawn = html;
+  box.scrollTop = keep ? box.scrollHeight - from : first || atEnd ? box.scrollHeight : box.scrollHeight - from;
+}
+async function messageAct(act, id) {
+  const name = shown?.name;
+  if (act === 'back') { location.hash = 'messages'; return; }
+  if (act === 'older') {
+    const d = await call(`/threads/${encodeURIComponent(name)}?before=${shown.list[0].id}`);
+    shown.list = [...d.list, ...shown.list]; shown.more = d.more;
+    return drawThread(true);
+  }
+  if (act === 'clear') { if (!confirm(`Empty this conversation? ${name} keeps their side.`)) return; await call('/messages/clear', { name }); }
+  if (act === 'delete') { if (!confirm('Delete this message? It is gone for both of you.')) return; await call('/messages/delete', { id }); }
+  if (act === 'report') {
+    const why = prompt('Our staff will see this message, and that you reported it. What is wrong with it?');
+    if (why === null) return;
+    await call('/messages/report', { id, why });
+    return say('Thanks, we will look at it. To hear no more from them: block them on their page.');
+  }
+  drawn = ''; shown = null;
+  await loadThreads();
+}
+$('write').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, text = f.elements.text.value.trim(), b = f.querySelector('button');
+  if (!text) return;
+  b.disabled = true;
+  try { await call('/messages', { name: talking, text }); f.reset(); say(''); await loadThreads(); $('says').scrollTop = 1e9; } catch (err) { say(err.message); }
+  b.disabled = false;
+  f.elements.text.focus();
+};
+
+// ── Voice ────────────────────────────────────────────────────────────────────
+// whatever the browser records becomes the one kind the store takes: 16 bits, one channel, 16 kHz
+const MOST = 60, RATE = 16000;
+let recording = null;
+function stopRecording() {
+  const r = recording;
+  recording = null;
+  if (r) { r.gone = true; clearInterval(r.timer); if (r.recorder?.state === 'recording') r.recorder.stop(); r.stream?.getTracks().forEach(t => t.stop()); if (r.url) URL.revokeObjectURL(r.url); }
+  $('rec').hidden = true; $('rec').innerHTML = '';
+  $('write').hidden = !shown?.friend;
+}
+async function toWav(blob) {
+  const ctx = new AudioContext(), sound = await ctx.decodeAudioData(await blob.arrayBuffer()).finally(() => ctx.close());
+  const length = Math.min(Math.ceil(sound.duration * RATE), MOST * RATE), off = new OfflineAudioContext(1, length, RATE), from = off.createBufferSource();
+  from.buffer = sound; from.connect(off.destination); from.start();
+  const all = (await off.startRendering()).getChannelData(0), v = new DataView(new ArrayBuffer(44 + all.length * 2));
+  const word = (at, s) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+  word(0, 'RIFF'); v.setUint32(4, 36 + all.length * 2, true); word(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, RATE, true); v.setUint32(28, RATE * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); word(36, 'data'); v.setUint32(40, all.length * 2, true);
+  all.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
+  return new Blob([v], { type: 'audio/wav' });
+}
+$('mic').onclick = async () => {
+  say('');
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return say('This browser cannot record.');
+  const r = recording = { parts: [] };
+  try { r.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { recording = null; return say(e.name === 'NotFoundError' ? 'There is no microphone.' : 'The browser does not let this page use the microphone. Allow it next to the address, then try again.'); }
+  if (r.gone) return r.stream.getTracks().forEach(t => t.stop());
+  r.recorder = new MediaRecorder(r.stream);
+  r.recorder.ondataavailable = e => r.parts.push(e.data);
+  r.recorder.onstop = async () => {
+    clearInterval(r.timer);
+    r.stream.getTracks().forEach(t => t.stop());
+    if (r.gone) return;
+    try {
+      r.wav = await toWav(new Blob(r.parts, { type: r.recorder.mimeType }));
+      if (r.gone) return;
+      r.url = URL.createObjectURL(r.wav);
+      $('rec').innerHTML = `<audio controls src="${r.url}"></audio><button class="btn btn-dl" data-rec="send">SEND</button><button class="btn" data-rec="drop">THROW AWAY</button>`;
+    } catch { stopRecording(); say('That recording could not be read. Try again.'); }
+  };
+  const from = Date.now(), left = () => {
+    const s = Math.floor((Date.now() - from) / 1000);
+    $('rec').querySelector('.live').textContent = `Recording 0:${String(Math.min(s, 59)).padStart(2, '0')} of 1:00`;
+    if (s >= MOST) r.recorder.stop();
+  };
+  $('write').hidden = true; $('rec').hidden = false;
+  $('rec').innerHTML = '<span class="live"></span><button class="btn btn-dl" data-rec="stop">STOP</button><button class="btn" data-rec="drop">THROW AWAY</button>';
+  r.recorder.start(); left();
+  r.timer = setInterval(left, 250);
+};
+$('rec').onclick = async e => {
+  const what = e.target.dataset.rec, r = recording;
+  if (what === 'stop') r?.recorder.stop();
+  if (what === 'drop') stopRecording();
+  if (what !== 'send' || !r) return;
+  e.target.disabled = true;
+  try { await call('/voice/' + encodeURIComponent(talking), r.wav, 'audio/wav'); stopRecording(); await loadThreads(); $('says').scrollTop = 1e9; }
+  catch (err) { say(err.message); e.target.disabled = false; }
+};
+
+// ── Achievements ─────────────────────────────────────────────────────────────
+const iconOf = (game, award) => games.find(g => g.id === game)?.awards.find(a => a.id === award)?.icon ?? '/favicon.svg';
+const bar = ([has, needs]) => `<div class="bar"><i style="width:${has / needs * 100}%"></i></div><small>${num(has)} of ${num(needs)}</small>`;
+const award = (game, a, extra = '') => `<div class="award ${a.at ? 'has' : mine ? '' : 'plain'}"><img src="${esc(iconOf(game, a.id))}" alt="" loading="lazy"><div><b>${esc(a.title)}</b><br>${score(a.points)}<small>${esc(a.words)}</small>${a.at ? `<small class="ok">got it ${day(a.at)}</small>` : a.progress ? bar(a.progress) : ''}${extra}</div></div>`;
+async function loadAwards() {
+  const [all, top] = await Promise.all([call('/achievements'), call('/gamerscore')]);
+  $('awards').innerHTML = all.map(g => `<div class="box"><div class="gameHead"><h2>${esc(g.name)}</h2><span class="small">${mine ? `${score(g.mine)} of ${num(g.points)} · ${g.awards.filter(a => a.at).length} of ${g.awards.length} achievements` : `${score(g.points)} in ${g.awards.length} achievements`}</span></div>
+    ${mine ? `<div class="bar"><i style="width:${g.mine / g.points * 100}%"></i></div>` : ''}
+    <div class="awards">${g.awards.map(a => award(g.game, a, (a.have === null ? '' : `<small>${a.have}% of players have it</small>`)
+      + (mine?.staff ? `<button class="edit" data-icon="${esc(g.game)}/${esc(a.id)}">change picture</button>${iconOf(g.game, a.id).startsWith('/api/') ? `<button class="edit" data-ours="${esc(g.game)}/${esc(a.id)}">back to ours</button>` : ''}` : ''))).join('')}</div></div>`).join('');
+  $('scores').innerHTML = top.map((r, i) => line(`<span class="who"><span class="rank">${i + 1}</span>${face(r.name)}<span>${who(r.name)}<br><small>${r.awards} achievement${r.awards === 1 ? '' : 's'}</small></span></span>`, score(r.score))).join('') || none('Nobody has any yet. Link your Xbox and be the first.');
+}
+async function changeIcon(where, back) {
+  try {
+    if (back) { const [game, a] = where.split('/'); await call('/staff/icons/reset', { game, award: a }); }
+    else {
+      const f = document.createElement('input');
+      f.type = 'file'; f.accept = 'image/png,image/jpeg,image/gif,image/webp';
+      const file = await new Promise(done => { f.onchange = () => done(f.files[0]); f.oncancel = () => done(null); f.click(); });
+      if (!file) return;
+      await call('/staff/icons/' + where, file, file.type);
+    }
+    games = await call('/games');
+    await loadAwards();
+  } catch (e) { say(e.message); }
+}
+
+// ── Events ───────────────────────────────────────────────────────────────────
+let events = [];
+async function loadEvents() {
+  events = await call('/events');
+  $('planBox').hidden = !mine;
+  const one = e => {
+    const d = new Date(e.at), now = !e.over && e.at <= Date.now(), others = e.count - e.people.length;
+    return `<div class="event ${e.over ? 'over' : ''}"><div class="when"><b>${esc(['weekday', 'month'].map(k => d.toLocaleDateString('en', { [k]: 'short' })).join(' ').toUpperCase())}</b><strong>${d.getDate()}</strong>${clock(e.at)}</div><div>
+      <h3>${esc(e.title)}${now ? ' <span class="ok">· on now</span>' : ''}</h3>
+      ${esc(e.gameName)} · ${e.minutes % 60 ? `${e.minutes} minutes` : `${e.minutes / 60} hour${e.minutes === 60 ? '' : 's'}`} · by ${who(e.by).replace('<a ', '<a style="color:var(--cyan)" ')}${e.who === 'friends' ? ' · friends only' : ''}
+      ${e.text ? `<br>${esc(e.text)}` : ''}
+      <br><small>${e.count} ${e.over ? 'said they would come' : e.count === 1 ? 'comes' : 'come'}${e.people.length ? ': ' + e.people.map(esc).join(', ') + (others > 0 ? ` and ${others} more` : '') : ''}</small>
+      ${e.over ? '' : `<div class="two">${mine ? `<button class="btn ${e.going ? '' : 'btn-dl'}" data-event="${e.going ? 'stay' : 'go'}" data-id="${e.id}">${e.going ? "I CAN'T COME" : "I'M IN"}</button>` : ''}<button class="btn" data-event="calendar" data-id="${e.id}">ADD TO CALENDAR</button>${e.mine || mine?.staff ? `<button class="btn" data-event="cancel" data-id="${e.id}">CALL IT OFF</button>` : ''}</div>`}</div></div>`;
+  };
+  const next = events.filter(e => !e.over), past = events.filter(e => e.over).reverse();
+  $('events').innerHTML = `<div class="label">COMING UP</div>${next.map(one).join('') || none(mine ? 'Nothing planned. Pick a night and see who comes.' : 'Nothing planned right now. Sign in to see what your friends plan.')}` + (past.length ? `<div class="label">LAST WEEK</div>${past.map(one).join('')}` : '');
+}
+function calendar(e) {
+  const t = x => new Date(x).toISOString().replace(/[-:]|\.\d+/g, ''), s = x => String(x).replace(/[\\;,]/g, '\\$&');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//XboxHomebrew.store//EN', 'BEGIN:VEVENT', `UID:${e.id}@xboxhomebrew.store`, `DTSTAMP:${t(Date.now())}`, `DTSTART:${t(e.at)}`, `DTEND:${t(e.at + e.minutes * 60000)}`,
+    `SUMMARY:${s(e.title)}`, `DESCRIPTION:${s(`${e.gameName}. ${e.text}`)}`, 'URL:https://xboxhomebrew.store/players/#events', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Game night', 'TRIGGER:-PT30M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n')], { type: 'text/calendar' }));
+  a.download = 'game-night.ics';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+async function eventAct(what, id) {
+  const e = events.find(x => x.id === id);
+  if (what === 'calendar') return calendar(e);
+  if (what === 'cancel') { if (!confirm(`Call off "${e.title}"?`)) return; await call('/events/cancel', { id }); }
+  else await call('/events/answer', { id, going: what === 'go' });
+  await loadEvents();
+}
+const plan = $('plan').elements, other = () => { $('otherGame').hidden = plan.game.value !== ''; plan.gameName.required = plan.game.value === ''; };
+plan.game.onchange = other;
+$('plan').onsubmit = async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  try {
+    await call('/events', { ...f, at: new Date(f.at).getTime(), minutes: Number(f.minutes) });
+    e.target.reset(); other(); $('planBox').open = false;
+    await loadEvents();
+    say('Planned.');
+  } catch (err) { say(err.message); }
+};
+
+// ── Records ──────────────────────────────────────────────────────────────────
+const mapName = (g, m) => games.find(x => x.id === g)?.maps?.[m] ?? m;
+const game = () => games.find(g => g.id === $('game').value);
+const options = (id, list) => { $(id).innerHTML = list.map(([v, n]) => `<option value="${esc(v)}">${esc(n)}</option>`).join(''); };
+function pickGame() { options('board', game().boards.map(b => [b.id, b.name])); return pickBoard(); }
+function pickBoard() {
+  const maps = game().boards.find(b => b.id === $('board').value).maps;
+  $('map').hidden = !maps?.length;
+  options('map', (maps ?? []).map(m => [m, mapName(game().id, m)]));
+  return rows();
+}
+async function rows() {
+  const d = await call(`/boards/${$('game').value}/${$('board').value}?map=${encodeURIComponent($('map').value)}`).catch(() => []);
+  $('rows').innerHTML = d.map((r, i) => line(`<span><span class="rank">${i + 1}</span>${who(r.name)}</span>`, `<b class="num">${num(r.value)}</b>${r.sure ? ' <span class="ok" title="Two consoles sent in the same numbers">✓</span>' : ''}`)).join('') || none('Nothing yet. The first one to play has the record.');
+}
+$('game').onchange = pickGame; $('board').onchange = pickBoard; $('map').onchange = rows;
+async function loadRecords() {
+  if (!games.length) return;
+  if (!$('game').value) { options('game', games.map(g => [g.id, g.name])); await pickGame(); } else await rows();
+  const d = await call('/news');
+  $('news').innerHTML = d.map(n => line(`<span class="got">${n.kind === 'award' ? `<img src="${esc(iconOf(n.game, n.award))}" alt="">` : ''}<span>${who(n.name)} ${n.kind === 'award' ? `got <b>${esc(n.title)}</b> ${score(n.points)}` : `took the record on ${esc(mapName(n.game, n.map))}: <b class="num">${num(n.value)}</b>`}<br><small>${esc(n.gameName)} · ${ago(n.at)}</small></span></span>`)).join('') || none('Quiet so far.');
+}
+
+// ── Somebody's page ──────────────────────────────────────────────────────────
+async function loadProfile(name) {
+  const box = $('profile');
+  try {
+    const [p, own] = await Promise.all([call('/players/' + encodeURIComponent(name)), mine ? call('/achievements') : []]);
+    document.title = `${p.name} | XboxHomebrew.store`;
+    $('title').textContent = p.name;
+    const waits = mine?.asked.includes(p.name), wants = mine?.asks.includes(p.name), blocked = mine?.blocked.includes(p.name);
+    const acts = !mine || p.me ? '' : blocked ? button('unblock', p.name, 'UNBLOCK') : (p.friend ? `<a class="btn btn-dl" href="/players/#messages/${encodeURIComponent(p.name)}">MESSAGE</a>` + button('drop', p.name, 'REMOVE FRIEND')
+      : wants ? button('yes', p.name, 'SAY YES', 'btn-dl') : waits ? '<span class="small">Asked, no answer yet</span>' : button('ask', p.name, 'ASK TO BE FRIENDS', 'btn-dl')) + button('block', p.name, 'BLOCK');
+    box.innerHTML = line(`<span class="who">${face(p.name, p.presence?.online)}<span>${score(p.points)} <small>of ${num(p.of)} · here since ${day(p.since)}</small>${p.presence ? `<br><small>${doing(p.presence)}</small>` : ''}</span></span>`, acts, 'person')
+      + (p.games.map(g => {
+        const me = own.find(x => x.game === g.game), got = g.awards.filter(a => a.at);
+        return `<div class="gameHead" style="margin-top:22px"><h2>${esc(g.name)}</h2><span class="small">${score(got.reduce((n, a) => n + a.points, 0))}${mine && !p.me ? ` · you ${score(me?.mine ?? 0)}` : ''}</span></div>
+          <p class="small">${num(g.matches)} match${g.matches === 1 ? '' : 'es'} · ${num(Math.round(g.seconds / 360) / 10)} hours${g.totals.kills ? ` · ${num(g.totals.kills)} kills` : ''}${g.totals.heads ? ` · ${num(g.totals.heads)} headshots` : ''} · ${got.length} of ${g.awards.length} achievements</p>
+          <div class="awards">${[...g.awards].sort((a, b) => (b.at ?? 0) - (a.at ?? 0)).map(a => award(g.game, a, mine && !p.me && me?.awards.find(x => x.id === a.id)?.at ? `<small>you have it${a.at ? ' too' : ''}</small>` : '')).join('')}</div>`;
+      }).join('') || none('No matches yet.'));
+  } catch (e) { box.innerHTML = none(esc(e.message)); }
+}
+
+// ── Staff ────────────────────────────────────────────────────────────────────
+function drawReports(list) {
+  $('reports').innerHTML = '<div class="label">REPORTED MESSAGES</div>' + (list.map(r => line(`<span>${esc(r.from)} to ${esc(r.by)}, ${new Date(r.sent).toLocaleString()}<br>${r.voice ? `<audio controls preload="none" src="/api/social/v1/staff/voice/${r.id}"></audio>` : `<b>${esc(r.text)}</b>`}${r.why ? `<br><small>${esc(r.by)} says: ${esc(r.why)}</small>` : ''}</span>`,
+    `<button class="btn" data-settle="${r.id}" data-remove="1">DELETE IT</button><button class="btn btn-dl" data-settle="${r.id}">IT IS FINE</button>`)).join('') || none('Nothing to look at.')) + none('To shut somebody out, disable their account in the admin panel, under USERS.');
+}
+async function loadReports() { drawReports(await call('/staff/reports')); }
+
+// ── Everything one can press ─────────────────────────────────────────────────
+document.addEventListener('click', e => {
+  const d = e.target.closest('button')?.dataset;
+  if (!d) return;
+  const run = p => p.catch(x => say(x.message));
+  if (d.what && (!['drop', 'block'].includes(d.what) || confirm(d.what === 'drop' ? `Remove ${d.name} from your friends?` : `Block ${d.name}? They are not told.`))) friend(d.what, d.name);
+  if (d.talk) location.hash = 'messages/' + encodeURIComponent(d.talk);
+  if (d.act) run(messageAct(d.act, Number(d.id)));
+  if (d.event) run(eventAct(d.event, d.id));
+  if (d.icon) changeIcon(d.icon);
+  if (d.ours) changeIcon(d.ours, true);
+  if (d.settle) run(call('/staff/reports', { id: Number(d.settle), remove: !!d.remove }).then(drawReports));
+});
+
+// ── Start, and staying up to date ────────────────────────────────────────────
+(async () => {
+  try { games = await call('/games'); } catch (e) { say(e.message); }
+  options('game', games.map(g => [g.id, g.name])); $('game').value = '';
+  plan.game.innerHTML = games.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('') + '<option value="">Another game</option>';
+  other();
+  await refresh();
+  await go();
+  if (!mine) return;
+  let wait = null;
+  const news = new Set(), look = what => {
+    news.add(what);
+    wait ??= setTimeout(async () => {
+      const all = new Set(news);
+      news.clear(); wait = null;
+      await refresh();
+      if (open === 'messages' && all.has('messages')) await loadThreads().catch(() => {});
+      if (open === 'events' && all.has('events')) await loadEvents().catch(() => {});
+    }, 300);
+  };
+  const live = new EventSource('/api/social/v1/live');
+  live.onmessage = e => { if (!document.hidden) look(e.data); };
+  // (also without it: somebody who stops playing says nothing)
+  setInterval(() => { if (!document.hidden) look(live.readyState === 1 ? 'friends' : open); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) look(open); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* The menu and the links at the bottom, the same on every page. After the page's own styles. */
+header{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+header nav{display:flex;flex-wrap:wrap;gap:4px 22px;line-height:1.4}
+header nav a{margin:0;padding:6px 0;font-family:'Orbitron',sans-serif;font-size:.68rem;letter-spacing:1px;white-space:nowrap}
+.more{text-align:center;padding:18px 16px 26px;font-family:'Share Tech Mono',monospace;font-size:.75rem;line-height:2.2;position:relative;z-index:1}
+.more a{color:rgba(0,247,255,.65);text-decoration:none;margin:0 10px;white-space:nowrap}
+.more a:hover{color:#ff00ea}
+@media(max-width:900px){
+  header{flex-direction:column;padding:12px 14px;position:static}
+  header nav{justify-content:center;gap:2px 18px}
+  header nav a{font-size:.62rem}
+}

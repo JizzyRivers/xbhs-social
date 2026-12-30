@@ -1,0 +1,10 @@
+{
+  "name": "xbhs-social",
+  "version": "1.0.0",
+  "description": "accounts, friends, presence, records, achievements n messages for og xbox games",
+  "type": "module",
+  "license": "BSD-2-Clause OR CC0-1.0",
+  "scripts": { "start": "node src/index.js", "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^5.2.1", "express-session": "^1.18.1", "nodemailer": "^11.4.1", "sharp": "^0.33.2" }
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIMESPLITTERS MAPS | XboxHomebrew.store</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="Maps made in TimeSplitters: Future Perfect, shared from the game. Type the code on your Xbox to play one.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cyan:#00f7ff;--magenta:#ff00ea;--green:#00ff41;--amber:#ffaa00;--dark:#0a0015;--card-bg:rgba(0,0,0,0.75)}
+body{font-family:'Orbitron',sans-serif;background:radial-gradient(ellipse at 50% 0%,#1a002e 0%,#000 70%);background-color:#000;color:#fff;min-height:100vh;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.025) 0px,rgba(255,255,255,.025) 1px,transparent 1px,transparent 3px);z-index:9999}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(0,247,255,.2);background:rgba(0,0,0,.6);backdrop-filter:blur(8px);position:sticky;top:0;z-index:100;gap:16px;flex-wrap:wrap}
+.logo-link{text-decoration:none;display:flex;align-items:center;gap:14px}
+.logo-mark{display:block;height:42px;width:auto;filter:drop-shadow(0 0 7px rgba(255,0,234,.45))}
+.logo-text{font-size:1.1rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+nav a{color:var(--cyan);text-decoration:none;font-size:.7rem;letter-spacing:2px;margin-left:28px;transition:color .2s,text-shadow .2s}
+nav a:hover{color:var(--magenta);text-shadow:0 0 10px var(--magenta)}
+nav a.active{color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
+.hero{text-align:center;padding:48px 20px 24px}
+.hero h1{font-size:2.6rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-family:'Share Tech Mono',monospace;color:rgba(0,247,255,.6);font-size:.8rem;letter-spacing:2px;margin-top:10px;line-height:1.6}
+.notice{max-width:900px;margin:0 auto 24px;padding:12px 16px;border:1px solid rgba(255,170,0,.35);font-family:'Share Tech Mono',monospace;font-size:.72rem;color:rgba(255,170,0,.85);line-height:1.6}
+.controls{display:flex;gap:12px;padding:0 40px 18px;flex-wrap:wrap}
+.controls input,.controls select{background:rgba(0,0,0,.7);border:1px solid rgba(0,247,255,.35);color:#fff;padding:11px 14px;font-family:'Share Tech Mono',monospace;font-size:.8rem;outline:none}
+.controls input{flex:1;min-width:200px}
+.controls select option{background:#0a0015}
+.status{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:rgba(0,247,255,.45);padding:0 40px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:0 40px 30px}
+.card{background:var(--card-bg);border:1px solid rgba(0,247,255,.15);cursor:pointer;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;text-align:left;color:inherit;font:inherit}
+.card:hover,.card:focus-visible{border-color:var(--cyan);transform:translateY(-2px);outline:none}
+.thumb{aspect-ratio:16/10;background:rgba(255,255,255,.03);overflow:hidden;display:flex;align-items:center;justify-content:center;color:rgba(0,247,255,.2);font-size:2rem}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card-body{padding:12px 14px}
+.card-title{font-size:.75rem;font-weight:700;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-meta{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:rgba(255,255,255,.45);margin-top:6px;display:flex;justify-content:space-between;gap:8px}
+.pager{display:flex;justify-content:center;align-items:center;gap:12px;padding:0 0 50px;font-family:'Share Tech Mono',monospace;font-size:.75rem}
+.btn{font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:2px;padding:10px 16px;border:1px solid var(--cyan);color:var(--cyan);background:transparent;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:disabled{opacity:.3;cursor:default}
+.btn-dl{border-color:var(--green);color:var(--green)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:flex-start;justify-content:center;z-index:500;overflow-y:auto;padding:40px 16px}
+.overlay.open{display:flex}
+.detail{width:100%;max-width:900px;background:rgba(5,0,18,.98);border:1px solid rgba(0,247,255,.25);padding:28px;position:relative}
+.detail h2{font-size:1.2rem;letter-spacing:2px;margin-bottom:6px;padding-right:50px}
+.detail .meta{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:rgba(0,247,255,.6);margin-bottom:18px;line-height:1.6}
+.close{position:absolute;top:14px;right:14px}
+.shots{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px}
+.shots img{height:180px;flex-shrink:0;cursor:zoom-in;border:1px solid rgba(255,255,255,.1)}
+.text{font-family:'Share Tech Mono',monospace;font-size:.78rem;line-height:1.65;color:rgba(255,255,255,.8);white-space:pre-wrap;word-wrap:break-word;margin-bottom:16px}
+.label{font-size:.6rem;letter-spacing:3px;color:rgba(0,247,255,.5);margin:14px 0 6px}
+.maps{width:100%;border-collapse:collapse;font-family:'Share Tech Mono',monospace;font-size:.7rem}
+.maps td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;word-break:break-all}
+.ok{color:var(--green)} .bad{color:#ff3355}
+.badge{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:.6rem;letter-spacing:1px;padding:2px 6px;margin-top:6px;border:1px solid}
+.badge.wont{color:#ff6a3d;border-color:#ff6a3d}
+.badge.fits{color:var(--green);border-color:rgba(0,255,65,.5)}
+.plan{display:block;width:100%;height:170px;padding:8px;background:rgba(0,0,0,.55);border-bottom:1px solid rgba(0,247,255,.12)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;max-width:1300px;margin:-8px auto 14px;padding:0 40px;font-family:'Share Tech Mono',monospace;font-size:.65rem;color:rgba(255,255,255,.55)}
+.key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.empty{text-align:center;padding:60px 20px;font-family:'Share Tech Mono',monospace;color:rgba(0,247,255,.35);font-size:.8rem;grid-column:1/-1}
+@media (max-width:700px){
+  header{padding:14px 16px}
+  nav a{margin-left:14px;font-size:.6rem}
+  .controls,.status,.key,.grid{padding-left:16px;padding-right:16px}
+  .hero h1{font-size:1.7rem}
+  .notice{margin-left:16px;margin-right:16px}
+  .detail{padding:18px}
+  .shots img{height:120px}
+}
+.code{font-family:'Share Tech Mono',monospace;font-size:1.5rem;letter-spacing:5px;color:var(--green);margin-bottom:8px;user-select:all}
+.desc{font-family:'Share Tech Mono',monospace;font-size:.7rem;line-height:1.5;color:rgba(255,255,255,.65);margin-top:10px;min-height:3.2em;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;margin-top:14px}
+nav{line-height:2}
+</style>
+<link rel="stylesheet" href="/menu.css">
+</head>
+<body>
+<header>
+  <a class="logo-link" href="/"><img class="logo-mark" src="/logo.svg" alt="" width="468" height="416"><span class="logo-text">XBOXHOMEBREW</span></a>
+  <nav aria-label="Site">
+    <a href="/">HOME</a>
+    <a href="/browse/">STORE</a>
+    <a href="/maps/">HALO MAPS</a>
+    <a href="/timesplitters/" class="active">TIMESPLITTERS MAPS</a>
+    <a href="/submit/">SUBMIT AN APP</a>
+    <a href="/players/">PLAYERS</a>
+    <a href="/account/">ACCOUNT</a>
+  </nav>
+</header>
+<script src="/social.js" defer></script>
+
+<section class="hero">
+  <h1>TIMESPLITTERS MAPS</h1>
+  <p>Made in Future Perfect's MapMaker, sent in from the game</p>
+</section>
+
+<div class="notice">
+  Type a map's <b>code</b> in the game, in <a href="https://github.com/JizzyRivers/timesplitters-dx" target="_blank" rel="noopener">TimeSplitters DX</a>, and it loads there. Maps are players' own layouts:
+  you need your own copy of the game to play them. Something here that should not be? Report it.
+</div>
+
+<div class="controls">
+  <input type="search" id="q" placeholder="Search name, author or code…" aria-label="Search" maxlength="60">
+  <select id="sort" aria-label="Sort"><option value="new">Newest</option><option value="top">Best rated</option><option value="name">Name</option></select>
+  <select id="mode" aria-label="Game mode"><option value="">All modes</option><option value="1">Story</option><option value="2">Deathmatch</option><option value="3">Team Deathmatch</option><option value="4">Capture the Bag</option><option value="5">BagTag</option><option value="6">Elimination</option><option value="7">Shrink</option><option value="8">Vampire</option><option value="9">Thief</option><option value="10">Virus</option><option value="11">Zones</option><option value="12">Assault</option><option value="13">Gladiator</option><option value="14">Monkey Assistant</option></select>
+</div>
+<div class="status" id="status">Loading…</div>
+<div class="key" id="key"></div>
+<div class="grid" id="grid"></div>
+<div class="pager" id="pager"></div>
+
+<script src="plan.js"></script>
+<div class="more">
+  <a href="https://github.com/Team-Resurgent" target="_blank" rel="noopener">Team Resurgent on GitHub</a>
+  <a href="https://discord.gg/VcdSfajQGK" target="_blank" rel="noopener">Xbox-Scene Discord</a>
+  <a href="/upload/">Team file upload</a>
+  <a href="/admin">Admin</a>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+let page = 1;
+const day = s => new Date(s * 1000).toLocaleDateString();
+
+async function load() {
+  const p = new URLSearchParams({ q: $('q').value, sort: $('sort').value, mode: $('mode').value, page });
+  let d;
+  try {
+    const r = await fetch('/api/tsfp/v1/web/maps?' + p);
+    if (!r.ok) throw 0;
+    d = await r.json();
+  } catch {
+    $('status').textContent = 'The maps are unavailable right now.';
+    $('grid').innerHTML = $('pager').innerHTML = '';
+    return;
+  }
+  $('status').textContent = d.total === 1 ? '1 map' : `${d.total.toLocaleString()} maps`;
+  $('key').innerHTML = d.maps.length ? tsfpPlanKey : '';
+  $('grid').innerHTML = d.maps.map(m => `<div class="card" style="cursor:default">${tsfpPlan(m.plan, m.name)}<div class="card-body">
+    <div class="code">${esc(m.code)}</div>
+    <div class="card-title" title="${esc(m.name)}">${esc(m.name)}</div>
+    <div class="card-meta"><span>${esc(m.author)}${m.member ? ' <span class="ok" title="A member of this site">✓</span>' : ''}</span><span>${day(m.created)}</span></div>
+    <div class="desc">${esc(m.text)}</div>
+    <div class="card-meta"><span>+${m.up} −${m.down}</span><span>${m.downloads.toLocaleString()} downloads</span></div>
+    <div class="row"><a class="btn btn-dl" href="/api/tsfp/v1/maps/${esc(m.code)}">DOWNLOAD</a><button class="btn" data-report="${esc(m.code)}">REPORT</button></div>
+  </div></div>`).join('') || `<div class="empty">${$('q').value || $('mode').value ? 'No map like that' : 'No maps yet. Make the first one.'}</div>`;
+  $('pager').innerHTML = d.pages < 2 ? '' : `<button class="btn" id="prev" ${d.page <= 1 ? 'disabled' : ''}>←</button><span>${d.page} / ${d.pages}</span><button class="btn" id="next" ${d.page >= d.pages ? 'disabled' : ''}>→</button>`;
+  if ($('prev')) { $('prev').onclick = () => go(page - 1); $('next').onclick = () => go(page + 1); }
+}
+function go(n) { page = n; load(); scrollTo(0, 0); }
+$('grid').addEventListener('click', async e => {
+  const code = e.target.dataset.report;
+  if (!code || !confirm(`Report ${code} as something that should not be here?`)) return;
+  const r = await fetch(`/api/tsfp/v1/maps/${code}/report`, { method: 'POST' });
+  e.target.textContent = r.ok ? 'REPORTED' : 'TRY LATER';
+  e.target.disabled = true;
+});
+let timer;
+$('q').oninput = () => { clearTimeout(timer); timer = setTimeout(() => go(1), 300); };
+$('sort').onchange = $('mode').onchange = () => go(1);
+load();
+</script>
+</body>
+</html>
