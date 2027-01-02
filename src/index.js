@@ -17,7 +17,10 @@ import { MailService } from './services/MailService.js';
 import { SocialService } from './services/SocialService.js';
 import { MessageService } from './services/MessageService.js';
 import { EventService } from './services/EventService.js';
+import { FaceService } from './services/FaceService.js';
+import { GameSheets } from './services/GameSheets.js';
 import { IconService } from './services/IconService.js';
+import { RewardsService } from './services/RewardsService.js';
 import { TsfpService } from './services/TsfpService.js';
 import { AdminAuth } from './middleware/adminAuth.js';
 import accountRouter from './controllers/AccountController.js';
@@ -56,11 +59,17 @@ app.use(session({
 const accounts = new AccountService(data);
 const auth = new AdminAuth({ accounts, sessions, ipService: { addBan() {} } });
 const tsfp = new TsfpService(data, validate), links = new LinkService(data, accounts), mail = new MailService(data);
+// games you are making: put their harbor.json in data/games/ and start again
+const sheets = new GameSheets(data);
+for (const id of Object.keys(sheets.kept)) console.log(`on Harbor here: ${id}`);
 const social = new SocialService(data, accounts);
 social.messages = new MessageService(data, social);
 social.events = new EventService(data, social);
-accounts.onRemove = id => { social.forget(id); social.messages.forget(id); social.events.forget(id); };
-for (const s of ['SIGTERM', 'SIGINT']) process.once(s, () => { social.flush(); social.messages.flush(); process.exit(0); });
+social.rewards = new RewardsService(data, social);
+social.faces = new FaceService();
+social.faces.load().catch(e => console.error('[social] no pictures for the games:', e.message));
+accounts.onRemove = id => { social.forget(id); social.messages.forget(id); social.events.forget(id); social.rewards.forget(id); };
+for (const s of ['SIGTERM', 'SIGINT']) process.once(s, () => { social.flush(); social.messages.flush(); social.rewards.flush(); process.exit(0); });
 
 app.use('/api/account', express.json(), accountRouter(accounts, auth, tsfp, links, mail));
 app.use('/api/link/v1', linkRouter(links));

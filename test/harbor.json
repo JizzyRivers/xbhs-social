@@ -1,0 +1,70 @@
+{
+  "harbor": 1,
+  "id": "star-catch",
+  "name": "Star Catch",
+  "modes": {
+    "solo": {
+      "name": "Alone",
+      "solo": true
+    },
+    "duel": {
+      "name": "Duel",
+      "versus": true
+    }
+  },
+  "maps": {
+    "meadow": "1. Meadow",
+    "harbor": "2. Harbor",
+    "storm": "3. Storm"
+  },
+  "stats": {
+    "score": 100000,
+    "stars": 500,
+    "gold": 100,
+    "bumps": 500
+  },
+  "boards": {
+    "best": {
+      "name": "Best round",
+      "best": "score",
+      "modes": [
+        "solo",
+        "duel"
+      ]
+    },
+    "stars": {
+      "name": "Stars",
+      "total": "stars"
+    },
+    "duels": {
+      "name": "Duels won",
+      "best": "score",
+      "modes": [
+        "duel"
+      ],
+      "won": true
+    }
+  },
+  "achievements": [
+    { "id": "first", "title": "First light", "words": "Finish a round alone", "points": 10, "rule": {"count": 1, "mode": "solo"} },
+    { "id": "ten", "title": "A handful", "words": "Catch 10 stars in one round", "points": 10, "rule": {"match": {"stars": 10}} },
+    { "id": "thirty", "title": "A pocketful", "words": "Catch 30 stars in one round", "points": 30, "rule": {"match": {"stars": 30}} },
+    { "id": "fifty", "title": "A skyful", "words": "Catch 50 stars in one round", "points": 70, "rule": {"match": {"stars": 50}} },
+    { "id": "gold", "title": "Struck gold", "words": "Catch 3 golden stars in one round", "points": 30, "rule": {"match": {"gold": 3}} },
+    { "id": "midas", "title": "Midas", "words": "Catch 6 golden stars in one round", "points": 80, "rule": {"match": {"gold": 6}} },
+    { "id": "clean", "title": "Not a scratch", "words": "Win a round without touching a rock", "points": 40, "rule": {"match": {"bumps": 0}, "won": true} },
+    { "id": "meadow", "title": "Out of the grass", "words": "Win in Meadow", "points": 20, "rule": {"match": {"stars": 1}, "map": "meadow", "won": true} },
+    { "id": "harbor", "title": "Ship shape", "words": "Win in Harbor", "points": 30, "rule": {"match": {"stars": 1}, "map": "harbor", "won": true} },
+    { "id": "storm", "title": "Weathered", "words": "Win in Storm", "points": 50, "rule": {"match": {"stars": 1}, "map": "storm", "won": true} },
+    { "id": "everywhere", "title": "Around the sky", "words": "Win on all 3 maps alone", "points": 60, "rule": {"maps": 3, "mode": "solo"} },
+    { "id": "cleansweep", "title": "Untouchable", "words": "Win on all 3 maps without touching a rock", "points": 100, "rule": {"each": 3, "match": {"bumps": 0}, "won": true} },
+    { "id": "duel", "title": "Two in the sky", "words": "Play a duel online", "points": 20, "rule": {"count": 1, "mode": "duel"} },
+    { "id": "win", "title": "Mine, all mine", "words": "Win a duel", "points": 30, "rule": {"count": 1, "mode": "duel", "won": true} },
+    { "id": "win10", "title": "Sky high", "words": "Win 10 duels", "points": 70, "rule": {"count": 10, "mode": "duel", "won": true} },
+    { "id": "win25", "title": "Out of this world", "words": "Win 25 duels", "points": 100, "rule": {"count": 25, "mode": "duel", "won": true} },
+    { "id": "stars100", "title": "Collector", "words": "Catch 100 stars", "points": 20, "rule": {"total": {"stars": 100}} },
+    { "id": "stars1000", "title": "Astronomer", "words": "Catch 1,000 stars", "points": 60, "rule": {"total": {"stars": 1000}} },
+    { "id": "stars5000", "title": "Galaxy", "words": "Catch 5,000 stars", "points": 100, "rule": {"total": {"stars": 5000}} },
+    { "id": "hours", "title": "Stargazer", "words": "Play for 3 hours", "points": 70, "rule": {"hours": 3} }
+  ]
+}

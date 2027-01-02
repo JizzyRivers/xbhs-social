@@ -7,6 +7,7 @@ import { mkdir, rename, writeFile } from 'fs/promises';
 import { join } from 'path';
 import sharp from 'sharp';
 import { SocialError } from './SocialService.js';
+import { isOurs } from './GameSheets.js';
 import { GAMES } from '../social/games.js';
 
 export const MAX_ICON = 4 * 1024 * 1024;
@@ -26,7 +27,7 @@ export class IconService {
   /** its address has the picture's mark in it, so it can be kept for good */
   url(game, award) {
     const mark = this.marks.get(`${game}.${award}`);
-    return mark ? `/api/social/v1/icons/${game}/${award}/${mark}.webp` : `/players/icons/${game}/${award}.svg`;
+    return mark ? `/api/social/v1/icons/${game}/${award}/${mark}.webp` : isOurs(game) ? `/players/icons/${game}/${award}.svg?v=e89f2730` : `/players/icons/any.svg?v=e89f2730`;
   }
   file(game, award) {
     const key = this._key(game, award);

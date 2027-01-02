@@ -19,7 +19,8 @@ export const MAP_SIZE = 0x8000;
 export const CODE = new RegExp(`^[${CODE_ALPHABET}]{6}$`);
 const DAY = 24 * 60 * 60 * 1000;
 const KEEP_DAYS = 90;            // not listed and not downloaded for this long: gone
-const MAX_WAITING = 2000;        // pending and unlisted together, 64 MB
+const MAX_WAITING = 10_000;      // pending and unlisted together, 320 MB
+export const WAITING_EACH = 40;  // and of these from one player: nobody can fill it for the others
 const REPORTS_TO_HIDE = 3;       // from as many addresses
 
 export class TsfpError extends Error {
@@ -60,9 +61,15 @@ export class TsfpService {
     if (old.length) this.save();
   }
 
-  save() { clearTimeout(this.timer); this.timer = null; writeJson(this.path, this.data); }
-  // downloads and votes are written a moment later, together
-  saveSoon() { this.timer ??= setTimeout(() => this.save(), 2000); }
+  save() {
+    clearTimeout(this.timer); this.timer = null;
+    const from = performance.now();
+    writeJson(this.path, this.data);
+    this.took = performance.now() - from;
+  }
+  // downloads and votes are written a moment later, together. The store waits while it
+  // writes, so the longer that takes the less often: a hundredth of the time at most
+  saveSoon() { this.timer ??= setTimeout(() => this.save(), Math.max(2000, (this.took ?? 0) * 100)); }
   file(m) { return join(this.files, `${m.code}.map`); }
   // addresses are kept only like this, to tell one voter from another
   who(ip) { return createHmac('sha256', this.data.salt).update(String(ip)).digest('hex').slice(0, 16); }
@@ -101,8 +108,12 @@ export class TsfpService {
       }
       return { map: old, isNew: false };
     }
-    if (this.data.maps.filter(m => m.state === 'pending' || m.state === 'unlisted').length >= MAX_WAITING) {
-      throw new TsfpError('full', 'Too many maps are waiting: try again later', 503);
+    const waiting = this.data.maps.filter(m => m.state === 'pending' || m.state === 'unlisted');
+    if (waiting.length >= MAX_WAITING) throw new TsfpError('full', 'Too many maps are waiting: try again later', 503);
+    // (without an account the address says who it is)
+    const by = this.who(ip);
+    if (waiting.filter(m => (userId ? m.userId === userId : !m.userId && m.by === by)).length >= WAITING_EACH) {
+      throw new TsfpError('full', `${WAITING_EACH} of your maps are waiting for a look: more after that`, 429);   // (the game shows these words)
     }
     let code;
     do { code = randomCode(6); } while (this.byCode.has(code));
@@ -110,7 +121,7 @@ export class TsfpService {
       code, sha256: hash, size: data.length, name: clean(seen.name, 32) || 'Untitled', text: clean(seen.text, 224),
       author: clean(author, 24) || 'Unknown', story: !!seen.story, modes: Number(seen.modes) >>> 0, tileSet: Number(seen.tileSet) >>> 0,
       plan: planOf(data), planned: PLAN, state: 'pending', created: now(), used: now(), downloads: 0, votes: {}, reports: [],
-      owner: ownerKey ? sha256(ownerKey) : null, userId, by: this.who(ip),
+      owner: ownerKey ? sha256(ownerKey) : null, userId, by,
     };
     writeFileSync(`${this.file(map)}.new`, data);
     renameSync(`${this.file(map)}.new`, this.file(map));

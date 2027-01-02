@@ -4,11 +4,12 @@ import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AccountService } from '../src/services/AccountService.js';
+import { GAMES, fits } from '../src/social/games.js';
 import { SocialService, SocialError, helloSeal, sessionKey, upSeal, downSeal } from '../src/services/SocialService.js';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..'), roots = [];
@@ -127,21 +128,73 @@ test('a match: counted once, sure when both say the same, records and awards', a
   const id = newId();
   const a = await ann.xbox.turn(...match(id, 0, { rows: ROWS }));
   assert.deepEqual(of(a, 'counted'), [[id, '1']]);
-  assert.deepEqual(of(a, 'won').map(w => w[0]), ['first', 'clean', 'sharp']);
+  const has = (who, ...keys) => keys.map(k => !!social._player(who.id, 'bruteforce').awards[k]);
+  assert.equal(of(a, 'won').length, 4, 'the rest comes with the next answers');
+  assert.deepEqual(has(ann, 'first', 'clean', 'sharp', 'level-1', 'hundred'), [true, true, true, true, false]);
   assert.deepEqual(of(a, 'best'), [['mission', '1', '30', '0']]);
   assert.equal(social.board('bruteforce', 'mission', '1')[0].sure, false);
   const b = await bob.xbox.turn(...match(id, 1, { rows: ROWS }));
   assert.deepEqual(of(b, 'met'), [['ann']]);
-  assert.deepEqual(of(b, 'won').map(w => w[0]), ['first'], 'lost one, and two headshots');
+  assert.deepEqual(has(bob, 'first', 'level-1', 'clean', 'sharp'), [true, true, false, false], 'lost one, and two headshots');
   assert.deepEqual(social.board('bruteforce', 'mission', '1').map(r => [r.name, r.value, r.sure]), [['ann', 30, true], ['bob', 12, true]]);
   assert.deepEqual(of(await ann.xbox.turn(...match(id, 0, { rows: ROWS })), 'counted'), [[id, '0']]);
   assert.equal(social.board('bruteforce', 'kills')[0].value, 30, 'not twice');
   assert.deepEqual(social.mine(ann.id).met.map(m => m.name), ['bob']);
   // a lost mission counts its kills, and is no record
   const lost = await ann.xbox.turn(...match(newId(), 0, { won: 0, rows: ['score=90,kills=90,heads=0,lost=2', 'score=1,kills=1,heads=0,lost=1'] }));
-  assert.deepEqual([of(lost, 'best'), of(lost, 'won').map(w => w[0])], [[], ['hundred']]);
+  assert.deepEqual([of(lost, 'best'), has(ann, 'hundred')], [[], [true]]);
   social.flush();
   assert.equal(readFileSync(join(root, 'logs', 'matches.log'), 'utf8').trim().split('\n').length, 3);
+});
+
+test('achievements: each game has 1,000 points, a badge for each, and words a console has room for', () => {
+  for (const [game, g] of Object.entries(GAMES)) {
+    assert.equal(Object.values(g.awards).reduce((n, a) => n + a[2], 0), 1000, game);
+    assert.equal(new Set(Object.values(g.awards).map(a => a[0])).size, Object.keys(g.awards).length, `${game}: a title twice`);
+    for (const [key, [title, words, , rule]] of Object.entries(g.awards)) {
+      assert.ok(key.length < 32 && title.length <= 48 && words.length <= 90, `${game} ${key}`);
+      assert.ok(existsSync(new URL(`../site/players/icons/${game}/${key}.svg`, import.meta.url)), `${game} ${key} has a badge`);
+      if (rule.mode) assert.ok(Object.hasOwn(g.modes, rule.mode), key);
+      for (const m of [...(rule.of ?? []), ...(rule.map ? [rule.map] : [])]) assert.ok(Object.hasOwn(g.maps, m), `${game} ${key} ${m}`);
+      for (const k of Object.keys({ ...rule.match, ...rule.total, ...(rule.accuracy && { shots: 1, hits: 1 }) })) assert.ok(Object.hasOwn(g.stats, k), `${game} ${key} ${k}`);
+      if (rule.of) assert.ok(rule.maps <= new Set(rule.of).size, key);
+    }
+  }
+});
+
+test('many achievements at once: a few with each answer, none lost, and the news keeps room', async () => {
+  const { social, who: { ann } } = await people('ann');
+  await ann.xbox.hello();
+  const p = social._player(ann.id, 'bruteforce');
+  Object.assign(p, { seconds: 40 * 3600, totals: { kills: 5000, heads: 1000 }, won: { mission: Object.fromEntries(Object.keys(GAMES.bruteforce.maps).map(m => [m, 1])) }, counts: { mission: 60, 'mission+': 60 } });
+  const told = [], first = await ann.xbox.turn(...match(newId(), 0, { rows: ROWS }));
+  let some = of(first, 'won');
+  assert.equal(some.length, 4);
+  assert.equal(some[0][0], 'campaign', 'the best ones first');
+  while (some.length) { assert.ok(some.length <= 4); told.push(...some.map(w => w[0])); some = of(await ann.xbox.turn(), 'won'); }
+  assert.deepEqual([...told].sort(), Object.keys(p.awards).sort());
+  assert.ok(told.length > 25, String(told.length));
+  assert.equal(social.news().filter(n => n.kind === 'award').length, 3);
+});
+
+test('the rules: on different maps, in time, on target, with how many, on one map', () => {
+  const row = { kills: 1, shots: 100, hits: 65, lost: 0 }, m = { mode: 'x', map: 'a', won: true, seconds: 299, players: 4, row };
+  assert.ok(fits({ under: 300 }, m) && !fits({ under: 299 }, m) && !fits({ under: 300 }, { ...m, seconds: 0 }));
+  assert.ok(fits({ accuracy: [65, 100] }, m) && !fits({ accuracy: [66, 100] }, m) && !fits({ accuracy: [65, 101] }, m) && !fits({ accuracy: [50, 0] }, { ...m, row: { shots: 10 } }));
+  assert.ok(fits({ players: 4 }, m) && !fits({ players: 5 }, m) && fits({ map: 'a' }, m) && !fits({ map: 'b' }, m));
+  assert.ok(!fits({ won: true }, { ...m, won: false }) && !fits({ mode: 'y' }, m));
+});
+
+test('on each of so many maps: the same map counts once, and only when it was done right', async () => {
+  const { social, who: { ann } } = await people('ann');
+  await ann.xbox.hello();
+  const clean = 'score=1,kills=1,heads=0,lost=0', not = 'score=1,kills=1,heads=0,lost=1', play = (map, row, won = 1) => ann.xbox.turn(...match(newId(), 0, { map, won, rows: [row, clean] }));
+  for (const m of ['1', '1', '2', '3', '4']) await play(m, clean);
+  await play('5', not); await play('5', clean, 0);
+  const p = social._player(ann.id, 'bruteforce'), far = () => social.achievements(ann.id).find(g => g.game === 'bruteforce').awards.find(a => a.id === 'clean5');
+  assert.deepEqual([p.awards.clean5, far().progress], [undefined, [4, 5]]);
+  await play('5', clean);
+  assert.ok(p.awards.clean5 && far().at);
 });
 
 test('deathmatch: one wins, the other does not, and it is still sure', async () => {
@@ -202,9 +255,13 @@ test('many friends: the answer still fits a console', async () => {
     await c.hello(); await c.turn('at\tplaying\t' + 'x'.repeat(48) + '\t1');
   }
   await ann.xbox.hello();
-  const raw = social.turn(ann.xbox.body([]));
+  // and with a whole career's achievements waiting
+  Object.assign(social._player(ann.id, 'bruteforce'), { seconds: 90 * 3600, totals: { kills: 9000, heads: 9000 }, won: { mission: Object.fromEntries(Object.keys(GAMES.bruteforce.maps).map(m => [m, 1])) } });
+  const raw = social.turn(ann.xbox.body(match(newId(), 0, { rows: ROWS })));
   assert.ok(Buffer.byteLength(raw) <= 4096, String(raw.length));
-  assert.ok(Number(of(ann.xbox.open(raw), 'more')[0][0]) > 0);
+  const answer = ann.xbox.open(raw);
+  assert.equal(of(answer, 'won').length, 4);
+  assert.ok(Number(of(answer, 'more')[0][0]) > 0);
 });
 
 test('how many play now: numbers, no names, not those who hide', async () => {
@@ -258,6 +315,15 @@ test('over the real server: linked key, website, and another site shut out', asy
     assert.deepEqual(board.map(r => [r.name, r.value]), [['ann', 30]]);
     assert.equal((await (await fetch(base + '/social/v1/news')).json()).length, 4);
     assert.equal((await fetch(base + '/social/v1/players/ann')).status, 200);
+    // Dukes and the locker (the public copy has none)
+    if (existsSync(join(repo, 'src/services/RewardsService.js'))) {
+      assert.equal((await fetch(base + '/social/v1/rewards')).status, 401);
+      assert.ok((await ann.call('/social/v1/rewards')).body.dukes > 0, 'the achievements paid');
+      assert.equal((await ann.call('/social/v1/rewards/buy', { item: 'moon' })).status, 400);
+      assert.deepEqual((await ann.call('/social/v1/rewards/wear', { kind: 'avatar', item: 'duke' })).body.look, { avatar: 'duke' });
+      assert.equal((await ann.call('/social/v1/rewards/wear', { kind: 'avatar', item: 'orb' }, 'text/plain')).status, 415);
+      assert.deepEqual((await (await fetch(base + '/social/v1/players/ann')).json()).look, { avatar: 'duke' });
+    }
     assert.equal((await fetch(base + '/social/v1/boards/constructor/kills')).status, 404);
   } finally { await new Promise(r => { child.on('close', r); child.kill(); }); }
 });

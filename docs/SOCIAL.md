@@ -13,6 +13,25 @@ in xboxgames-online). A game without that file plays on without all this.
 xboxgames-online does, and `test/social.test.js` there runs it against this
 store.
 
+## Achievements
+
+Each game has 1,000 Gamerscore, whatever the number of its achievements
+(`src/social/games.js`; the kinds of rules are explained at its top).
+
+- A new one works with the builds players already have, as long as it asks only
+  for numbers the game sends. To add one, take its points from others of that
+  game, and never remove one or make it worth less: players have them, and each
+  point was paid as a Duke.
+- What the totals and the won levels already say is given with a player's next
+  match. `each` (on so many different maps) needs more than that: it is counted in
+  the player's `marks`, from the day the achievement exists.
+- A console has room for 8 events. So it hears of 4 achievements with each answer,
+  the biggest first, and the rest with the next ones. The news gets 3 a match.
+- Each needs a badge, `site/players/icons/<game>/<achievement>.svg`.
+  `python tools/award-icons.py` draws the missing ones.
+- Browsers and Cloudflare keep css, js and pictures for hours, so their addresses
+  end in a mark of what is in them. After changing one: `node tools/stamp.js`.
+
 ## Adding a game
 
 1. An entry in `src/social/games.js`: its modes, the numbers it may send and
@@ -30,6 +49,15 @@ store.
    of its matches), so send what the match itself worked out, not a pad or a
    clock of one console.
 5. Show `social_next`'s events: achievements, a new best, who asks, who calls.
+
+## The launchers
+
+Nomad and Pharos say hello too, as `nomad` and `pharos` (`APPS` in games.js).
+Friends see that somebody is there, and so does Discord for who allowed it. A
+launcher is not a game: no state, no room, no invites, no matches, it is not in
+the numbers of who plays, and being there is not "last played". When a game
+starts on the same Xbox its hello ends the launcher's session, and on two Xboxes
+the game is what is shown.
 
 ## Talking to it
 
@@ -65,11 +93,14 @@ the way back, over everything before the line with the seal.
     say <TAB> name <TAB> a message, up to 500 letters
     read <TAB> name <TAB> id of the last message that was shown
     mail
+    looks
+    discord, or discord <TAB> start or stop, or discord <TAB> show <TAB> 1 or 0
     bye
     seal <TAB> ...
 
 `mail`, once after hello, says that this game can show messages and events; a
-game that does not say it never gets `unread`, `note` or `event`. `row` belongs to the `match` before it. When no answer came, send the same
+game that does not say it never gets `unread`, `note` or `event`. `looks` is the same for `look`: this game can draw what
+people wear. `row` belongs to the `match` before it. When no answer came, send the same
 number with the same lines again: it is done once and answered the same. The
 answer:
 
@@ -88,6 +119,8 @@ answer:
     friend <TAB> name <TAB> 0
     friend <TAB> name <TAB> 1 in this game, 2 in another <TAB> game <TAB> state <TAB> text <TAB> 1 if open <TAB> public key
     more <TAB> how many friends did not fit
+    look <TAB> name <TAB> picture <TAB> color, 6 hex <TAB> title
+    discord <TAB> ... (below)
 
 Call every 15 seconds, every 30 in a match, or a second after there is
 something to say. Somebody is there for 90 seconds after the last one. A
@@ -96,6 +129,33 @@ session is forgotten after 10 minutes, or when the store starts again.
 What goes wrong before the seal can be checked is one line without a seal:
 `error <TAB> word <TAB> message`. `session`: say hello again. `account`: the
 console is not linked any more. `slow`, `full`, `server`: later.
+
+### What people wear
+
+`look` comes for the console's own account and for friends, once in a session
+and again when it changed, so keep them; what is not worn is empty, and nobody
+gets a line who never wore anything. The picture is an id of 16 hex: `POST face`
+with nothing but the id answers the picture in base64, 64 x 64 in DXT1 (2048
+bytes, 2732 letters), avatar and frame in one. It has no seal; the id is the
+start of the BLAKE2b (64 bytes) of those 2048 bytes, so check it, and then it
+can be kept for good. 404: no such picture, do not ask again.
+
+### Discord
+
+After `discord` every answer has one such line, and `start` asks for a code:
+
+    discord <TAB> off: cannot be linked here
+    discord <TAB> none: not linked yet
+    discord <TAB> busy: a code is on its way
+    discord <TAB> code <TAB> web <TAB> code: type it in at discord.com/activate
+    discord <TAB> code <TAB> bot <TAB> code: type /link and the code on our Discord server
+    discord <TAB> linked <TAB> name <TAB> 1 or 0: what they play is shown there or not
+    discord <TAB> linked <TAB> name <TAB> 2: linked, but `start` is needed once before it can be shown
+    discord <TAB> linked <TAB> name <TAB> (empty): linked, and showing it is not there
+    discord <TAB> wrong <TAB> words for the player
+
+`web` is there when the store has the Discord app (discord-app.json) and allows
+both the link and the showing; `bot` is the link alone. Unlinking: the account page.
 
 ### Invites
 
@@ -119,6 +179,7 @@ for.)
 
 - When somebody plays and what: their friends, unless they switch it off.
 - Records and achievements: everybody, by account name, unless switched off.
+- Who is looking for a game: everybody who is signed in, and our Discord server.
 - Blocking is not told to who is blocked.
 - `social.json` goes with an account when it is removed.
 
@@ -138,6 +199,47 @@ for.)
 - `award-icons/`: pictures staff put in the place of ours in
   `site/players/icons/<game>/<achievement>.svg`. A new achievement needs one there.
 - The page may use the microphone only because nginx says so for `/players/`.
+
+## Looking for a game
+
+`LookingService.js`, `looking.json`: one list behind the website (`GET looking`,
+`POST looking {game, minutes}`, `looking/stop`, `looking/auto {on}`, `looking/in
+{id}`), our Discord server (`/l4g`, a card in #find-a-game, the L4G roles) and the
+games. Who is on it said so; an open room puts somebody there only when they
+switched that on. It ends with its time, or when their match starts.
+
+- A game with `mail` tells a player who is looking who else is, as an `event` line
+  with 0 minutes: every game can show that one.
+- "I am in" cannot carry a room's code, the store has none. It writes to the host,
+  whose console sends the invite; people who are not friends are asked to be.
+- Who comes to an open game night has the game's L4G role from 15 minutes before
+  until it ends. "Interested" on Discord counts as coming, for linked accounts.
+
+## Dukes, seasons, the locker
+
+`src/social/rewards.js` has every number and item, `rewards.json` what players
+have. Never for real money, and nothing in it changes how a game plays.
+
+- **XP** comes per minute of a match, never for more minutes than went by, and
+  less after three hours a day. Half at once; the rest, the Dukes for the match
+  and the quests need a second account that sent the same result.
+- **Dukes** come from matches, achievements, quests and season levels. What was
+  played before gives some too, once, when somebody first has a page here.
+- **Pausing**: a season with `waits` is paused until the owner turns it on in the
+  admin panel (`GET`/`POST /api/admin/seasons {season, paused}`, the owner's
+  alone). Paused it takes no XP and its days do not run down; levels stay, and
+  XP gives Dukes as if no season was on. `pauses` in `rewards.json` keeps it.
+- **A season** has 30 levels and never closes. Its `timed` items are only for
+  those at level 30 before `ends`; after that nobody gets them, so never move
+  `ends` of a season that is on, and never give a `timed` item another way.
+  Midway has `days` and no dates: it starts the first time the store runs with
+  it, and `began` in `rewards.json` keeps when. Losing that file restarts it.
+- **Items** are worn by kind: avatar, frame, background, color, title. `look` in
+  a profile or a friends list has them, and is missing when nothing is worn. The
+  pictures are `site/players/cosmetics/<kind>-<item>.svg`, drawn by
+  `tools/cosmetics.py`; a new one goes into the list in `ops/install-players.sh`.
+- Website: `GET rewards`, `POST rewards/buy {item}`, `rewards/wear {kind, item or
+  null}`, `rewards/season {season or null}`.
 
 ## The website
 

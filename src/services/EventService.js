@@ -27,7 +27,7 @@ export class EventService {
   _over(e) { return e.at + e.minutes * MINUTE <= this.now(); }
   forget(id) {
     this.data.events = this.data.events.filter(e => e.by !== id);
-    for (const e of this.data.events) delete e.going[id];
+    for (const e of this.data.events) { delete e.going[id]; if (e.discord) e.discord = e.discord.filter(x => x !== id); }
     this.save();
   }
 
@@ -63,6 +63,7 @@ export class EventService {
     this.data.events.push(e);
     this.save();
     this.social.changed('events', id, ...this.social.friendsOf(id));
+    if (e.who === 'all') try { this.onOpen?.(e); } catch (x) { console.error('[social]', x.message); }
     return this._view(e, id);
   }
   answer(id, number, going) {
@@ -73,6 +74,20 @@ export class EventService {
     this.save();
     this.social.changed('events', id, ...this._told(e));
     return this._view(e, id);
+  }
+  /** who pressed "Interested" on Discord: what changed there since the last time changes here */
+  interested(number, users) {
+    const e = this.data.events.find(x => x.id === number);
+    if (!e || e.who !== 'all' || this._over(e)) return;
+    const was = e.discord ?? [], now = [...new Set(users)].slice(0, MAX_GOING);
+    const more = now.filter(id => !was.includes(id)), less = was.filter(id => !now.includes(id));
+    if (!more.length && !less.length) return;
+    e.discord = now;
+    this.save();
+    // (the host of a night stays on it)
+    for (const [list, going] of [[more, true], [less, false]]) for (const id of list) if (id !== e.by) {
+      try { this.answer(id, number, going); } catch (x) { if (!(x instanceof SocialError)) throw x; }
+    }
   }
   cancel(id, number, staff = false) {
     const e = staff ? this.data.events.find(x => x.id === number) : this._find(id, number);

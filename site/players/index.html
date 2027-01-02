@@ -4,35 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PLAYERS | XboxHomebrew.store</title>
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico?v=fd93cc67" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=67189eed" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d8c0c570">
+<link rel="manifest" href="/site.webmanifest?v=4864f605">
 <meta name="description" content="Records, achievements and friends in the online games on XboxHomebrew.store">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="/theme.js?v=d5a61931"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--cyan:#00f7ff;--magenta:#ff00ea;--green:#00ff41;--amber:#ffaa00;--dark:#0a0015;--card-bg:rgba(0,0,0,0.75)}
-body{font-family:'Orbitron',sans-serif;background:radial-gradient(ellipse at 50% 0%,#1a002e 0%,#000 70%);background-color:#000;color:#fff;min-height:100vh;overflow-x:hidden}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.025) 0px,rgba(255,255,255,.025) 1px,transparent 1px,transparent 3px);z-index:9999}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(0,247,255,.2);background:rgba(0,0,0,.6);backdrop-filter:blur(8px);position:sticky;top:0;z-index:100;gap:16px;flex-wrap:wrap}
+:root{--cyan:#00f7ff;--magenta:#ff00ea;--green:#00ff41;--amber:#ffaa00;--dark:#0a0015;--card-bg:rgba(var(--shade),0.75)}
+body{font-family:var(--display);background:var(--bg);color:rgb(var(--ink));min-height:100vh;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(var(--ink),.025) 0px,rgba(var(--ink),.025) 1px,transparent 1px,transparent 3px);z-index:9999}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(var(--c),.2);background:rgba(var(--shade),.6);backdrop-filter:blur(8px);position:sticky;top:0;z-index:100;gap:16px;flex-wrap:wrap}
 .logo-link{text-decoration:none;display:flex;align-items:center;gap:14px}
-.logo-mark{display:block;height:42px;width:auto;filter:drop-shadow(0 0 7px rgba(255,0,234,.45))}
+.logo-mark{display:block;height:42px;width:auto;filter:drop-shadow(0 0 7px rgba(var(--m),.45))}
 .logo-text{font-size:1.1rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 nav a{color:var(--cyan);text-decoration:none;font-size:.7rem;letter-spacing:2px;margin-left:28px;transition:color .2s,text-shadow .2s}
 nav a:hover{color:var(--magenta);text-shadow:0 0 10px var(--magenta)}
 nav a.active{color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
 .hero{text-align:center;padding:48px 20px 24px}
 .hero h1{font-size:2.6rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{font-family:'Share Tech Mono',monospace;color:rgba(0,247,255,.6);font-size:.8rem;letter-spacing:2px;margin-top:10px;line-height:1.6}
+.hero p{font-family:var(--text);color:rgba(var(--c),.6);font-size:.8rem;letter-spacing:2px;margin-top:10px;line-height:1.6}
 .controls{display:flex;gap:12px;padding:0 40px 18px;flex-wrap:wrap}
-.controls input,.controls select{background:rgba(0,0,0,.7);border:1px solid rgba(0,247,255,.35);color:#fff;padding:11px 14px;font-family:'Share Tech Mono',monospace;font-size:.8rem;outline:none}
-.controls select option{background:#0a0015}
-.btn{font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:2px;padding:10px 16px;border:1px solid var(--cyan);color:var(--cyan);background:transparent;cursor:pointer;text-decoration:none;display:inline-block}
+.controls input,.controls select{background:rgba(var(--shade),.7);border:1px solid rgba(var(--c),.35);color:rgb(var(--ink));padding:11px 14px;font-family:var(--text);font-size:.8rem;outline:none}
+.controls select option{background:var(--dark)}
+.btn{font-family:var(--display);font-size:.6rem;letter-spacing:2px;padding:10px 16px;border:1px solid var(--cyan);color:var(--cyan);background:transparent;cursor:pointer;text-decoration:none;display:inline-block}
 .btn:disabled{opacity:.3;cursor:default}
 .btn-dl{border-color:var(--green);color:var(--green)}
-.label{font-size:.6rem;letter-spacing:3px;color:rgba(0,247,255,.5);margin:14px 0 6px}
-.empty{text-align:center;padding:60px 20px;font-family:'Share Tech Mono',monospace;color:rgba(0,247,255,.35);font-size:.8rem;grid-column:1/-1}
+.label{font-size:.6rem;letter-spacing:3px;color:rgba(var(--c),.5);margin:14px 0 6px}
+.empty{text-align:center;padding:60px 20px;font-family:var(--text);color:rgba(var(--c),.35);font-size:.8rem;grid-column:1/-1}
 @media (max-width:700px){
   header{padding:14px 16px}
   nav a{margin-left:14px;font-size:.6rem}
@@ -41,13 +42,13 @@ nav a.active{color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
 }
 [hidden]{display:none!important}
 main{max-width:640px;margin:0 auto;padding:0 16px 60px}
-.box{background:var(--card-bg);border:1px solid rgba(0,247,255,.15);padding:20px;margin-bottom:16px}
-.box input{width:100%;background:rgba(0,0,0,.7);border:1px solid rgba(0,247,255,.35);color:#fff;padding:11px 14px;font-family:'Share Tech Mono',monospace;font-size:.85rem;outline:none;margin-bottom:10px}
+.box{background:var(--card-bg);border:1px solid rgba(var(--c),.15);padding:20px;margin-bottom:16px}
+.box input{width:100%;background:rgba(var(--shade),.7);border:1px solid rgba(var(--c),.35);color:rgb(var(--ink));padding:11px 14px;font-family:var(--text);font-size:.85rem;outline:none;margin-bottom:10px}
 .box input:focus{border-color:var(--cyan)}
-.say{font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--amber);margin-top:10px}
-.small,small{font-family:'Share Tech Mono',monospace;font-size:.72rem;line-height:1.6;color:rgba(255,255,255,.55);margin:8px 0}
+.say{font-family:var(--text);font-size:.75rem;color:var(--amber);margin-top:10px}
+.small,small{font-family:var(--text);font-size:.72rem;line-height:1.6;color:rgba(var(--ink),.55);margin:8px 0}
 .two{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-family:'Share Tech Mono',monospace;font-size:.85rem;overflow-wrap:anywhere}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(var(--ink),.08);font-family:var(--text);font-size:.85rem;overflow-wrap:anywhere}
 .small a{color:var(--cyan)}
 .warn{color:var(--amber);font-weight:400}
 nav{line-height:2}
@@ -58,82 +59,129 @@ main{max-width:1000px}
 .box form .say{flex-basis:100%;margin:0}
 .controls{padding:0 0 12px}
 .controls select{flex:1;min-width:150px}
-a.btn:hover,.btn:hover:not(:disabled){box-shadow:0 0 12px rgba(0,247,255,.35)}
+a.btn:hover,.btn:hover:not(:disabled){box-shadow:0 0 12px rgba(var(--c),.35)}
 .line a{color:var(--cyan);text-decoration:none}
 .line a:hover{color:var(--magenta)}
-.line .rank{color:rgba(0,247,255,.5);margin-right:10px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2);margin-right:10px}
+.line .rank{color:rgba(var(--c),.5);margin-right:10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(var(--ink),.2);margin-right:10px}
 .dot.on{background:var(--green);box-shadow:0 0 8px var(--green)}
 .num{color:var(--green);white-space:nowrap}
 .tick input{width:auto!important;margin:0 8px 0 0!important;vertical-align:middle}
-.tick{display:block;font-family:'Share Tech Mono',monospace;font-size:.78rem;padding:6px 0;cursor:pointer}
+.tick{display:block;font-family:var(--text);font-size:.78rem;padding:6px 0;cursor:pointer}
 /* Gamerscore */
-.gs{white-space:nowrap;color:#fff}
-.gs::before{content:"G";display:inline-block;width:1.45em;height:1.45em;line-height:1.45em;border-radius:50%;background:var(--green);color:#000;font:900 .72em/1.45em 'Orbitron',sans-serif;text-align:center;margin-right:.45em;vertical-align:.08em}
+.gs{white-space:nowrap;color:rgb(var(--ink))}
+.gs::before{content:"G";display:inline-block;width:1.45em;height:1.45em;line-height:1.45em;border-radius:50%;background:var(--green);color:var(--on);font:900 .72em/1.45em var(--display);text-align:center;margin-right:.45em;vertical-align:.08em}
 /* tabs */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.tabs a{margin:0;flex:1;min-width:112px;text-align:center;padding:12px 8px;font-size:.62rem;letter-spacing:1px;color:var(--cyan);text-decoration:none;border:1px solid rgba(0,247,255,.25);background:rgba(0,0,0,.5);white-space:nowrap}
+.tabs a{margin:0;flex:1;min-width:112px;text-align:center;padding:12px 8px;font-size:.62rem;letter-spacing:1px;color:var(--cyan);text-decoration:none;border:1px solid rgba(var(--c),.25);background:rgba(var(--shade),.5);white-space:nowrap}
 .tabs a:hover{border-color:var(--cyan)}
-.tabs a.active{background:var(--cyan);color:#000;box-shadow:0 0 14px rgba(0,247,255,.4)}
-.tabs b,.count{display:inline-block;padding:1px 6px;margin-left:6px;border-radius:9px;background:var(--magenta);color:#000;font:900 .58rem 'Orbitron',sans-serif}
+.tabs a.active{background:var(--cyan);color:var(--on);box-shadow:0 0 14px rgba(var(--c),.4)}
+.tabs b,.count{display:inline-block;padding:1px 6px;margin-left:6px;border-radius:9px;background:var(--magenta);color:var(--on);font:900 .58rem var(--display)}
 :focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+/* what is in the open tab, when that is more than one thing */
+.pills{display:flex;gap:8px;margin:-4px 0 16px}
+.pills a{margin:0;padding:7px 14px;font:.62rem var(--display);letter-spacing:1px;color:var(--cyan);text-decoration:none;border:1px solid transparent;border-radius:20px}
+.pills a.active{border-color:var(--cyan)}
+details>summary{cursor:pointer}
 /* people */
-.face{flex:none;width:40px;height:40px;line-height:38px;text-align:center;font-weight:900;font-size:.95rem;color:#fff;border:1px solid rgba(255,255,255,.35);position:relative}
-.face i{position:absolute;right:-5px;bottom:-5px;margin:0;border:2px solid #000;width:13px;height:13px}
+.face{flex:none;width:40px;height:40px;line-height:38px;text-align:center;font-weight:900;font-size:.95rem;color:rgb(var(--ink));border:1px solid rgba(var(--ink),.35);position:relative}
+.face i{position:absolute;right:-5px;bottom:-5px;margin:0;border:2px solid var(--dark);width:13px;height:13px}
 .face i:not(.on){background:#555}
 .who{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
 .who>span{min-width:0}
 .person{flex-wrap:wrap}
 /* achievements */
-.bar{height:6px;background:rgba(255,255,255,.12);margin-top:6px}
+.bar{height:6px;background:rgba(var(--ink),.12);margin-top:6px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--magenta))}
 .gameHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:4px}
 .gameHead h2{font-size:1rem;letter-spacing:1px}
 .awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin:14px 0 6px}
-.award{display:flex;gap:12px;border:1px solid rgba(255,255,255,.12);padding:12px;font-size:.72rem;background:rgba(255,255,255,.02)}
-.award img{width:60px;height:60px;flex:none;filter:grayscale(1) brightness(.55);object-fit:cover}
-.award.has{border-color:rgba(255,170,0,.7);background:rgba(255,170,0,.06)}
+.award{display:flex;gap:12px;border:1px solid rgba(var(--ink),.12);padding:12px;font-size:.72rem;background:rgba(var(--ink),.02)}
+.award img{width:48px;height:48px;flex:none;filter:grayscale(1) brightness(.55);object-fit:cover}
+.award.has{border-color:rgba(var(--a),.7);background:rgba(var(--a),.06)}
 .award.has img,.award.plain img{filter:none}
 .award div{flex:1;min-width:0}
-.award b{color:rgba(255,255,255,.75);line-height:1.5}
+.award b{color:rgba(var(--ink),.75);line-height:1.5}
 .award.has b{color:var(--amber)}
 .award small{display:block;margin:3px 0 0}
 .award .edit{font:inherit;background:none;border:0;color:var(--cyan);text-decoration:underline;cursor:pointer;padding:4px 8px 0 0;font-size:.6rem}
 .got{display:inline-flex;align-items:center;gap:10px}
 .got img{width:32px;height:32px}
+/* one tile for each game; on a phone they are in one row that one can push */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:16px}
+.tile{display:block;padding:12px 14px;border:1px solid rgba(var(--c),.25);background:rgba(var(--shade),.5);color:rgb(var(--ink));text-decoration:none;min-width:0}
+.tile b{display:block;font-size:.72rem;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile small{display:block;margin:6px 0 0}
+.tile:hover{border-color:var(--cyan)}
+.tile.active{border-color:var(--cyan);box-shadow:inset 0 -3px var(--cyan)}
+.find{width:100%;margin-bottom:10px;background:rgba(var(--shade),.7);border:1px solid rgba(var(--c),.35);color:rgb(var(--ink));padding:11px 14px;font:.85rem var(--text)}
+.pickers{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
+.chip{font:.6rem var(--display);letter-spacing:1px;padding:8px 14px;border:1px solid rgba(var(--c),.25);border-radius:20px;background:none;color:var(--cyan);cursor:pointer}
+.chip.active{background:var(--cyan);color:var(--on)}
+.pickers select{margin-left:auto;background:rgba(var(--shade),.7);border:1px solid rgba(var(--c),.35);color:rgb(var(--ink));padding:8px 10px;font:.78rem var(--text);color-scheme:var(--scheme)}
+.pickers select option{background:var(--dark)}
+.awards.short>.award:nth-child(n+7){display:none}
+.more-btn{margin:6px 0 10px}
+.of{opacity:.75;margin-left:6px}
+@media(max-width:760px){.tiles{display:flex;overflow-x:auto;padding-bottom:6px}.tile{flex:0 0 150px}.awards.short>.award:nth-child(n+5){display:none}}
+/* what they wear */
+.face .av,.face .fr{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);display:block}
+.face.worn{border-color:transparent}
+.face.big{width:84px;height:84px;line-height:82px;font-size:2rem}
+.wearTitle{color:var(--amber);font-family:var(--text);font-size:.72rem}
+.banner{background-size:cover;background-position:center;margin:-20px -20px 6px;padding:20px 20px 16px;border-bottom:1px solid rgba(var(--ink),.15);position:relative}
+.banner.on{padding-top:90px}
+.banner.on .line{background:rgba(var(--shade),.72);padding:12px;border:0}
+/* season and locker */
+.dk{white-space:nowrap;color:var(--amber);font-weight:700}
+.dk::before{content:"D";display:inline-block;width:1.45em;height:1.45em;border-radius:50%;background:var(--amber);color:var(--on);font:900 .72em/1.45em var(--display);text-align:center;margin-right:.45em;vertical-align:.08em}
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin:12px 0}
+.item{display:flex;flex-direction:column;gap:8px;border:1px solid rgba(var(--ink),.14);padding:10px;background:rgba(var(--ink),.02);font-family:var(--text);font-size:.74rem;text-align:center;overflow-wrap:anywhere}
+.item .pic{height:84px;display:flex;align-items:center;justify-content:center;background:rgba(var(--shade),.5);overflow:hidden}
+.item .pic img{height:84px;width:84px;display:block}
+.item .pic img.long{width:100%;object-fit:cover}
+.item .pic b{font-size:.8rem;padding:4px;line-height:1.5}
+.item small{margin:0}
+.item .btn{margin-top:auto;padding:9px 4px;letter-spacing:1px}
+.item.have{border-color:rgba(var(--g),.45)}
+.item.worn{border-color:var(--green);box-shadow:0 0 10px rgba(var(--g),.25)}
+.item.only{border-color:var(--amber)}
+.item.gone .pic{filter:grayscale(1) brightness(.5)}
+.quest{padding:10px 0;font-family:var(--text);font-size:.82rem}
+.quest div:first-child{display:flex;justify-content:space-between;gap:12px}
 /* messages */
 .chat{display:grid;grid-template-columns:260px 1fr;gap:16px;min-height:420px}
-.chat .list{border-right:1px solid rgba(0,247,255,.15);padding-right:12px;overflow-y:auto;max-height:560px}
-.thread{display:flex;width:100%;gap:12px;align-items:center;text-align:left;padding:10px 8px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);color:#fff;cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:.85rem}
-.thread:hover,.thread.active{background:rgba(0,247,255,.09)}
+.chat .list{border-right:1px solid rgba(var(--c),.15);padding-right:12px;overflow-y:auto;max-height:560px}
+.thread{display:flex;width:100%;gap:12px;align-items:center;text-align:left;padding:10px 8px;background:none;border:0;border-bottom:1px solid rgba(var(--ink),.08);color:rgb(var(--ink));cursor:pointer;font-family:var(--text);font-size:.85rem}
+.thread:hover,.thread.active{background:rgba(var(--c),.09)}
 .thread>span:not(.face){flex:1;min-width:0}
 .thread small{display:block;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .talk{display:flex;flex-direction:column;min-width:0}
-.talkHead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(0,247,255,.15);flex-wrap:wrap}
+.talkHead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(var(--c),.15);flex-wrap:wrap}
 #says{flex:1;height:400px;overflow-y:auto;padding:12px 4px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:78%;align-self:flex-start;background:rgba(255,255,255,.08);padding:9px 12px;font-family:'Share Tech Mono',monospace;font-size:.85rem;line-height:1.5;overflow-wrap:anywhere}
-.msg.mine{align-self:flex-end;background:rgba(0,247,255,.16)}
+.msg{max-width:78%;align-self:flex-start;background:rgba(var(--ink),.08);padding:9px 12px;font-family:var(--text);font-size:.85rem;line-height:1.5;overflow-wrap:anywhere}
+.msg.mine{align-self:flex-end;background:rgba(var(--c),.16)}
 .msg small{display:block;margin:4px 0 0;font-size:.65rem}
 .msg button{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0 0 0 8px;opacity:.8}
 audio{height:36px;width:260px;max-width:100%;display:block}
-.dayLine{align-self:center;font-family:'Share Tech Mono',monospace;font-size:.68rem;color:rgba(255,255,255,.45)}
+.dayLine{align-self:center;font-family:var(--text);font-size:.68rem;color:rgba(var(--ink),.45)}
 #write{padding-top:12px;align-items:center}
 #rec{padding-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.live{color:#ff4d6d;font-family:'Share Tech Mono',monospace;font-size:.85rem}
+.live{color:#ff4d6d;font-family:var(--text);font-size:.85rem}
 .live::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff4d6d;margin-right:8px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.2}}
 /* events */
-.event{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);font-family:'Share Tech Mono',monospace;font-size:.82rem;line-height:1.6}
+.event{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid rgba(var(--ink),.1);font-family:var(--text);font-size:.82rem;line-height:1.6}
 .event.over{opacity:.5}
-.when{text-align:center;border:1px solid rgba(0,247,255,.35);align-self:start;padding-bottom:6px}
-.when b{display:block;background:var(--cyan);color:#000;font:900 .62rem/2 'Orbitron',sans-serif}
-.when strong{display:block;font:900 1.5rem/1.5 'Orbitron',sans-serif}
-.event h3{font:700 .92rem/1.5 'Orbitron',sans-serif;overflow-wrap:anywhere}
+.when{text-align:center;border:1px solid rgba(var(--c),.35);align-self:start;padding-bottom:6px}
+.when b{display:block;background:var(--cyan);color:var(--on);font:900 .62rem/2 var(--display)}
+.when strong{display:block;font:900 1.5rem/1.5 var(--display)}
+.event h3{font:700 .92rem/1.5 var(--display);overflow-wrap:anywhere}
 .event .two{justify-content:flex-start;margin-top:10px}
 #plan{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#plan label{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:rgba(0,247,255,.7)}
-#plan label>input,#plan label>select{display:block;width:100%;min-width:0;margin-top:4px;background:rgba(0,0,0,.7);border:1px solid rgba(0,247,255,.35);color:#fff;color-scheme:dark;padding:11px 12px;font-family:'Share Tech Mono',monospace;font-size:.85rem}
-#plan select option{background:#0a0015}
+#plan label{font-family:var(--text);font-size:.72rem;color:rgba(var(--c),.7)}
+#plan label>input,#plan label>select{display:block;width:100%;min-width:0;margin-top:4px;background:rgba(var(--shade),.7);border:1px solid rgba(var(--c),.35);color:rgb(var(--ink));color-scheme:var(--scheme);padding:11px 12px;font-family:var(--text);font-size:.85rem}
+#plan select option{background:var(--dark)}
 #plan .wide{grid-column:1/-1}
 @media(max-width:760px){
   .chat{grid-template-columns:1fr}
@@ -146,14 +194,17 @@ audio{height:36px;width:260px;max-width:100%;display:block}
 @media(min-width:761px){#back{display:none}}
 @media(prefers-reduced-motion:reduce){.live::before{animation:none}}
 </style>
-<link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/menu.css?v=bc99425b">
+<link rel="stylesheet" href="/theme.css?v=a3522d1d">
 </head>
 <body>
 <header>
-  <a class="logo-link" href="/"><img class="logo-mark" src="/logo.svg" alt="" width="468" height="416"><span class="logo-text">XBOXHOMEBREW</span></a>
+  <a class="logo-link" href="/"><img class="logo-mark" src="/logo.svg?v=2c41494e" alt="" width="468" height="416"><span class="logo-text">XBOXHOMEBREW</span></a>
   <nav aria-label="Site">
     <a href="/">HOME</a>
     <a href="/browse/">STORE</a>
+    <a href="/proteus/">PROTEUS</a>
+    <a href="/harbor/">HARBOR</a>
     <a href="/maps/">HALO MAPS</a>
     <a href="/timesplitters/">TIMESPLITTERS MAPS</a>
     <a href="/submit/">SUBMIT AN APP</a>
@@ -162,31 +213,31 @@ audio{height:36px;width:260px;max-width:100%;display:block}
   </nav>
 </header>
 
-<script src="/social.js"></script>
+<script src="/social.js?v=9a4f5199"></script>
 <section class="hero"><h1 id="title">PLAYERS</h1><p id="sub">Friends, messages, achievements and game nights</p></section>
 
 <main>
+  <div class="box" id="signIn" hidden><p class="small" style="margin-top:0">Sign in to add friends, write to them and collect achievements.</p>
+    <a class="btn btn-dl" href="/account/?next=/players/">SIGN IN</a> <a class="btn" href="/account/?next=/players/#new">NEW ACCOUNT</a></div>
   <nav class="tabs" id="tabs" aria-label="Players"></nav>
-  <div class="box" id="signIn" hidden><p class="small">Friends, messages and your own achievements: sign in, and link your Xbox once.</p><a class="btn btn-dl" href="/account/?next=/players/">SIGN IN</a></div>
+  <nav class="pills" id="pills" aria-label="In this tab" hidden></nav>
   <p class="say" id="say" role="status"></p>
 
   <section data-tab="profile" hidden><div class="box" id="profile"></div></section>
 
   <section data-tab="friends" hidden>
     <div class="box">
+      <form id="add"><input name="name" placeholder="Add a friend by name" aria-label="Add a friend by name" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" required>
+        <button class="btn btn-dl">ADD</button></form>
       <div id="asks"></div>
       <div id="list"></div>
-      <div class="label">ADD A FRIEND</div>
-      <form id="add"><input name="name" placeholder="Their name here" aria-label="Name" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" required>
-        <button class="btn btn-dl">ASK</button></form>
       <div id="met"></div>
       <div id="rest"></div>
     </div>
-    <div class="box">
-      <div class="label">PRIVACY</div>
-      <label class="tick"><input type="checkbox" id="presence"> My friends see when I play, and what</label>
+    <details class="box"><summary class="small" style="margin:0">What others see of you</summary>
+      <label class="tick" style="margin-top:10px"><input type="checkbox" id="presence"> My friends see when I play, and what</label>
       <label class="tick"><input type="checkbox" id="boards"> Everybody sees my records, achievements and Gamerscore</label>
-    </div>
+    </details>
   </section>
 
   <section data-tab="messages" hidden>
@@ -203,12 +254,24 @@ audio{height:36px;width:260px;max-width:100%;display:block}
     <p class="small">Only friends can write to each other. Voice messages are kept for 30 days. Our staff can read a message only if the person who got it reports it.</p>
   </section>
 
+  <section data-tab="season" hidden><div id="seasonBox"></div></section>
+
+  <section data-tab="locker" hidden><div id="lockerBox"></div></section>
+
   <section data-tab="achievements" hidden>
     <div id="awards"></div>
-    <div class="box"><div class="label">HIGHEST GAMERSCORE</div><div id="scores"></div></div>
   </section>
 
+  <section data-tab="ranking" hidden><div class="box"><div class="label" style="margin-top:0">HIGHEST GAMERSCORE</div><div id="scores"></div></div></section>
+
   <section data-tab="events" hidden>
+    <div class="box"><div class="label" style="margin-top:0">LOOKING FOR A GAME</div><div id="looking"></div>
+      <form id="look" class="controls" style="padding:0;margin-top:14px" hidden>
+        <select name="game" aria-label="Game"></select>
+        <select name="minutes" aria-label="For how long"><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option></select>
+        <button class="btn btn-dl">I WANT TO PLAY</button></form>
+      <label class="tick" id="lookAuto" style="margin-top:12px" hidden><input type="checkbox" id="auto"> Put me here whenever I open a room on my Xbox</label>
+      <p class="small" id="lookWords" hidden>Everybody signed in sees your name here, and our Discord too. It ends by itself when your match starts.</p></div>
     <div class="box"><div id="events"></div></div>
     <details class="box" id="planBox" hidden><summary class="btn btn-dl">PLAN A GAME NIGHT</summary>
       <form id="plan" style="margin-top:16px">
@@ -237,8 +300,11 @@ audio{height:36px;width:260px;max-width:100%;display:block}
 </main>
 
 <div class="more">
-  <a href="https://github.com/Team-Resurgent" target="_blank" rel="noopener">Team Resurgent on GitHub</a>
+  <a href="/discord">Our Discord</a>
   <a href="https://discord.gg/VcdSfajQGK" target="_blank" rel="noopener">Xbox-Scene Discord</a>
+  <a href="https://github.com/Team-Resurgent" target="_blank" rel="noopener">Team Resurgent on GitHub</a>
+  <a href="/terms/">Terms</a>
+  <a href="/privacy/">Privacy</a>
   <a href="/upload/">Team file upload</a>
   <a href="/admin">Admin</a>
 </div>
@@ -247,7 +313,9 @@ audio{height:36px;width:260px;max-width:100%;display:block}
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const num = n => Number(n).toLocaleString('en');
-const who = n => `<a href="/players/?name=${encodeURIComponent(n)}">${esc(n)}</a>`;
+const paint = look => (/^#[0-9a-f]{6}$/.test(look?.color ?? '') ? ` style="color:${look.color}"` : '');
+const who = (n, look) => `<a href="/players/?name=${encodeURIComponent(n)}"${paint(look)}>${esc(n)}</a>`;
+const titled = look => (look?.title ? ` <span class="wearTitle">${esc(look.title)}</span>` : '');
 const day = t => new Date(t).toLocaleDateString();
 const clock = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const score = n => `<span class="gs" title="Gamerscore">${num(n)}</span>`;
@@ -256,7 +324,8 @@ const button = (what, name, words, more = '') => `<button class="btn ${more}" da
 const none = words => `<p class="small">${words}</p>`;
 const say = words => { $('say').textContent = words ?? ''; };
 const hue = name => [...name.toLowerCase()].reduce((h, c) => (h * 31 + c.codePointAt(0)) % 360, 7);
-const face = (name, on) => `<span class="face" aria-hidden="true" style="background:hsl(${hue(name)} 60% 28%)">${esc([...name][0].toUpperCase())}${on === undefined ? '' : `<i class="dot ${on ? 'on' : ''}"></i>`}</span>`;
+const pic = (kind, key) => `/players/cosmetics/${kind}-${encodeURIComponent(key)}.svg?v=1af1f956`;
+const face = (name, on, look = {}, big = '') => `<span class="face ${big} ${look.frame ? 'worn' : ''}" aria-hidden="true" style="background:hsl(${hue(name)} 60% 28%)">${esc([...name][0].toUpperCase())}${look.avatar ? `<img class="av" src="${pic('avatar', look.avatar)}" alt="">` : ''}${look.frame ? `<img class="fr" src="${pic('frame', look.frame)}" alt="">` : ''}${on === undefined ? '' : `<i class="dot ${on ? 'on' : ''}"></i>`}</span>`;
 function ago(t) {
   const m = Math.round((Date.now() - t) / 60000);
   return m < 2 ? 'just now' : m < 60 ? `${m} minutes ago` : m < 120 ? 'an hour ago' : m < 1440 ? `${Math.floor(m / 60)} hours ago` : m < 2880 ? 'yesterday' : m < 43200 ? `${Math.floor(m / 1440)} days ago` : day(t);
@@ -273,17 +342,24 @@ let games = [], mine = null, talking = null, open = 'friends';
 
 // ── Tabs ─────────────────────────────────────────────────────────────────────
 // what is after # is the tab, and who one talks to: #messages/bob
+// one tab can hold two of the pages below; every page keeps its own address
+const TABS = { friends: ['friends'], messages: ['messages'], rewards: ['season', 'locker'], games: ['achievements', 'records', 'ranking'], events: ['events'], reports: ['reports'] };
+const WORDS = { rewards: 'REWARDS', games: 'GAMES', events: 'GAME NIGHTS', season: 'THIS WEEK', locker: 'LOCKER', achievements: 'ACHIEVEMENTS', records: 'RECORDS' };
+const word = t => WORDS[t] ?? t.toUpperCase();
 const profileOf = new URLSearchParams(location.search).get('name');
 function drawTabs() {
   const waiting = { friends: mine?.asks.length, messages: mine?.unread };
-  const all = [...(mine ? ['friends', 'messages'] : []), 'achievements', 'events', 'records', ...(mine?.staff ? ['reports'] : [])];
-  $('tabs').innerHTML = all.map(t => `<a href="/players/#${t}" ${t === open ? 'class="active" aria-current="page"' : ''}>${t.toUpperCase()}${waiting[t] ? `<b>${waiting[t]}</b>` : ''}</a>`).join('');
+  const all = [...(mine ? ['friends', 'messages', 'rewards'] : []), 'games', 'events', ...(mine?.staff ? ['reports'] : [])], here = all.find(t => TABS[t].includes(open)), pages = TABS[here] ?? [];
+  const link = (to, t, on) => `<a href="/players/#${to}" ${on ? 'class="active" aria-current="page"' : ''}>${word(t)}${waiting[t] ? `<b>${waiting[t]}</b>` : ''}</a>`;
+  $('tabs').innerHTML = all.map(t => link(TABS[t][0], t, t === here)).join('');
+  $('pills').hidden = pages.length < 2;
+  $('pills').innerHTML = pages.length < 2 ? '' : pages.map(t => link(t, t, t === open)).join('');
   showWaiting((waiting.friends ?? 0) + (waiting.messages ?? 0));
 }
-const loads = { friends: async () => {}, messages: loadThreads, achievements: loadAwards, events: loadEvents, records: loadRecords, reports: loadReports, profile: () => loadProfile(profileOf) };
+const loads = { friends: async () => {}, messages: loadThreads, season: loadRewards, locker: loadRewards, achievements: loadAwards, ranking: loadRanking, events: loadEvents, records: loadRecords, reports: loadReports, profile: () => loadProfile(profileOf) };
 async function go() {
   const [tab, name] = location.hash.slice(1).split('/');
-  const may = t => Object.hasOwn(loads, t) && t !== 'profile' && (mine || !['friends', 'messages'].includes(t)) && (t !== 'reports' || mine?.staff);
+  const may = t => Object.hasOwn(loads, t) && t !== 'profile' && (mine || !['friends', 'messages', 'season', 'locker'].includes(t)) && (t !== 'reports' || mine?.staff);
   open = may(tab) ? tab : profileOf ? 'profile' : mine ? 'friends' : 'achievements';
   let to = null;
   try { to = open === 'messages' && name ? decodeURIComponent(name) : null; } catch { /* a broken address */ }
@@ -302,13 +378,13 @@ addEventListener('hashchange', go);
 const doing = p => (p.online ? `${esc(p.gameName)}${p.text ? ' · ' + esc(p.text) : ''}${p.open ? ' · <b class="ok">you can join</b>' : ''}` : p.seen ? `last played ${ago(p.seen)}` : 'not playing');
 function drawMe(d) {
   mine = d;
-  const person = f => line(`<span class="who">${face(f.name, f.online)}<span>${who(f.name)}${f.score ? ' &nbsp;' + score(f.score) : ''}<br><small>${doing(f)}</small></span></span>`,
-    `<a class="btn btn-dl" href="/players/#messages/${encodeURIComponent(f.name)}">MESSAGE</a>` + button('drop', f.name, 'REMOVE'), 'person');
+  const person = f => line(`<span class="who">${face(f.name, f.online, f.look)}<span>${who(f.name, f.look)}${titled(f.look)}${f.score ? ' &nbsp;' + score(f.score) : ''}<br><small>${doing(f)}</small></span></span>`,
+    `<a class="btn btn-dl" href="/players/#messages/${encodeURIComponent(f.name)}">MESSAGE</a>`, 'person');
   const on = d.friends.filter(f => f.online), off = d.friends.filter(f => !f.online);
   $('asks').innerHTML = d.asks.length ? '<div class="label">WANT TO BE FRIENDS</div>' + d.asks.map(n => line(`<span class="who">${face(n)}<span>${who(n)}</span></span>`, button('yes', n, 'YES', 'btn-dl') + button('no', n, 'NO') + button('block', n, 'BLOCK'), 'person')).join('') : '';
   $('list').innerHTML = (on.length ? `<div class="label">PLAYING NOW (${on.length})</div>` + on.map(person).join('') : '')
     + (off.length ? `<div class="label">${on.length ? 'NOT PLAYING' : 'FRIENDS'} (${off.length})</div>` + off.map(person).join('') : '')
-    || none('No friends yet. Ask somebody by name, or play a match with them and they show up here.');
+    || none('No friends yet. Add somebody by name, or play a match with them and they show up here.');
   $('met').innerHTML = d.met.length ? '<div class="label">PLAYED WITH</div>' + d.met.map(m => line(`<span class="who">${face(m.name)}<span>${who(m.name)}<br><small>${esc(m.game)} · ${day(m.at)}</small></span></span>`, button('ask', m.name, 'ASK', 'btn-dl'), 'person')).join('') : '';
   $('rest').innerHTML = (d.asked.length ? none(`Asked, no answer yet: ${d.asked.map(esc).join(', ')}`) : '')
     + (d.blocked.length ? '<div class="label">BLOCKED</div>' + d.blocked.map(n => line(`<span>${esc(n)}</span>`, button('unblock', n, 'UNBLOCK'))).join('') : '');
@@ -469,13 +545,43 @@ $('rec').onclick = async e => {
 const iconOf = (game, award) => games.find(g => g.id === game)?.awards.find(a => a.id === award)?.icon ?? '/favicon.svg';
 const bar = ([has, needs]) => `<div class="bar"><i style="width:${has / needs * 100}%"></i></div><small>${num(has)} of ${num(needs)}</small>`;
 const award = (game, a, extra = '') => `<div class="award ${a.at ? 'has' : mine ? '' : 'plain'}"><img src="${esc(iconOf(game, a.id))}" alt="" loading="lazy"><div><b>${esc(a.title)}</b><br>${score(a.points)}<small>${esc(a.words)}</small>${a.at ? `<small class="ok">got it ${day(a.at)}</small>` : a.progress ? bar(a.progress) : ''}${extra}</div></div>`;
+// one game at a time: what is after #achievements/ says which
+let allAwards = [], awardGame = null, awardShow = 'all', awardSort = 'kind';
+const KINDS = { levels: 'LEVELS', skill: 'IN ONE GO', career: 'OVER TIME' }, FEW = 6;
+const share = a => (a.at ? -1 : a.progress ? a.progress[0] / a.progress[1] : 0);
+/** the first few, and a button for the rest */
+const few = cards => `<div class="awards ${cards.length > FEW ? 'short' : ''}">${cards.join('')}</div>${cards.length > FEW ? `<button class="btn more-btn" data-more>SHOW ALL ${cards.length}</button>` : ''}`;
+function drawAwards() {
+  const list = [...allAwards].sort((a, b) => b.matches - a.matches), g = list.find(x => x.game === awardGame) ?? list[0];
+  if (!g) { $('awards').innerHTML = none('Nothing here yet.'); return; }
+  awardGame = g.game;
+  const has = x => x.awards.filter(a => a.at).length;
+  const tile = x => `<a class="tile ${x === g ? 'active' : ''}" href="/players/#achievements/${esc(x.game)}" ${x === g ? 'aria-current="true"' : ''} data-find="${esc(x.name.toLowerCase())}"><b>${esc(x.name)}</b>${mine ? `<div class="bar"><i style="width:${x.mine / x.points * 100}%"></i></div><small>${num(x.mine)} of ${num(x.points)} G</small>` : `<small>${x.awards.length} achievements</small>`}</a>`;
+  const card = a => award(g.game, a, (a.have === null ? '' : `<small>${a.have}% of players have it</small>`)
+    + (mine?.staff ? `<button class="edit" data-icon="${esc(g.game)}/${esc(a.id)}">change picture</button>${iconOf(g.game, a.id).startsWith('/api/') ? `<button class="edit" data-ours="${esc(g.game)}/${esc(a.id)}">back to ours</button>` : ''}` : ''));
+  const shown = g.awards.filter(a => awardShow === 'all' || !!a.at === (awardShow === 'got'));
+  const next = mine && awardShow === 'all' && awardSort === 'kind' ? g.awards.filter(a => share(a) > 0).sort((a, b) => share(b) - share(a)).slice(0, 3) : [];
+  const sorts = { close: (a, b) => share(b) - share(a), points: (a, b) => b.points - a.points, rare: (a, b) => (a.have ?? 101) - (b.have ?? 101) };
+  const body = awardSort !== 'kind' ? few([...shown].sort(sorts[awardSort]).map(card))
+    : Object.entries(KINDS).map(([k, name]) => { const of = shown.filter(a => a.kind === k); return of.length ? `<div class="label">${name} <span class="of">${mine ? `${of.filter(a => a.at).length} of ` : ''}${of.length}</span></div>${few(of.map(card))}` : ''; }).join('');
+  const choice = (v, words) => `<button class="chip ${awardShow === v ? 'active' : ''}" data-show="${v}" aria-pressed="${awardShow === v}">${words}</button>`;
+  $('awards').innerHTML = `${list.length > 8 ? '<input class="find" id="findGame" placeholder="Find a game" aria-label="Find a game">' : ''}<div class="tiles">${list.map(tile).join('')}</div>
+    <div class="box"><div class="gameHead"><h2>${esc(g.name)}</h2><span class="small">${mine ? `${score(g.mine)} of ${num(g.points)} · ${has(g)} of ${g.awards.length} achievements` : `${score(g.points)} in ${g.awards.length} achievements`}</span></div>
+    ${next.length ? `<div class="label">ALMOST THERE</div><div class="awards">${next.map(card).join('')}</div>` : ''}
+    <div class="pickers">${mine ? choice('all', 'ALL') + choice('todo', 'TO GET') + choice('got', 'GOT') : ''}<select id="awardSort" aria-label="Order"><option value="kind">By kind</option>${mine ? '<option value="close">Closest first</option>' : ''}<option value="points">Most Gamerscore</option><option value="rare">Rarest first</option></select></div>
+    ${body || none(awardShow === 'got' ? 'None yet. The first one is a match away.' : 'You have them all.')}</div>`;
+  $('awardSort').value = awardSort;
+  $('awardSort').onchange = e => { awardSort = e.target.value; drawAwards(); };
+  if ($('findGame')) $('findGame').oninput = e => document.querySelectorAll('.tile').forEach(t => { t.hidden = !t.dataset.find.includes(e.target.value.trim().toLowerCase()); });
+}
 async function loadAwards() {
-  const [all, top] = await Promise.all([call('/achievements'), call('/gamerscore')]);
-  $('awards').innerHTML = all.map(g => `<div class="box"><div class="gameHead"><h2>${esc(g.name)}</h2><span class="small">${mine ? `${score(g.mine)} of ${num(g.points)} · ${g.awards.filter(a => a.at).length} of ${g.awards.length} achievements` : `${score(g.points)} in ${g.awards.length} achievements`}</span></div>
-    ${mine ? `<div class="bar"><i style="width:${g.mine / g.points * 100}%"></i></div>` : ''}
-    <div class="awards">${g.awards.map(a => award(g.game, a, (a.have === null ? '' : `<small>${a.have}% of players have it</small>`)
-      + (mine?.staff ? `<button class="edit" data-icon="${esc(g.game)}/${esc(a.id)}">change picture</button>${iconOf(g.game, a.id).startsWith('/api/') ? `<button class="edit" data-ours="${esc(g.game)}/${esc(a.id)}">back to ours</button>` : ''}` : ''))).join('')}</div></div>`).join('');
-  $('scores').innerHTML = top.map((r, i) => line(`<span class="who"><span class="rank">${i + 1}</span>${face(r.name)}<span>${who(r.name)}<br><small>${r.awards} achievement${r.awards === 1 ? '' : 's'}</small></span></span>`, score(r.score))).join('') || none('Nobody has any yet. Link your Xbox and be the first.');
+  allAwards = await call('/achievements');
+  awardGame = location.hash.split('/')[1] ?? awardGame;
+  drawAwards();
+}
+async function loadRanking() {
+  const top = await call('/gamerscore');
+  $('scores').innerHTML = top.map((r, i) => line(`<span class="who"><span class="rank">${i + 1}</span>${face(r.name, undefined, r.look)}<span>${who(r.name, r.look)}${titled(r.look)}<br><small>${r.awards} achievement${r.awards === 1 ? '' : 's'}</small></span></span>`, score(r.score))).join('') || none('Nobody has any yet. Link your Xbox and be the first.');
 }
 async function changeIcon(where, back) {
   try {
@@ -488,13 +594,27 @@ async function changeIcon(where, back) {
       await call('/staff/icons/' + where, file, file.type);
     }
     games = await call('/games');
-    await loadAwards();
+    drawAwards();
   } catch (e) { say(e.message); }
 }
 
 // ── Events ───────────────────────────────────────────────────────────────────
+function drawLooking(d) {
+  const until = l => l.room ? '<span class="ok">room open</span>' : `until ${clock(l.until)}`;
+  $('looking').innerHTML = d.list.map(l => `<div class="line"><span>${l.mine ? '<b>You</b>' : who(l.name)}<br><small>${esc(l.gameName)} · ${until(l)}</small></span>${l.mine ? '<button class="btn" data-look="stop">STOP</button>' : `<button class="btn btn-dl" data-look="in" data-id="${l.id}">I'M IN</button>`}</div>`).join('')
+    || none(d.count ? `${d.count} ${d.count === 1 ? 'player is' : 'players are'} looking right now. Sign in to see who.` : mine ? 'Nobody right now. Say that you want to play, and others see it here, on Discord and in the game.' : 'Nobody right now.');
+  $('look').hidden = !mine || !!d.mine; $('lookAuto').hidden = $('lookWords').hidden = !mine;
+  $('auto').checked = d.auto;
+}
+async function lookAct(what, id) {
+  if (what === 'in') say((await call('/looking/in', { id })).said);
+  else drawLooking(await call('/looking/stop', {}));
+}
+$('look').onsubmit = e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); call('/looking', { game: f.game, minutes: Number(f.minutes) }).then(drawLooking, x => say(x.message)); };
+$('auto').onchange = e => call('/looking/auto', { on: e.target.checked }).then(drawLooking, x => say(x.message));
 let events = [];
 async function loadEvents() {
+  drawLooking(await call('/looking'));
   events = await call('/events');
   $('planBox').hidden = !mine;
   const one = e => {
@@ -571,15 +691,53 @@ async function loadProfile(name) {
     const waits = mine?.asked.includes(p.name), wants = mine?.asks.includes(p.name), blocked = mine?.blocked.includes(p.name);
     const acts = !mine || p.me ? '' : blocked ? button('unblock', p.name, 'UNBLOCK') : (p.friend ? `<a class="btn btn-dl" href="/players/#messages/${encodeURIComponent(p.name)}">MESSAGE</a>` + button('drop', p.name, 'REMOVE FRIEND')
       : wants ? button('yes', p.name, 'SAY YES', 'btn-dl') : waits ? '<span class="small">Asked, no answer yet</span>' : button('ask', p.name, 'ASK TO BE FRIENDS', 'btn-dl')) + button('block', p.name, 'BLOCK');
-    box.innerHTML = line(`<span class="who">${face(p.name, p.presence?.online)}<span>${score(p.points)} <small>of ${num(p.of)} · here since ${day(p.since)}</small>${p.presence ? `<br><small>${doing(p.presence)}</small>` : ''}</span></span>`, acts, 'person')
+    const look = p.look ?? {};
+    box.innerHTML = `<div class="banner ${look.background ? 'on' : ''}"${look.background ? ` style="background-image:url('${pic('background', look.background)}')"` : ''}>` + line(`<span class="who">${face(p.name, p.presence?.online, look, 'big')}<span>${look.title ? `<span class="wearTitle">${esc(look.title)}</span><br>` : ''}${score(p.points)} <small>of ${num(p.of)} · here since ${day(p.since)}</small>${p.presence ? `<br><small>${doing(p.presence)}</small>` : ''}</span></span>`, acts, 'person') + '</div>'
       + (p.games.map(g => {
         const me = own.find(x => x.game === g.game), got = g.awards.filter(a => a.at);
         return `<div class="gameHead" style="margin-top:22px"><h2>${esc(g.name)}</h2><span class="small">${score(got.reduce((n, a) => n + a.points, 0))}${mine && !p.me ? ` · you ${score(me?.mine ?? 0)}` : ''}</span></div>
           <p class="small">${num(g.matches)} match${g.matches === 1 ? '' : 'es'} · ${num(Math.round(g.seconds / 360) / 10)} hours${g.totals.kills ? ` · ${num(g.totals.kills)} kills` : ''}${g.totals.heads ? ` · ${num(g.totals.heads)} headshots` : ''} · ${got.length} of ${g.awards.length} achievements</p>
-          <div class="awards">${[...g.awards].sort((a, b) => (b.at ?? 0) - (a.at ?? 0)).map(a => award(g.game, a, mine && !p.me && me?.awards.find(x => x.id === a.id)?.at ? `<small>you have it${a.at ? ' too' : ''}</small>` : '')).join('')}</div>`;
+          ${got.length ? few(got.sort((a, b) => b.at - a.at).map(a => award(g.game, a, mine && !p.me && me?.awards.find(x => x.id === a.id)?.at ? '<small>you have it too</small>' : ''))) : none('No achievements here yet.')}`;
       }).join('') || none('No matches yet.'));
   } catch (e) { box.innerHTML = none(esc(e.message)); }
 }
+
+// ── Season and locker ────────────────────────────────────────────────────────
+let bag = null;
+const dukes = n => `<span class="dk" title="${esc(bag.money)}">${num(n)}</span>`;
+const pictured = it => (it.kind === 'color' ? `<b style="color:${esc(it.value)}">${esc(mine?.name ?? 'Your name')}</b>` : it.kind === 'title' ? `<b class="wearTitle">${esc(it.name)}</b>`
+  : `<img class="${it.kind === 'background' ? 'long' : ''}" src="${pic(it.kind, it.id)}" alt="">`);
+const left = t => { const d = Math.ceil((t - Date.now()) / 86400000); return d <= 1 ? 'less than a day' : `${d} days`; };
+function drawSeason(s) {
+  const at = (s.xp % bag.levelXp), full = s.level >= bag.levels, on = bag.track === s.id, of = g => bag.items.find(i => i.id === g.item);
+  const card = (g, words, more = '') => { const it = of(g); return `<div class="item ${it.state} ${more}"><div class="pic">${pictured(it)}</div><span>${esc(it.name)}</span><small>${it.state === 'have' ? '<span class="ok">you have it</span>' : words}</small></div>`; };
+  const timed = s.gifts.filter(g => g.level === null), steps = s.gifts.filter(g => g.level !== null).sort((a, b) => a.level - b.level);
+  return `<div class="box"><div class="gameHead"><h2>${esc(s.name.toUpperCase())}</h2><span class="small">${s.over ? 'ended, you can still finish it' : s.paused ? 'paused' : `${left(s.ends)} left`}</span></div>
+    ${none(esc(s.words))}
+    <div class="gameHead"><b>LEVEL ${s.level} of ${bag.levels}</b><span class="small">${full ? `finished ${day(s.done)}${s.inTime ? ', in time' : ''}` : `${num(at)} of ${num(bag.levelXp)} XP`}</span></div>
+    <div class="bar"><i style="width:${full ? 100 : at / bag.levelXp * 100}%"></i></div>
+    ${full ? '' : s.paused ? none(`This season is paused. Your level stays, and the days left do not run down. It goes on when we turn it back on. Until then your matches, quests and ${esc(bag.money)} count as always.`) : on ? none('Your XP goes into this season.') : `<p style="margin-top:12px"><button class="btn btn-dl" data-season="${esc(s.id)}">PUT MY XP IN HERE</button></p>`}
+    <div class="label">${s.over ? 'WAS ONLY FOR THOSE WHO FINISHED IN TIME' : 'ONLY IF YOU FINISH BEFORE IT ENDS'}</div>
+    ${none(s.over ? 'Nobody can get these any more.' : s.paused ? `Reach level ${bag.levels} before it ends. The last day is known once it goes on.` : `Reach level ${bag.levels} before ${day(s.ends)}. After that these are locked away for good.`)}
+    <div class="gifts">${timed.map(g => card(g, s.over ? 'locked away' : `level ${bag.levels} in time`, 'only')).join('')}</div>
+    <div class="label">ON THE WAY</div>${none('These never go away, also after the season ended. Every level gives Dukes too.'.replace('Dukes', esc(bag.money)))}
+    <div class="gifts">${steps.map(g => card(g, `level ${g.level}`)).join('')}</div></div>`;
+}
+function drawBag(d) {
+  bag = d;
+  if (mine) mine.look = d.look;
+  const head = right => `<div class="box"><div class="gameHead"><span class="who">${face(mine.name, undefined, d.look, 'big')}<span><b${paint(d.look)}>${esc(mine.name)}</b><br>${titled(d.look)}</span></span><span>${dukes(d.dukes)}</span></div>${right}</div>`;
+  $('seasonBox').innerHTML = `<div class="box"><div class="gameHead"><h2>THIS WEEK</h2><span class="small">new ones in ${left(d.weekEnds)}</span></div>
+    ${d.quests.map(q => `<div class="quest"><div><span>${esc(q.words)}</span><span class="${q.done ? 'ok' : ''}">${q.done ? 'done' : `${q.far} of ${q.n}`}</span></div><div class="bar"><i style="width:${q.far / q.n * 100}%"></i></div></div>`).join('')}
+    ${none(`Each one gives 100 ${esc(d.money)} and 100 XP. A match counts in full when two linked players finished it together.`)}</div>` + d.seasons.map(drawSeason).join('');
+  const kinds = [...new Set(d.items.map(i => i.kind))], names = { avatar: 'AVATARS', frame: 'FRAMES', background: 'BACKGROUNDS', color: 'NAME COLORS', title: 'TITLES' };
+  $('lockerBox').innerHTML = head(none(`You get ${esc(d.money)} from matches, achievements, weekly quests and season levels. They are never sold for money. <a href="/players/?name=${encodeURIComponent(mine.name)}">See your profile</a>`))
+    + kinds.map(k => `<div class="box"><div class="label" style="margin-top:0">${names[k]}</div><div class="gifts">${d.items.filter(i => i.kind === k).map(i => `<div class="item ${i.state} ${i.worn ? 'worn' : ''}"><div class="pic">${pictured(i)}</div><span>${esc(i.name)}</span>${
+      i.state === 'have' ? `<button class="btn ${i.worn ? '' : 'btn-dl'}" data-wear="${esc(i.id)}" data-kind="${k}" ${i.worn ? 'data-off="1"' : ''}>${i.worn ? 'TAKE OFF' : 'WEAR'}</button>`
+        : i.state === 'buy' ? `<small>${dukes(i.price)}</small><button class="btn" data-buy="${esc(i.id)}" ${i.price > d.dukes ? 'disabled' : ''}>GET IT</button>`
+          : `<small>${i.state === 'gone' ? 'locked away' : esc(i.how)}</small>`}</div>`).join('')}</div></div>`).join('');
+}
+async function loadRewards() { drawBag(await call('/rewards')); }
 
 // ── Staff ────────────────────────────────────────────────────────────────────
 function drawReports(list) {
@@ -596,7 +754,14 @@ document.addEventListener('click', e => {
   if (d.what && (!['drop', 'block'].includes(d.what) || confirm(d.what === 'drop' ? `Remove ${d.name} from your friends?` : `Block ${d.name}? They are not told.`))) friend(d.what, d.name);
   if (d.talk) location.hash = 'messages/' + encodeURIComponent(d.talk);
   if (d.act) run(messageAct(d.act, Number(d.id)));
+  if (d.look) run(lookAct(d.look, d.id));
   if (d.event) run(eventAct(d.event, d.id));
+  const it = d.buy && bag.items.find(i => i.id === d.buy);
+  if (it && confirm(`Get ${it.name} for ${it.price} ${bag.money}?`)) run(call('/rewards/buy', { item: it.id }).then(drawBag));
+  if (d.wear) run(call('/rewards/wear', { kind: d.kind, item: d.off ? null : d.wear }).then(drawBag));
+  if (d.season) run(call('/rewards/season', { season: d.season }).then(drawBag));
+  if (d.show) { awardShow = d.show; drawAwards(); }
+  if (d.more !== undefined) { e.target.previousElementSibling.classList.remove('short'); e.target.remove(); }
   if (d.icon) changeIcon(d.icon);
   if (d.ours) changeIcon(d.ours, true);
   if (d.settle) run(call('/staff/reports', { id: Number(d.settle), remove: !!d.remove }).then(drawReports));
@@ -607,6 +772,7 @@ document.addEventListener('click', e => {
   try { games = await call('/games'); } catch (e) { say(e.message); }
   options('game', games.map(g => [g.id, g.name])); $('game').value = '';
   plan.game.innerHTML = games.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('') + '<option value="">Another game</option>';
+  $('look').elements.game.innerHTML = games.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
   other();
   await refresh();
   await go();
@@ -619,6 +785,7 @@ document.addEventListener('click', e => {
       news.clear(); wait = null;
       await refresh();
       if (open === 'messages' && all.has('messages')) await loadThreads().catch(() => {});
+      if (['season', 'locker'].includes(open) && all.has('rewards')) await loadRewards().catch(() => {});
       if (open === 'events' && all.has('events')) await loadEvents().catch(() => {});
     }, 300);
   };

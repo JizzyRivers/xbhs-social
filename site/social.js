@@ -3,7 +3,7 @@
   const link = document.querySelector('header nav a[href="/players/"]');
   if (!link) return;
   const dot = document.createElement('b');
-  dot.style.cssText = 'display:none;margin-left:6px;padding:1px 6px;border-radius:9px;background:#ff00ea;color:#000;font-size:.6rem;letter-spacing:0;text-shadow:none';
+  dot.style.cssText = 'display:none;margin-left:6px;padding:1px 6px;border-radius:9px;background:var(--magenta);color:var(--on);font-size:.6rem;letter-spacing:0;text-shadow:none';
   link.append(dot);
   window.showWaiting = n => {
     dot.style.display = n ? 'inline-block' : 'none';

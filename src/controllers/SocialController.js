@@ -14,7 +14,7 @@ export default function socialRouter(social, auth, icons, accounts) {
   const { messages, events } = social;
   const router = Router();
   const HOUR = 60 * 60 * 1000;
-  const hellos = new Limiter(60, HOUR), turns = new Limiter(240, 60_000), wrong = new Limiter(30, HOUR), reads = new Limiter(240, 60_000), asks = new Limiter(30, HOUR);
+  const hellos = new Limiter(60, HOUR), turns = new Limiter(240, 60_000), wrong = new Limiter(30, HOUR), reads = new Limiter(240, 60_000), faces = new Limiter(240, 60_000), asks = new Limiter(30, HOUR);
   const voices = new Limiter(60, HOUR), plans = new Limiter(20, 24 * HOUR), reports = new Limiter(20, 24 * HOUR);
   const text = (res, status, body) => res.status(status).type('text/plain; charset=utf-8').send(body);
   const word = (res, e) => {
@@ -37,6 +37,8 @@ export default function socialRouter(social, auth, icons, accounts) {
   });
   game('/hello', hellos, b => social.hello(b));
   game('/turn', turns, b => social.turn(b));
+  // one of the pictures from the `look` lines. No secret, so without a seal: its id says whether it arrived whole
+  game('/face', faces, b => { if (!social.faces) throw new SocialError('path', 'There is nothing here', 404); return social.faces.text(b); });
 
   // ── The website ────────────────────────────────────────────────────────────
   const web = (fn, member = false) => async (req, res) => {
@@ -94,6 +96,17 @@ export default function socialRouter(social, auth, icons, accounts) {
     return { state: to[what](), ...mine(user) };
   }, true));
 
+  // ── Dukes, the season, the locker ──────────────────────────────────────────
+  const rewards = fn => web((req, user) => {
+    if (!social.rewards) throw new SocialError('path', 'There is nothing here', 404);
+    fn?.(req.body ?? {}, user.id);
+    return social.rewards.mine(user.id);
+  }, true);
+  router.get('/rewards', rewards());
+  router.post('/rewards/buy', ours, rewards((b, id) => social.rewards.buy(id, b.item)));
+  router.post('/rewards/wear', ours, rewards((b, id) => social.rewards.wear(id, b.kind, b.item ?? null)));
+  router.post('/rewards/season', ours, rewards((b, id) => social.rewards.choose(id, b.season ?? null)));
+
   // ── Messages ───────────────────────────────────────────────────────────────
   const sound = (res, path) => {
     // (private: neither Cloudflare nor a shared computer keeps it)
@@ -130,6 +143,17 @@ export default function socialRouter(social, auth, icons, accounts) {
     const title = events.cancel(user.id, req.body?.id, boss(user));
     if (!own) accounts.audit(user, req.ip, 'event called off', title);
   }, true));
+
+  // ── Looking for a game ─────────────────────────────────────────────────────
+  const looking = fn => web((req, user) => {
+    if (!social.looking) throw new SocialError('path', 'There is nothing here', 404);
+    return fn(req.body ?? {}, user.id);
+  }, true);
+  router.get('/looking', web((_req, user) => { if (!social.looking) throw new SocialError('path', 'There is nothing here', 404); return social.looking.view(user?.id); }));
+  router.post('/looking', ours, looking((b, id) => { if (!plans.take(id)) throw slow(); return social.looking.look(id, b); }));
+  router.post('/looking/stop', ours, looking((_b, id) => social.looking.end(id)));
+  router.post('/looking/auto', ours, looking((b, id) => social.looking.setAuto(id, b.on === true)));
+  router.post('/looking/in', ours, looking((b, id) => { if (!asks.take(id)) throw slow(); return { said: social.looking.reach(id, b.id) }; }));
 
   // ── Staff ──────────────────────────────────────────────────────────────────
   const staff = fn => web((req, user, res) => {

@@ -80,11 +80,11 @@ the signature is only good for that one map, so somebody listening in cant send 
 
 ## words
 
-`size` `key` `vote` `body` 4xx: u sent something wrong · `invalid` 422: not a map the game can load · `code` 404 · `path` 404 · `account` 401: console got unlinked · `removed` 403: an admin took it down, it cant come back · `slow` 429 · `full` `closed` 503 · `damaged` `server` 500
+`size` `key` `vote` `body` 4xx: u sent something wrong · `invalid` 422: not a map the game can load · `code` 404 · `path` 404 · `account` 401: console got unlinked · `removed` 403: an admin took it down, it cant come back · `slow` 429 · `full` 429: too many of urs wait for a look, 503: too many of everybodys · `closed` 503 · `damaged` `server` 500
 
 ## limits, per address
 
-10 new maps a day, 120 calls a minute, 200 downloads an hour, 30 wrong codes an hour, 60 votes an hour, 10 reports a day. one vote per address per map, a new one replaces the old. 3 reports take a map out of the list till an admin looks. maps not listed n not downloaded for 90 days get deleted.
+10 new maps a day, 40 waiting for a look at once (per account if the console is linked), 120 calls a minute, 200 downloads an hour, 30 wrong codes an hour, 60 votes an hour, 10 reports a day. one vote per address per map, a new one replaces the old. 3 reports take a map out of the list till an admin looks. maps not listed n not downloaded for 90 days get deleted.
 
 ## no answer
 

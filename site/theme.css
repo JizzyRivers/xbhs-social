@@ -1,0 +1,94 @@
+/* The colors and fonts of the themes (theme.js picks one). The pages say what
+   they want by these names; the numbers are for rgba(). First what the pages
+   always looked like, then what each theme does differently. */
+:root{
+  --c:0,247,255;--m:255,0,234;--g:0,255,65;--a:255,170,0;--bad:#ff3355;
+  --ink:255,255,255;--shade:0,0,0;--pop:5,0,18;
+  --on:#000;                                   /* words on something bright */
+  --bg:radial-gradient(ellipse at 50% 0%,#1a002e 0%,#000 70%) #000;
+  --display:'Orbitron',sans-serif;--text:'Share Tech Mono',monospace;--scheme:dark;
+  --red2:#ff4466;--violet:#aa44ff;--orange:#ff8a2a;--mint:#44ffaa;   /* kinds of apps */
+}
+.look{font:400 .68rem var(--text);color:rgba(var(--ink),.6);white-space:nowrap}
+.look select{font:inherit;color:rgb(var(--ink));background:rgba(var(--shade),.7);border:1px solid rgba(var(--c),.35);padding:6px 8px;margin-left:4px;color-scheme:var(--scheme);cursor:pointer}
+.look select option{background:var(--dark);color:rgb(var(--ink))}
+.look select{max-width:118px}
+@media(max-width:1440px){header .look span{display:none}header .look select{margin:0}header nav{gap:4px 11px!important}header nav a{letter-spacing:.5px!important}}
+.look.corner{position:fixed;top:12px;right:14px;z-index:200}
+
+html[data-theme=light]{
+  --cyan:#0a5cad;--magenta:#a31d6b;--hot-pink:#a31d6b;--green:#14702f;--amber:#8a5300;--red:#bd1d31;--bad:#bd1d31;
+  --c:10,92,173;--m:163,29,107;--g:20,112,47;--a:138,83,0;
+  --ink:22,27,34;--shade:255,255,255;--pop:255,255,255;--dark:#f3f4f6;--mid:#e6e8ec;--card-bg:#fff;--on:#fff;
+  --bg:#f3f4f6;--scheme:light;--red2:#c0264a;--violet:#7a2fc4;--orange:#a84c00;--mint:#0c7550;
+}
+html[data-theme=dark]{
+  --cyan:#84bdff;--magenta:#f29acb;--hot-pink:#f29acb;--green:#79d695;--amber:#ecbb6a;--red:#ff7f8c;--bad:#ff7f8c;
+  --c:132,189,255;--m:242,154,203;--g:121,214,149;--a:236,187,106;
+  --ink:233,236,240;--shade:32,35,41;--pop:28,31,36;--dark:#15171b;--mid:#202329;--card-bg:#1d2025;--on:#111;
+  --bg:#15171b;
+}
+html[data-theme=xbox]{
+  --cyan:#a4e02c;--magenta:#e3f58a;--hot-pink:#e3f58a;--green:#5fd03a;
+  --c:164,224,44;--m:120,190,32;--g:95,208,58;
+  --ink:238,255,222;--pop:5,16,3;--dark:#061003;--mid:#0d2206;
+  --bg:radial-gradient(ellipse at 50% 0%,#1d4a0d 0%,#071203 65%) #071203;
+}
+
+/* Light and dark are for reading: a plain font, no glow, no lines over the picture */
+html.calm{--display:system-ui,'Segoe UI',Roboto,sans-serif;--text:system-ui,'Segoe UI',Roboto,sans-serif;font-size:115%}
+html.calm body *:not(.key):not(#link input){letter-spacing:normal!important;text-shadow:none!important}
+html.calm body::after,html.calm .grid-bg{display:none!important}
+html.calm .logo-text,html.calm .hero h1,html.calm .store-hero h1,html.calm .auth-title{background:none!important;-webkit-text-fill-color:currentColor;color:rgb(var(--ink));filter:none;animation:none}
+html.calm .logo-mark{filter:none}
+html.calm .box,html.calm .card{border-color:rgba(var(--ink),.14)}
+html.calm .label,html.calm .empty,html.calm .hero p,html.calm .status{color:rgba(var(--ink),.66)}
+html.calm .small,html.calm small{color:rgba(var(--ink),.7)}
+html.calm ::placeholder{color:rgba(var(--ink),.55)!important}
+html.calm :is(.tab-btn:not(.active),.access-log-head,.sec-title span,footer,footer a,.credit-card .role,.more a,.section-sub),html.calm #panel-log div[style*="letter-spacing:2px"]{color:rgba(var(--ink),.68)!important}
+html[data-theme=light] .access-log-head{background:#e9ecf0}
+html[data-theme=light] header{background:rgba(255,255,255,.92);border-color:rgba(var(--ink),.14)}
+/* the things one wears were drawn for the dark, the name colors too */
+html[data-theme=light] .item .pic{background:#23262c}
+html[data-theme=light] .item .pic b.wearTitle{color:#ecbb6a}
+html[data-theme=light] a[style^="color:#"],html[data-theme=light] .face.big+span>b[style]{filter:brightness(.45) saturate(1.4)}
+
+/* the front page's sunset belongs to retrowave */
+html:not([data-theme=retrowave]) :is(#starfield,#sun-wrap,#horizon,#grid-floor,.palms-row,#carCanvas){display:none!important}
+html:not([data-theme=retrowave]) #grid-floor~.hero{margin-top:70px}
+html.calm :is(.cube-wrap,.marquee-wrap){display:none}
+html.calm .subtitle{animation:none;margin-bottom:34px}
+html.calm .banner.on .line{background:rgba(var(--shade),.92)}
+
+/* Proteus: a Greek pot, black glaze and clay, like Pharos and the Proteus page. Calm too, with letters of its own */
+html[data-theme=proteus]{
+  --cyan:#e9975d;--magenta:#e8b440;--hot-pink:#e8b440;--green:#7fc0c2;--amber:#edb13c;--red:#f58a72;--bad:#f58a72;
+  --c:246,196,156;--m:224,169,47;--g:127,192,194;--a:237,177,60;
+  --ink:241,228,203;--shade:18,12,10;--pop:42,29,24;--dark:#1d1512;--mid:#2a1d18;--card-bg:#2a1d18;--on:#1d1512;
+  --bg:#1d1512;--red2:#f58a72;--violet:#c9a3c4;--orange:#e58b4e;--mint:#9fc6a8;
+  --display:'Archivo',system-ui,sans-serif;--text:'Archivo',system-ui,sans-serif;
+  --meander:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20'%3E%3Cpath d='M0 17H20.7V3.3H5.3V12H13.3V8M20 17H24' fill='none' stroke='%23e58b4e' stroke-width='2.7'/%3E%3C/svg%3E");
+}
+html[data-theme=proteus] header{background:#120c0a;border-bottom:0}
+html[data-theme=proteus] :is(h1,h2,.logo-text,.auth-title,.page-title){font-family:'Rakkas',Georgia,serif!important;font-weight:400!important;text-transform:lowercase}
+html[data-theme=proteus] h2{font-size:1.55rem!important;line-height:1.15}
+html[data-theme=proteus] .logo-text{font-size:1.6rem}
+html[data-theme=proteus] .logo-mark{filter:sepia(1) saturate(2.4) hue-rotate(-16deg)}
+/* the name of the page on clay, with the lines of the potter's wheel, and a meander under it */
+html[data-theme=proteus] :is(.hero,.store-hero,.page-head){margin:0 0 30px;padding:36px 20px 54px;color:#1d1512;background:var(--meander) 0 100% repeat-x,linear-gradient(#120c0a,#120c0a) 0 100%/100% 20px no-repeat,repeating-linear-gradient(#c8723f 0 9px,#bd6a38 9px 10px,#c8723f 10px 23px,#bd6a38 23px 24px)}
+html[data-theme=proteus] #grid-floor~.hero{margin-top:0;padding-top:64px}
+html[data-theme=proteus] :is(.hero,.store-hero,.page-head) :is(h1,h2,p,.subtitle,.page-title,.page-sub){color:#1d1512}
+html[data-theme=proteus] :is(.hero h1,.store-hero h1,.page-title){font-size:clamp(3rem,8vw,5rem);line-height:1}
+html[data-theme=proteus] .hero a{background:#1d1512!important}
+html[data-theme=proteus] .award img{filter:sepia(1) saturate(3.2) hue-rotate(-22deg)}
+html[data-theme=proteus] .award:not(.has,.plain) img{filter:grayscale(1) brightness(.6)}
+html[data-theme=proteus] :is(.active,.btn,.filter-btn){box-shadow:none!important}
+html[data-theme=proteus] .tabs .active b{background:#1d1512;color:#f1e4cb}
+html[data-theme=proteus] a:not([class],[style]){color:var(--cyan)}
+html[data-theme=proteus] .look.corner{top:14px;color:#1d1512}
+/* the team's upload page: its title is inside the page, so the clay reaches out of it */
+html[data-theme=proteus] main:has(>.page-head){padding-top:0;justify-content:flex-start}
+html[data-theme=proteus] .page-head{align-self:stretch;margin-inline:calc(50% - 50vw);text-align:center}
+html[data-theme=proteus] .page-title{background:none;-webkit-text-fill-color:currentColor;filter:none;animation:none;margin:0}
+html[data-theme=proteus] .page-sub{margin:10px 0 0}
+html[data-theme=proteus] :is(.hint,.drop-label,.drop-sub,.progress-label,.popup-sub,.stat-key,.popup-url-label,.popup-close,.field label,.field label span){color:rgba(var(--ink),.72)!important}

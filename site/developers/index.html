@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAKE A GAME FOR HARBOR | XboxHomebrew.store</title>
+<link rel="icon" href="/favicon.ico?v=fd93cc67" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=67189eed" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d8c0c570">
+<link rel="manifest" href="/site.webmanifest?v=4864f605">
+<meta name="description" content="Give your original Xbox game friends, records, online play and 1,000 Gamerscore of its own. Free, with a complete template.">
+<meta property="og:site_name" content="XboxHomebrew.store">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Make a game for Harbor">
+<meta property="og:description" content="Give your original Xbox game friends, records, online play and 1,000 Gamerscore of its own. Free, with a complete template.">
+<meta property="og:url" content="https://xboxhomebrew.store/developers/">
+<meta property="og:image" content="https://xboxhomebrew.store/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="/theme.js?v=d5a61931"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cyan:#00f7ff;--magenta:#ff00ea;--green:#00ff41;--amber:#ffaa00;--dark:#0a0015;--card-bg:rgba(var(--shade),0.75)}
+body{font-family:var(--display);background:var(--bg);color:rgb(var(--ink));min-height:100vh;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(var(--ink),.025) 0px,rgba(var(--ink),.025) 1px,transparent 1px,transparent 3px);z-index:9999}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(var(--c),.2);background:rgba(var(--shade),.6);backdrop-filter:blur(8px);position:sticky;top:0;z-index:100;gap:16px;flex-wrap:wrap}
+.logo-link{text-decoration:none;display:flex;align-items:center;gap:14px}
+.logo-mark{display:block;height:42px;width:auto;filter:drop-shadow(0 0 7px rgba(var(--m),.45))}
+.logo-text{font-size:1.1rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+nav a{color:var(--cyan);text-decoration:none;font-size:.7rem;letter-spacing:2px;margin-left:28px;transition:color .2s,text-shadow .2s}
+nav a:hover{color:var(--magenta);text-shadow:0 0 10px var(--magenta)}
+nav a.active{color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
+.hero{text-align:center;padding:48px 20px 24px}
+.hero h1{font-size:2.6rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-family:var(--text);color:rgba(var(--c),.6);font-size:.8rem;letter-spacing:2px;margin-top:10px;line-height:1.6}
+@media (max-width:700px){
+  header{padding:14px 16px}
+}
+</style>
+<link rel="stylesheet" href="/menu.css?v=bc99425b">
+<link rel="stylesheet" href="/theme.css?v=a3522d1d">
+<link rel="stylesheet" href="/legal.css?v=f20cd1fa">
+<link rel="modulepreload" id="checker" href="/developers/sheet.js?v=23aa211a">
+<style>
+main pre{overflow-x:auto;background:var(--card-bg);border:1px solid rgba(var(--c),.25);padding:14px 18px;margin:0 0 14px;font:.86rem/1.6 ui-monospace,Consolas,monospace}
+main code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+main ol{margin:0 0 14px;padding-left:22px}
+main ol li{margin-bottom:9px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0}
+main .go a,main .go button{font:inherit;font-weight:600;cursor:pointer;text-decoration:none;color:var(--cyan);background:none;border:1px solid rgba(var(--c),.5);padding:9px 18px}
+main .go a:hover,main .go button:hover{color:var(--magenta);border-color:var(--magenta)}
+main :is(a,button,textarea):focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+#sheet{display:block;width:100%;height:300px;resize:vertical;background:var(--card-bg);color:rgb(var(--ink));border:1px solid rgba(var(--c),.35);padding:14px;font:.84rem/1.55 ui-monospace,Consolas,monospace;white-space:pre;tab-size:2}
+#said{margin-top:18px}
+#said li{overflow-wrap:anywhere}
+.good{color:var(--green)!important}.wrong{color:var(--amber)!important}
+#said td:first-child{white-space:nowrap;color:var(--amber);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo-link" href="/"><img class="logo-mark" src="/logo.svg?v=2c41494e" alt="" width="468" height="416"><span class="logo-text">XBOXHOMEBREW</span></a>
+  <nav aria-label="Site">
+    <a href="/">HOME</a>
+    <a href="/browse/">STORE</a>
+    <a href="/proteus/">PROTEUS</a>
+    <a href="/harbor/">HARBOR</a>
+    <a href="/maps/">HALO MAPS</a>
+    <a href="/timesplitters/">TIMESPLITTERS MAPS</a>
+    <a href="/submit/">SUBMIT AN APP</a>
+    <a href="/players/">PLAYERS</a>
+    <a href="/account/">ACCOUNT</a>
+  </nav>
+</header>
+<script src="/social.js?v=9a4f5199" defer></script>
+
+<section class="hero"><h1>MAKE A GAME FOR HARBOR</h1><p>Friends, records and 1,000 Gamerscore for your game</p></section>
+
+<main>
+<div class="short">
+<p><b>The short version:</b> you make a homebrew game for the original Xbox. Harbor gives it friends, invites, online play, records and 1,000 Gamerscore of its own. It is free, you need no server, and your game stays yours.</p>
+<div class="go"><a href="https://github.com/JizzyRivers/harbor-starter" target="_blank" rel="noopener">Get the template</a><a href="#check">Check a harbor.json</a><a href="/submit/">Submit your game</a></div>
+</div>
+
+<h2 id="get">What your game gets</h2>
+<ul>
+<li><b>1,000 Gamerscore</b>, in achievements you think up, with your own pictures. They appear in the game, on <a href="/players/">the Players page</a> and on Discord.</li>
+<li><b>Records</b> for every map, and totals over everything somebody ever played.</li>
+<li><b>Friends</b>: who is on, what they are playing, and invites that need no code. Whoever linked their Xbox in Nomad or in another game is linked in yours too.</li>
+<li><b>Online play</b>: a room with a code, encrypted, that gets through most home routers.</li>
+<li><b>Messages and game nights</b>, in the game itself.</li>
+<li><b>Update notices</b>: your game can tell when there is a newer version in the store.</li>
+</ul>
+<p>Harbor is made by fans for homebrew. It is not Xbox Live, does not talk to it, and its points count only here.</p>
+
+<h2 id="start">How to start</h2>
+<ol>
+<li><b>Copy the template.</b> <a href="https://github.com/JizzyRivers/harbor-starter" target="_blank" rel="noopener">harbor-starter</a> is a small finished game with all of this in it: <em>Star Catch</em>, alone or as an online duel. It builds with the free <a href="https://github.com/XboxDev/nxdk" target="_blank" rel="noopener">nxdk</a>.</li>
+<li><b>Describe your game</b> in <code>harbor.json</code>: its maps, its numbers, its records and its achievements. <a href="#check">Check it below.</a></li>
+<li><b>Put your own game in.</b> It tells Harbor what happened in a match. The store works out the achievements and records, so you can add more later without a new build.</li>
+<li><b>Try it on your own PC.</b> The server is open source, and the template explains how to run one. Nothing you do there counts here.</li>
+<li><b>Send it in.</b> <code>node tools/pack.mjs</code> makes the zip, and <a href="/submit/">the submit page</a> takes it.</li>
+</ol>
+<p>This is most of what your code has to do:</p>
+<pre>/* once */
+harbor_start("star-catch", "1.0");
+
+/* every frame: friends, messages, invites, "20 points: A handful" */
+harbor_get(&amp;view);
+while (harbor_next(&amp;event)) show(&amp;event);
+
+/* a match is over */
+harbor_match("solo", "harbor", won, seconds, 0, rows, 1, 0, 0);</pre>
+<p>Already have a game? Take <code>src/harbor.c</code>, <code>src/harbor.h</code> and the <code>netplay</code> folder from the template. For compilers other than nxdk’s there is the library under it, <a href="https://github.com/JizzyRivers/xboxgames-online" target="_blank" rel="noopener">xboxgames-online</a>.</p>
+
+<h2 id="rules">What we ask for</h2>
+<ul>
+<li>10 to 150 achievements, together exactly 1,000 points, and 100 at most for one.</li>
+<li>Somebody who is not you can get all of them. If your game can be played alone, so can most of the points.</li>
+<li>It takes hours, not minutes.</li>
+<li>Everything in it is yours or free to use: no pictures, music or names from other games, and nothing from Microsoft’s SDK.</li>
+<li>It runs without a network and without an account too.</li>
+</ul>
+<p>Somebody plays each game before it goes in, and you get an email with the answer. Later versions can add achievements and records, but not take any away, because people have already earned them.</p>
+
+<h2 id="check">Check your harbor.json</h2>
+<p>Paste it here or open the file. It is checked in your browser and sent nowhere. <a href="https://github.com/JizzyRivers/harbor-starter/blob/main/docs/HARBOR-JSON.md" target="_blank" rel="noopener">What every part means</a></p>
+<label for="sheet" hidden>Your harbor.json</label>
+<textarea id="sheet" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your harbor.json" placeholder="Paste your harbor.json here"></textarea>
+<div class="go"><button type="button" id="open">Open a file</button><button type="button" id="example">Show me the example</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div id="said" role="status"></div>
+
+<h2 id="help">Questions?</h2>
+<p>Ask on <a href="/discord">our Discord server</a>. We like to see games while they are still being made.</p>
+</main>
+
+<script type="module">
+const $ = id => document.getElementById(id), { readSheet, LIMITS } = await import($('checker').href);
+const make = (tag, text, name) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (name) e.className = name; return e; };
+function look() {
+  const words = $('sheet').value, out = $('said');
+  out.replaceChildren();
+  if (!words.trim()) return;
+  let sheet;
+  try { if (new Blob([words]).size > LIMITS.file) throw new Error(`it is bigger than ${LIMITS.file / 1024} KB`); sheet = JSON.parse(words.replace(/^\ufeff/, '')); }
+  catch (e) { out.append(make('p', `This cannot be read: ${e.message}`, 'wrong')); return; }
+  const { faults, game } = readSheet(sheet);
+  if (faults.length) {
+    const list = make('ul'); for (const f of faults) list.append(make('li', f));
+    out.append(make('p', faults.length === 1 ? 'One thing to fix:' : `${faults.length} things to fix:`, 'wrong'), list);
+    return;
+  }
+  const n = o => Object.keys(o).length, many = (k, word) => `${k} ${word}${k === 1 ? '' : 's'}`;
+  out.append(make('p', `${game.name} is ready: ${many(n(sheet.modes), 'mode')}, ${many(n(sheet.maps), 'map')}, ${many(n(sheet.boards ?? {}), 'record')} and ${sheet.achievements.length} achievements for 1,000 points.`, 'good'));
+  const table = make('table'), box = make('div', undefined, 'scroll');
+  for (const a of sheet.achievements) { const row = make('tr'), what = make('td'); what.append(make('b', a.title), make('br'), a.words); row.append(make('td', `${a.points} G`), what); table.append(row); }
+  box.append(table); out.append(box);
+}
+let wait; $('sheet').addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(look, 300); });
+$('open').onclick = () => $('file').click();
+$('file').onchange = async () => { const [f] = $('file').files; if (f) { $('sheet').value = await f.text(); look(); } $('file').value = ''; };
+$('example').onclick = async () => {
+  try { const r = await fetch('/developers/example.json'); if (!r.ok) throw 0; $('sheet').value = await r.text(); look(); }
+  catch { $('said').replaceChildren(make('p', 'The example did not load. Try again in a moment.', 'wrong')); }
+};
+if ($('sheet').value) look();
+</script>
+
+<div class="more">
+  <a href="/discord">Our Discord</a>
+  <a href="https://discord.gg/VcdSfajQGK" target="_blank" rel="noopener">Xbox-Scene Discord</a>
+  <a href="https://github.com/Team-Resurgent" target="_blank" rel="noopener">Team Resurgent on GitHub</a>
+  <a href="/terms/">Terms</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="/upload/">Team file upload</a>
+  <a href="/admin">Admin</a>
+</div>
+</body>
+</html>

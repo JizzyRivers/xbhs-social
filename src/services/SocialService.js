@@ -11,10 +11,10 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { writeJson } from './AccountService.js';
 import { clean } from './TsfpService.js';
-import { GAMES, VERSUS, earned, progress } from '../social/games.js';
+import { APPS, GAMES, VERSUS, earned, fits, kindOf, progress } from '../social/games.js';
 
 export const MAX_FRIENDS = 50;
-const MAX_ASKS = 30, MAX_MET = 20, MAX_SESSIONS = 5000, MAX_CALLS = 8, KEEP_MATCHES = 200, ANSWER = 4000;   // bytes, as much as a console makes room for
+const MAX_ASKS = 30, MAX_MET = 20, MAX_SESSIONS = 5000, MAX_CALLS = 8, KEEP_MATCHES = 200, WON = 4, ANSWER = 4000;   // bytes, as much as a console makes room for
 const ONLINE_MS = 90_000, SESSION_MS = 10 * 60_000, CALL_MS = 5 * 60_000, PAIR_MS = 15 * 60_000;
 const HEX32 = /^[0-9a-f]{32}$/, HEX64 = /^[0-9a-f]{64}$/, MAP = /^[a-z0-9_-]{1,24}$/;
 
@@ -66,6 +66,7 @@ export class SocialService {
   /** an account was removed */
   forget(id) {
     for (const [k, s] of this.sessions) if (s.user === id) this.sessions.delete(k);
+    this.discord?.stop(id);
     this.calls.delete(id);
     this._forgetGone();
     this.save();
@@ -98,6 +99,8 @@ export class SocialService {
     return u;
   }
   _name(id) { return this.accounts.user(id)?.displayName ?? '?'; }
+  /** {look: what they wear}, or nothing when that is nothing */
+  _look(id) { const look = this.rewards?.look(id) ?? {}; return Object.keys(look).length ? { look } : {}; }
 
   // ── Friends ────────────────────────────────────────────────────────────────
   areFriends(a, b) { return Object.hasOwn(this.data.friends, pairOf(a, b)); }
@@ -164,7 +167,7 @@ export class SocialService {
   // ── Who is there ───────────────────────────────────────────────────────────
   _live(id) {
     let best = null;
-    for (const s of this.sessions.values()) if (s.user === id && s.live && this.now() - s.seen < ONLINE_MS && (!best || s.seen > best.seen)) best = s;
+    for (const s of this.sessions.values()) if (s.user === id && s.live && this.now() - s.seen < ONLINE_MS && (!best || (s.app === best.app ? s.seen > best.seen : !s.app))) best = s;   // (a game before a launcher)
     return best;
   }
   /** for everybody: how many play each game now. Numbers only, no names, and without those who hide */
@@ -172,7 +175,7 @@ export class SocialService {
     const games = Object.fromEntries(Object.keys(GAMES).map(g => [g, { id: g, name: GAMES[g].name, online: 0, playing: 0, open: 0 }]));
     for (const id of new Set([...this.sessions.values()].map(s => s.user))) {
       const s = this.settings(id).presence ? this._live(id) : null;
-      if (!s) continue;
+      if (!s || s.app) continue;
       games[s.game].online++;
       if (s.state === 'playing') games[s.game].playing++;
       if (s.open) games[s.game].open++;
@@ -183,7 +186,7 @@ export class SocialService {
   /** what a friend may see */
   presence(id) {
     const s = this.settings(id).presence ? this._live(id) : null;
-    return s ? { online: true, game: s.game, gameName: GAMES[s.game].name, state: s.state, text: s.text, open: s.open, key: s.key } : { online: false };
+    return s ? { online: true, ...(s.app && { app: true }), game: s.game, gameName: (s.app ? APPS : GAMES)[s.game].name, state: s.state, text: s.text, open: s.open, key: s.key } : { online: false };
   }
   friendList(id) {
     return this.friendsOf(id).map(f => ({ id: f, name: this._name(f), ...this.presence(f) }))
@@ -204,13 +207,14 @@ export class SocialService {
     const [word, keyId, nonce, key, game, version] = (line ?? '').split('\t');
     const [seal, value] = (last ?? '').split('\t');
     if (word !== 'hello' || seal !== 'seal' || !HEX32.test(nonce ?? '') || !HEX64.test(key ?? '')) throw new SocialError('body', 'That could not be read');
-    if (!own(GAMES, game ?? '')) throw new SocialError('game', 'The store does not know this game', 404);
+    const app = !!own(APPS, game ?? '');
+    if (!app && !own(GAMES, game ?? '')) throw new SocialError('game', 'The store does not know this game', 404);
     const it = this.accounts.consoleKey(keyId);
     if (!it || !same(value, helloSeal(it.key.secret, line))) throw new SocialError('account', 'This console is not linked to an account any more', 401);
     if (this.sessions.size >= MAX_SESSIONS) throw new SocialError('full', 'Too many at once: try again later', 503);
     const id = randomBytes(8).toString('hex'), ours = randomBytes(16).toString('hex');
     const s = {
-      id, user: it.user.id, keyId, key, game, version: clean(version ?? '', 16), secret: sessionKey(it.key.secret, nonce, ours),
+      id, user: it.user.id, keyId, key, game, app, version: clean(version ?? '', 16), secret: sessionKey(it.key.secret, nonce, ours),
       n: 0, answer: null, live: false, state: 'menu', text: '', open: false, seen: this.now(), told: new Set(),
     };
     this.sessions.set(id, s);
@@ -231,7 +235,8 @@ export class SocialService {
     if (n === s.n && s.answer) return s.answer;
     if (!Number.isInteger(n) || n <= s.n) throw new SocialError('old', 'That was said before', 409);
     s.n = n;
-    s.seen = this.data.seen[s.user] = this.now();     // (kept with whatever is saved next)
+    s.seen = this.now();
+    if (!s.app) this.data.seen[s.user] = s.seen;     // (kept with whatever is saved next)
     const was = JSON.stringify([s.live, s.state, s.text, s.open]);
     if (!s.live) {
       // only now it is sure that somebody with the key is there, and not an old hello played again
@@ -242,7 +247,9 @@ export class SocialService {
     const matches = [];              // (more than one when the store could not be reached for a while)
     for (const [word, ...a] of lines) {
       try {
-        if (word === 'at') { s.state = ['menu', 'lobby', 'playing'].includes(a[0]) ? a[0] : 'menu'; s.text = clean(a[1] ?? '', 48); s.open = a[2] === '1'; }
+        if (s.app && ['call', 'match', 'row'].includes(word)) continue;
+        if (word === 'at' && s.app) s.text = clean(a[1] ?? '', 48);
+        else if (word === 'at') { s.state = ['menu', 'lobby', 'playing'].includes(a[0]) ? a[0] : 'menu'; s.text = clean(a[1] ?? '', 48); s.open = a[2] === '1'; }
         else if (word === 'ask') out.push(`done\task\t${clean(a[0], 20)}\t${this.ask(s.user, a[0])}`);
         else if (word === 'yes' || word === 'no') out.push(`done\t${word}\t${clean(a[0], 20)}\t${this.answer(s.user, a[0], word === 'yes')}`);
         else if (word === 'drop') out.push(`done\tdrop\t${clean(a[0], 20)}\t${this.drop(s.user, a[0])}`);
@@ -251,6 +258,8 @@ export class SocialService {
         else if (word === 'match') matches.push({ id: a[0], mode: a[1], map: a[2], won: a[3] === '1', seconds: Number(a[4]), slot: Number(a[5]), rows: [] });
         else if (word === 'row' && matches.length) matches.at(-1).rows.push(a);
         else if (word === 'mail') s.mail = true;
+        else if (word === 'discord') this._discord(s, a);
+        else if (word === 'looks') s.looks ??= new Map();
         else if (word === 'say' && this.messages) { this.messages.text(s.user, a[0], a[1]); out.push(`done\tsay\t${clean(a[0], 20)}\tsent`); }
         else if (word === 'read' && this.messages) this.messages.read(s.user, a[0], Number(a[1]));
         else if (word === 'bye') s.seen = 0;
@@ -263,27 +272,47 @@ export class SocialService {
       try { out.push(...this.count(s, match)); }
       catch (e) { if (!(e instanceof SocialError)) throw e; out.push(`error\t${e.word}\t${clean(e.message, 80)}`); }
     }
+    if (s.won?.length) out.push(...s.won.splice(0, WON));
     this._tell(s, out);
     if (!s.seen || was !== JSON.stringify([s.live, s.state, s.text, s.open])) this.changed('friends', ...this.friendsOf(s.user));
     s.answer = this._seal(s, out.join('\n') + '\n');
     return s.answer;
   }
+  _discord(s, [what, on]) {
+    s.discord = true;
+    if (!this.discord) return;
+    if (what === 'start') this.discord.start(this.accounts.user(s.user));
+    else if (what === 'stop') this.discord.stop(s.user);
+    else if (what === 'show') this.discord.show(s.user, on === '1');
+  }
   _tell(s, out) {
+    if (s.discord && this.discord) out.push(['discord', ...this.discord.line(s.user).map(x => clean(x, 80))].join('\t'));
     for (const c of this.calls.get(s.user) ?? []) if (c.to === s.key) out.push(`call\t${c.id}\t${this._name(c.from)}\t${c.game}\t${c.key}\t${c.box}`);
     for (const a of this.asksTo(s.user)) out.push(`asks\t${this._name(a)}`);
     // (only for a game that says it can show them)
     if (s.mail && this.messages) {
       out.push(`unread\t${this.messages.unread(s.user)}`);
       for (const m of this.messages.news(s.user)) out.push(`note\t${m.id}\t${m.from}\t${m.voice ? 'voice' : 'text'}\t${m.voice ? Math.round(m.voice) : clean(m.text, 120)}`);
-      for (const e of this.events.soon(s.user).slice(0, 2)) out.push(`event\t${e.id}\t${e.title}\t${e.minutes}\t${e.game}`);
+      for (const e of [...this.events.soon(s.user), ...(this.looking?.others(s.user, s.game) ?? [])].slice(0, 2)) out.push(`event\t${e.id}\t${e.title}\t${e.minutes}\t${e.game}`);
     }
     let size = Buffer.byteLength(out.join('\n'));
     const all = this.friendList(s.user);
+    let listed = all.length;
     for (const [i, f] of all.entries()) {
       const line = (f.online ? `friend\t${f.name}\t${f.game === s.game ? 1 : 2}\t${f.gameName}\t${f.state}\t${f.text}\t${f.open ? 1 : 0}\t${f.key}` : `friend\t${f.name}\t0`);
       size += Buffer.byteLength(line) + 1;
-      if (size > ANSWER - 100) { out.push(`more\t${all.length - i}`); break; }
+      if (size > ANSWER - 100) { out.push(`more\t${all.length - i}`); listed = i; break; }
       out.push(line);
+    }
+    // (only for a game that says it can draw them, and only what this console was not told yet: what has no room now comes with the next answer)
+    for (const id of s.looks?.keys() ?? []) if (id !== s.user && !all.some(f => f.id === id)) s.looks.delete(id);
+    if (s.looks) for (const id of [s.user, ...all.slice(0, listed).map(f => f.id)]) {
+      const look = this.rewards?.look(id) ?? {}, name = this._name(id), line = `look\t${name}\t${this.faces?.id(look) ?? ''}\t${(look.color ?? '').slice(1)}\t${clean(look.title ?? '', 31)}`;
+      if (line === (s.looks.get(id) ?? `look\t${name}\t\t\t`)) continue;
+      size += Buffer.byteLength(line) + 1;
+      if (size > ANSWER - 100) break;
+      out.push(line);
+      s.looks.set(id, line);
     }
   }
 
@@ -291,7 +320,7 @@ export class SocialService {
   call(s, name, to, box) {
     const who = this._person(name).id, there = this._live(who);
     if (!this.areFriends(s.user, who)) throw new SocialError('name', 'You are not friends', 403);
-    if (!there || !this.settings(who).presence) throw new SocialError('away', 'That friend is not there', 404);
+    if (!there || there.app || !this.settings(who).presence) throw new SocialError('away', 'That friend is not there', 404);
     if (there.game !== s.game) throw new SocialError('away', 'That friend is in another game', 409);
     if (there.key !== to) throw new SocialError('again', 'Try again');            // it started again meanwhile
     if (!/^[0-9a-f]{2,256}$/.test(box ?? '')) throw new SocialError('body', 'That could not be read');
@@ -305,6 +334,7 @@ export class SocialService {
   count(s, m) {
     const g = GAMES[s.game];
     if (!HEX32.test(m.id ?? '') || !own(g.modes, m.mode ?? '') || !MAP.test(m.map ?? '')) throw new SocialError('match', 'That match could not be read');
+    if (g.strict && !own(g.maps, m.map)) throw new SocialError('match', `There is no map "${m.map}" in harbor.json`);
     if (!Number.isInteger(m.seconds) || m.seconds < 0 || m.seconds > 86400) throw new SocialError('match', 'That match took too long');
     const rows = {};
     for (const [slot, list] of m.rows) {
@@ -312,21 +342,24 @@ export class SocialService {
       const row = rows[slot] = {};
       for (const one of String(list ?? '').split(',')) {
         const [k, v] = one.split('='), most = own(g.stats, k ?? '');
-        if (most === undefined || !/^\d{1,9}$/.test(v ?? '') || Number(v) > most) throw new SocialError('match', 'Those numbers cannot be');
+        if (g.strict && most === undefined) throw new SocialError('match', `There is no stat "${k}" in harbor.json`);
+        if (most === undefined || !/^\d{1,9}$/.test(v ?? '') || Number(v) > most) throw new SocialError('match', g.strict ? `"${k}" is ${v}, and harbor.json says ${most} at most` : 'Those numbers cannot be');
         row[k] = Number(v);
       }
       if ((row.heads ?? 0) > (row.kills ?? 0) || (row.hits ?? 0) > (row.shots ?? 0)) throw new SocialError('match', 'Those numbers cannot be');
     }
     const row = own(rows, String(m.slot));
-    if (!row || Object.keys(rows).length < 2) throw new SocialError('match', 'A match has two players or more');
+    if (!row || (Object.keys(rows).length < 2 && !g.solo?.includes(m.mode))) throw new SocialError('match', 'A match has two players or more');
 
+    this.rewards?.open(s.user);                                                   // (before this match is in the numbers)
     const id = `${s.game} ${m.id}`, p = this._player(s.user, s.game);
     if (p.last.includes(m.id)) return [`counted\t${m.id}\t0`];                    // it came twice
     // everybody in a match works out the same numbers: two accounts that say the same make it sure
     const all = this.matches.get(id) ?? { at: this.now(), by: [] };
     if (all.by.some(b => b.slot === m.slot)) throw new SocialError('match', 'Another player has that place');
-    const sum = createHash('sha256').update(JSON.stringify([m.mode, m.map, VERSUS.includes(m.mode) || m.won, Object.keys(rows).sort().map(k => [k, Object.entries(rows[k]).sort()])])).digest('hex');
-    all.by.push({ user: s.user, slot: m.slot, sum });
+    const sum = createHash('sha256').update(JSON.stringify([m.mode, m.map, (g.versus ?? VERSUS).includes(m.mode) || m.won, Object.keys(rows).sort().map(k => [k, Object.entries(rows[k]).sort()])])).digest('hex');
+    const me = { user: s.user, slot: m.slot, sum };
+    all.by.push(me);
     this.matches.set(id, all);
     const others = all.by.filter(b => b.user !== s.user), sure = others.some(b => b.sum === sum);
 
@@ -340,7 +373,15 @@ export class SocialService {
     for (const k of m.won ? [m.mode, m.mode + '+'] : [m.mode]) p.counts[k] = (p.counts[k] ?? 0) + 1;
     if (m.won) ((p.won[m.mode] ??= {})[m.map] ??= this.now());
 
+    const now = { mode: m.mode, map: m.map, won: m.won, seconds: m.seconds, players: Object.keys(rows).length, row }, got = [], records = [];
+    for (const [key, [, , , rule]] of Object.entries(g.awards)) {
+      if (!rule.each || own(p.awards, key) || !fits(rule, now)) continue;
+      const marks = (p.marks ??= {})[key] ??= [];
+      if (!marks.includes(m.map)) marks.push(m.map);
+    }
+
     const out = [`counted\t${m.id}\t1`];
+    let points = 0;
     for (const [key, b] of Object.entries(g.boards)) {
       if (!b.best || !b.modes.includes(m.mode) || (b.won && !m.won)) continue;
       const slot = `${key} ${m.map}`, was = p.best[slot];
@@ -348,6 +389,7 @@ export class SocialService {
       const first = this.board(s.game, key, m.map)[0];
       p.best[slot] = { value: row[b.best], at: this.now(), match: m.id, sure };
       out.push(`best\t${key}\t${m.map}\t${row[b.best]}\t${was?.value ?? 0}`);
+      if (!first || p.best[slot].value > first.value) records.push({ board: key, map: m.map, value: p.best[slot].value });
       if ((!first || p.best[slot].value > first.value) && this.settings(s.user).boards) this._news({ user: s.user, game: s.game, kind: 'record', board: key, map: m.map, value: p.best[slot].value });
     }
     if (sure) {
@@ -356,11 +398,24 @@ export class SocialService {
         for (const x of Object.values(theirs?.best ?? {})) if (x.match === m.id && b.sum === sum) x.sure = true;
       }
     }
-    for (const [key, [name, words, points, rule]] of Object.entries(g.awards)) {
-      if (own(p.awards, key) || !earned(rule, p, { mode: m.mode, won: m.won, row })) continue;
+    for (const [key, [name, words, worth, rule]] of Object.entries(g.awards)) {
+      if (own(p.awards, key) || !earned(rule, p, now, key)) continue;
       p.awards[key] = this.now();
-      out.push(`won\t${key}\t${name}\t${words}\t${points}`);
-      if (this.settings(s.user).boards) this._news({ user: s.user, game: s.game, kind: 'award', award: key });
+      points += worth;
+      got.push({ key, worth, line: `won\t${key}\t${name}\t${words}\t${worth}` });
+    }
+    // the best ones first. A console keeps 8 things to show, so it hears of the others with its next answers (turn),
+    // and the news has room for other people too
+    got.sort((a, b) => b.worth - a.worth);
+    (s.won ??= []).push(...got.map(a => a.line));
+    // (whoever wants to tell others: it must not be able to cost somebody their match)
+    if (this._shown(s.user)) try { this.onMatch?.({ user: s.user, game: s.game, awards: got.map(a => a.key), records }); } catch (e) { console.error('[social]', e.message); }
+    if (this.settings(s.user).boards) for (const a of got.slice(0, 3).reverse()) this._news({ user: s.user, game: s.game, kind: 'award', award: a.key });
+    if (this.rewards) {
+      me.worth = this.rewards.match(s.user, { game: s.game, won: m.won, seconds: m.seconds, points });
+      const agree = others.filter(x => x.sum === sum);
+      if (agree.length) this.rewards.sure(s.user, me.worth, agree.some(b => this.areFriends(s.user, b.user)));
+      for (const b of agree) this.rewards.sure(b.user, b.worth, this.areFriends(s.user, b.user));
     }
     for (const b of others) { this._met(s.user, b.user, s.game); this._met(b.user, s.user, s.game); }
     for (const b of others) if (!this.areFriends(s.user, b.user) && !this._blocked(b.user, s.user)) out.push(`met\t${this._name(b.user)}`);
@@ -399,7 +454,7 @@ export class SocialService {
   /** everybody's points, over all games */
   scores(limit = 25) {
     return Object.keys(this.data.players).filter(id => this._shown(id)).map(id => ({
-      name: this._name(id), score: this._score(id), awards: Object.values(this.data.players[id]).reduce((n, p) => n + Object.keys(p.awards).length, 0),
+      name: this._name(id), ...this._look(id), score: this._score(id), awards: Object.values(this.data.players[id]).reduce((n, p) => n + Object.keys(p.awards).length, 0),
       at: Math.max(0, ...Object.values(this.data.players[id]).flatMap(p => Object.values(p.awards))),
     })).filter(r => r.score).sort((a, b) => b.score - a.score || a.at - b.at).slice(0, limit).map(({ at: _, ...r }) => r);
   }
@@ -410,9 +465,9 @@ export class SocialService {
       const p = own(own(this.data.players, id ?? '') ?? {}, game);
       const awards = Object.entries(g.awards).map(([key, [title, words, points, rule]]) => ({
         id: key, title, words, points, at: p?.awards[key] ?? null, have: all.length ? Math.round(all.filter(x => own(x.awards, key)).length / all.length * 100) : null,
-        ...(id && !p?.awards[key] ? { progress: progress(rule, p) } : {}),
+        kind: kindOf(rule), ...(id && !p?.awards[key] ? { progress: progress(rule, p, key) } : {}),
       }));
-      return { game, name: g.name, players: all.length, points: awards.reduce((n, a) => n + a.points, 0), mine: awards.reduce((n, a) => n + (a.at ? a.points : 0), 0), awards };
+      return { game, name: g.name, players: all.length, matches: p?.matches ?? 0, points: awards.reduce((n, a) => n + a.points, 0), mine: awards.reduce((n, a) => n + (a.at ? a.points : 0), 0), awards };
     });
   }
   /** the maps somebody has a result on */
@@ -429,7 +484,7 @@ export class SocialService {
       awards: Object.entries(GAMES[g].awards).map(([id, [title, words, points]]) => ({ id, title, words, points, at: p.awards[id] ?? null })),
     }));
     return {
-      name: u.displayName, since: u.createdAt, games, me: viewer === u.id, of: Object.values(GAMES).reduce((n, g) => n + Object.values(g.awards).reduce((k, a) => k + a[2], 0), 0), points: games.reduce((n, g) => n + g.awards.reduce((k, a) => k + (a.at ? a.points : 0), 0), 0),
+      name: u.displayName, ...this._look(u.id), since: u.createdAt, games, me: viewer === u.id, of: Object.values(GAMES).reduce((n, g) => n + Object.values(g.awards).reduce((k, a) => k + a[2], 0), 0), points: games.reduce((n, g) => n + g.awards.reduce((k, a) => k + (a.at ? a.points : 0), 0), 0),
       friend: viewer ? this.areFriends(viewer, u.id) : false, ...(viewer && (viewer === u.id || this.areFriends(viewer, u.id)) ? { presence: this._web(this.presence(u.id)) } : {}),
     };
   }
@@ -443,8 +498,8 @@ export class SocialService {
   }
   mine(id) {
     return {
-      name: this._name(id), settings: this.settings(id), score: this._score(id),
-      friends: this.friendList(id).map(({ id: f, ...p }) => ({ ...this._web(p), score: this._shown(f) ? this._score(f) : null, seen: this.settings(f).presence ? own(this.data.seen, f) ?? null : null })),
+      name: this._name(id), ...this._look(id), settings: this.settings(id), score: this._score(id),
+      friends: this.friendList(id).map(({ id: f, ...p }) => ({ ...this._web(p), ...this._look(f), score: this._shown(f) ? this._score(f) : null, seen: this.settings(f).presence ? own(this.data.seen, f) ?? null : null })),
       asks: this.asksTo(id).map(x => this._name(x)), asked: this.asksFrom(id).map(x => this._name(x)),
       blocked: (own(this.data.blocked, id) ?? []).filter(x => this.accounts.user(x)).map(x => this._name(x)),
       met: (own(this.data.met, id) ?? []).filter(m => this.accounts.user(m.user) && !this.areFriends(id, m.user) && !this._blocked(id, m.user) && !this._blocked(m.user, id))

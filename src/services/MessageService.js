@@ -102,7 +102,6 @@ export class MessageService {
     const p = this.data.pairs[pairOf(from, to)] ??= { list: [], read: {}, from: {} };
     const m = { id: this.data.next++, from, at: this.now(), ...what };
     p.list.push(m);
-    p.read[from] = m.id;            // who answers has seen what came before
     while (p.list.length > KEEP) this._rm(p.list.shift());
     this.save();
     this.social.changed('messages', from, to);

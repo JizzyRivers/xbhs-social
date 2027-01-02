@@ -64,6 +64,7 @@ export default function tsfpRouter(tsfp, accounts, discord) {
   }));
   router.get('/web/maps', route((req, res) => {
     const r = tsfp.list(req.query, 24);
+    res.setHeader('Cache-Control', 'no-cache');   // kept, but asked for each time: the same list is not sent twice
     res.json({ ...r, maps: r.maps.map(m => tsfp.view(m)) });
   }));
 
@@ -75,6 +76,9 @@ export default function tsfpRouter(tsfp, accounts, discord) {
     const m = find(req);
     if (req.method === 'GET') take(req, 'download');
     const data = tsfp.read(m, req.method === 'GET');
+    // a browser may keep it, but asks each time: a download counts, and a removed map is gone
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('ETag', `"${m.sha256}"`);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Content-Disposition', `attachment; filename="${m.code}.map"`);
     res.type('application/octet-stream').send(data);

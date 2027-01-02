@@ -4,62 +4,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ACCOUNT | XboxHomebrew.store</title>
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico?v=fd93cc67" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=67189eed" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d8c0c570">
+<link rel="manifest" href="/site.webmanifest?v=4864f605">
 <meta name="description" content="Your account on XboxHomebrew.store">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="/theme.js?v=d5a61931"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--cyan:#00f7ff;--magenta:#ff00ea;--green:#00ff41;--amber:#ffaa00;--dark:#0a0015;--card-bg:rgba(0,0,0,0.75)}
-body{font-family:'Orbitron',sans-serif;background:radial-gradient(ellipse at 50% 0%,#1a002e 0%,#000 70%);background-color:#000;color:#fff;min-height:100vh;overflow-x:hidden}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.025) 0px,rgba(255,255,255,.025) 1px,transparent 1px,transparent 3px);z-index:9999}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(0,247,255,.2);background:rgba(0,0,0,.6);backdrop-filter:blur(8px);position:sticky;top:0;z-index:100;gap:16px;flex-wrap:wrap}
+:root{--cyan:#00f7ff;--magenta:#ff00ea;--green:#00ff41;--amber:#ffaa00;--dark:#0a0015;--card-bg:rgba(var(--shade),0.75)}
+body{font-family:var(--display);background:var(--bg);color:rgb(var(--ink));min-height:100vh;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(var(--ink),.025) 0px,rgba(var(--ink),.025) 1px,transparent 1px,transparent 3px);z-index:9999}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(var(--c),.2);background:rgba(var(--shade),.6);backdrop-filter:blur(8px);position:sticky;top:0;z-index:100;gap:16px;flex-wrap:wrap}
 .logo-link{text-decoration:none;display:flex;align-items:center;gap:14px}
-.logo-mark{display:block;height:42px;width:auto;filter:drop-shadow(0 0 7px rgba(255,0,234,.45))}
+.logo-mark{display:block;height:42px;width:auto;filter:drop-shadow(0 0 7px rgba(var(--m),.45))}
 .logo-text{font-size:1.1rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 nav a{color:var(--cyan);text-decoration:none;font-size:.7rem;letter-spacing:2px;margin-left:28px;transition:color .2s,text-shadow .2s}
 nav a:hover{color:var(--magenta);text-shadow:0 0 10px var(--magenta)}
 nav a.active{color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
 .hero{text-align:center;padding:48px 20px 24px}
 .hero h1{font-size:2.6rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{font-family:'Share Tech Mono',monospace;color:rgba(0,247,255,.6);font-size:.8rem;letter-spacing:2px;margin-top:10px;line-height:1.6}
-.notice{max-width:900px;margin:0 auto 24px;padding:12px 16px;border:1px solid rgba(255,170,0,.35);font-family:'Share Tech Mono',monospace;font-size:.72rem;color:rgba(255,170,0,.85);line-height:1.6}
+.hero p{font-family:var(--text);color:rgba(var(--c),.6);font-size:.8rem;letter-spacing:2px;margin-top:10px;line-height:1.6}
+.notice{max-width:900px;margin:0 auto 24px;padding:12px 16px;border:1px solid rgba(var(--a),.35);font-family:var(--text);font-size:.72rem;color:rgba(var(--a),.85);line-height:1.6}
 .controls{display:flex;gap:12px;padding:0 40px 18px;flex-wrap:wrap}
-.controls input,.controls select{background:rgba(0,0,0,.7);border:1px solid rgba(0,247,255,.35);color:#fff;padding:11px 14px;font-family:'Share Tech Mono',monospace;font-size:.8rem;outline:none}
+.controls input,.controls select{background:rgba(var(--shade),.7);border:1px solid rgba(var(--c),.35);color:rgb(var(--ink));padding:11px 14px;font-family:var(--text);font-size:.8rem;outline:none}
 .controls input{flex:1;min-width:200px}
-.controls select option{background:#0a0015}
-.status{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:rgba(0,247,255,.45);padding:0 40px 16px}
+.controls select option{background:var(--dark)}
+.status{font-family:var(--text);font-size:.7rem;color:rgba(var(--c),.45);padding:0 40px 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:0 40px 30px}
-.card{background:var(--card-bg);border:1px solid rgba(0,247,255,.15);cursor:pointer;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;text-align:left;color:inherit;font:inherit}
+.card{background:var(--card-bg);border:1px solid rgba(var(--c),.15);cursor:pointer;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;text-align:left;color:inherit;font:inherit}
 .card:hover,.card:focus-visible{border-color:var(--cyan);transform:translateY(-2px);outline:none}
-.thumb{aspect-ratio:16/10;background:rgba(255,255,255,.03);overflow:hidden;display:flex;align-items:center;justify-content:center;color:rgba(0,247,255,.2);font-size:2rem}
+.thumb{aspect-ratio:16/10;background:rgba(var(--ink),.03);overflow:hidden;display:flex;align-items:center;justify-content:center;color:rgba(var(--c),.2);font-size:2rem}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .card-body{padding:12px 14px}
 .card-title{font-size:.75rem;font-weight:700;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card-meta{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:rgba(255,255,255,.45);margin-top:6px;display:flex;justify-content:space-between;gap:8px}
-.pager{display:flex;justify-content:center;align-items:center;gap:12px;padding:0 0 50px;font-family:'Share Tech Mono',monospace;font-size:.75rem}
-.btn{font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:2px;padding:10px 16px;border:1px solid var(--cyan);color:var(--cyan);background:transparent;cursor:pointer;text-decoration:none;display:inline-block}
+.card-meta{font-family:var(--text);font-size:.65rem;color:rgba(var(--ink),.45);margin-top:6px;display:flex;justify-content:space-between;gap:8px}
+.pager{display:flex;justify-content:center;align-items:center;gap:12px;padding:0 0 50px;font-family:var(--text);font-size:.75rem}
+.btn{font-family:var(--display);font-size:.6rem;letter-spacing:2px;padding:10px 16px;border:1px solid var(--cyan);color:var(--cyan);background:transparent;cursor:pointer;text-decoration:none;display:inline-block}
 .btn:disabled{opacity:.3;cursor:default}
 .btn-dl{border-color:var(--green);color:var(--green)}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:flex-start;justify-content:center;z-index:500;overflow-y:auto;padding:40px 16px}
+.overlay{position:fixed;inset:0;background:rgba(var(--shade),.85);display:none;align-items:flex-start;justify-content:center;z-index:500;overflow-y:auto;padding:40px 16px}
 .overlay.open{display:flex}
-.detail{width:100%;max-width:900px;background:rgba(5,0,18,.98);border:1px solid rgba(0,247,255,.25);padding:28px;position:relative}
+.detail{width:100%;max-width:900px;background:rgba(var(--pop),.98);border:1px solid rgba(var(--c),.25);padding:28px;position:relative}
 .detail h2{font-size:1.2rem;letter-spacing:2px;margin-bottom:6px;padding-right:50px}
-.detail .meta{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:rgba(0,247,255,.6);margin-bottom:18px;line-height:1.6}
+.detail .meta{font-family:var(--text);font-size:.72rem;color:rgba(var(--c),.6);margin-bottom:18px;line-height:1.6}
 .close{position:absolute;top:14px;right:14px}
 .shots{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px}
-.shots img{height:180px;flex-shrink:0;cursor:zoom-in;border:1px solid rgba(255,255,255,.1)}
-.text{font-family:'Share Tech Mono',monospace;font-size:.78rem;line-height:1.65;color:rgba(255,255,255,.8);white-space:pre-wrap;word-wrap:break-word;margin-bottom:16px}
-.label{font-size:.6rem;letter-spacing:3px;color:rgba(0,247,255,.5);margin:14px 0 6px}
-.maps{width:100%;border-collapse:collapse;font-family:'Share Tech Mono',monospace;font-size:.7rem}
-.maps td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;word-break:break-all}
-.ok{color:var(--green)} .bad{color:#ff3355}
-.badge{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:.6rem;letter-spacing:1px;padding:2px 6px;margin-top:6px;border:1px solid}
+.shots img{height:180px;flex-shrink:0;cursor:zoom-in;border:1px solid rgba(var(--ink),.1)}
+.text{font-family:var(--text);font-size:.78rem;line-height:1.65;color:rgba(var(--ink),.8);white-space:pre-wrap;word-wrap:break-word;margin-bottom:16px}
+.label{font-size:.6rem;letter-spacing:3px;color:rgba(var(--c),.5);margin:14px 0 6px}
+.maps{width:100%;border-collapse:collapse;font-family:var(--text);font-size:.7rem}
+.maps td{padding:6px 4px;border-bottom:1px solid rgba(var(--ink),.08);vertical-align:top;word-break:break-all}
+.ok{color:var(--green)} .bad{color:var(--bad)}
+.badge{display:inline-block;font-family:var(--text);font-size:.6rem;letter-spacing:1px;padding:2px 6px;margin-top:6px;border:1px solid}
 .badge.wont{color:#ff6a3d;border-color:#ff6a3d}
-.badge.fits{color:var(--green);border-color:rgba(0,255,65,.5)}
-.empty{text-align:center;padding:60px 20px;font-family:'Share Tech Mono',monospace;color:rgba(0,247,255,.35);font-size:.8rem;grid-column:1/-1}
+.badge.fits{color:var(--green);border-color:rgba(var(--g),.5)}
+.empty{text-align:center;padding:60px 20px;font-family:var(--text);color:rgba(var(--c),.35);font-size:.8rem;grid-column:1/-1}
 @media (max-width:700px){
   header{padding:14px 16px}
   nav a{margin-left:14px;font-size:.6rem}
@@ -71,30 +72,40 @@ nav a.active{color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
 }
 [hidden]{display:none!important}
 main{max-width:640px;margin:0 auto;padding:0 16px 60px}
-.box{background:var(--card-bg);border:1px solid rgba(0,247,255,.15);padding:20px;margin-bottom:16px}
+.box{background:var(--card-bg);border:1px solid rgba(var(--c),.15);padding:20px;margin-bottom:16px}
 form{margin-bottom:22px} form:last-child{margin-bottom:0}
-.box input{width:100%;background:rgba(0,0,0,.7);border:1px solid rgba(0,247,255,.35);color:#fff;padding:11px 14px;font-family:'Share Tech Mono',monospace;font-size:.85rem;outline:none;margin-bottom:10px}
+.box input{width:100%;background:rgba(var(--shade),.7);border:1px solid rgba(var(--c),.35);color:rgb(var(--ink));padding:11px 14px;font-family:var(--text);font-size:.85rem;outline:none;margin-bottom:10px}
 .box input:focus{border-color:var(--cyan)}
-.say{font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--amber);margin-top:10px}
-.small,small{font-family:'Share Tech Mono',monospace;font-size:.72rem;line-height:1.6;color:rgba(255,255,255,.55);margin:8px 0}
+.say{font-family:var(--text);font-size:.75rem;color:var(--amber);margin-top:10px}
+.small,small{font-family:var(--text);font-size:.72rem;line-height:1.6;color:rgba(var(--ink),.55);margin:8px 0}
 .two{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-family:'Share Tech Mono',monospace;font-size:.85rem;overflow-wrap:anywhere}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(var(--ink),.08);font-family:var(--text);font-size:.85rem;overflow-wrap:anywhere}
 summary{cursor:pointer}
 .small a{color:var(--cyan)}
 .warn{color:var(--amber);font-weight:400}
 #forgotBox:not([hidden])~#out,#resetBox:not([hidden])~#out{display:none}
-#link input{text-transform:uppercase;letter-spacing:4px}
-.key{font-family:'Share Tech Mono',monospace;font-size:1.35rem;letter-spacing:2px;color:var(--green);border:1px dashed var(--green);padding:14px;margin:8px 0 16px;text-align:center;user-select:all}
+/* sign in or make an account: one at a time */
+.pick{display:flex;gap:8px;margin-bottom:18px}
+.pick button{flex:1;padding:13px 8px;font:700 .68rem var(--display);letter-spacing:1px;color:var(--cyan);background:none;border:0;border-bottom:2px solid rgba(var(--c),.2);cursor:pointer}
+.pick button[aria-selected=true]{color:rgb(var(--ink));border-color:var(--cyan)}
+#out .btn{width:100%;padding:14px;font-size:.7rem}
+.show{display:block;font:.75rem var(--text);color:rgba(var(--ink),.7);margin:0 0 12px;cursor:pointer}
+.box .show input{width:auto;margin:0 8px 0 0;vertical-align:middle}
+#link input,#discordLink input{text-transform:uppercase;letter-spacing:4px}
+.key{font-family:var(--text);font-size:1.35rem;letter-spacing:2px;color:var(--green);border:1px dashed var(--green);padding:14px;margin:8px 0 16px;text-align:center;user-select:all}
 nav{line-height:2}
 </style>
-<link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/menu.css?v=bc99425b">
+<link rel="stylesheet" href="/theme.css?v=a3522d1d">
 </head>
 <body>
 <header>
-  <a class="logo-link" href="/"><img class="logo-mark" src="/logo.svg" alt="" width="468" height="416"><span class="logo-text">XBOXHOMEBREW</span></a>
+  <a class="logo-link" href="/"><img class="logo-mark" src="/logo.svg?v=2c41494e" alt="" width="468" height="416"><span class="logo-text">XBOXHOMEBREW</span></a>
   <nav aria-label="Site">
     <a href="/">HOME</a>
     <a href="/browse/">STORE</a>
+    <a href="/proteus/">PROTEUS</a>
+    <a href="/harbor/">HARBOR</a>
     <a href="/maps/">HALO MAPS</a>
     <a href="/timesplitters/">TIMESPLITTERS MAPS</a>
     <a href="/submit/">SUBMIT AN APP</a>
@@ -102,7 +113,7 @@ nav{line-height:2}
     <a href="/account/" class="active">ACCOUNT</a>
   </nav>
 </header>
-<script src="/social.js" defer></script>
+<script src="/social.js?v=9a4f5199" defer></script>
 
 <section class="hero"><h1 id="title">ACCOUNT</h1><p id="sub">Submit apps, link your Xbox and share maps under your own name</p></section>
 
@@ -114,7 +125,7 @@ nav{line-height:2}
       <p class="small">Type your name or your email. If the account has a confirmed email address, we send a link to choose a new password.</p>
       <input name="who" placeholder="Name or email" aria-label="Name or email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required>
       <button class="btn btn-dl">SEND THE LINK</button><div class="say" role="status"></div>
-      <p class="small">No email on your account? Ask us on Discord, the link is at the bottom.</p>
+      <p class="small">No email on your account? <a href="/discord">Ask us on Discord</a>.</p>
       <p class="small"><a href="#">Back to signing in</a></p>
     </form>
   </div>
@@ -127,39 +138,30 @@ nav{line-height:2}
     </form>
   </div>
   <div class="box" id="out" hidden>
+    <div class="pick" role="tablist" id="pick"><button type="button" role="tab" data-form="signIn">SIGN IN</button><button type="button" role="tab" data-form="signUp">NEW ACCOUNT</button></div>
     <form id="signIn">
-      <div class="label">SIGN IN</div>
       <input name="username" placeholder="Name" aria-label="Name" autocomplete="username" autocapitalize="none" spellcheck="false" required>
       <input name="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
       <button class="btn btn-dl">SIGN IN</button><div class="say" role="alert"></div>
       <p class="small mail"><a href="#forgot">Lost your password?</a></p>
     </form>
     <form id="signUp">
-      <div class="label">NEW HERE</div>
-      <input name="username" placeholder="Name (3 to 20 letters, digits, - or _)" aria-label="New name" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required>
+      <input name="username" placeholder="Choose a name" aria-label="New name" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required>
       <input name="password" type="password" placeholder="Password" aria-label="New password" autocomplete="new-password" maxlength="200" required>
-      <input name="again" type="password" placeholder="Password again" aria-label="Password again" autocomplete="new-password" maxlength="200" required>
+      <label class="show"><input type="checkbox" id="showPassword">Show the password</label>
       <input name="email" type="email" class="mail" placeholder="Email" aria-label="Email" autocomplete="email" maxlength="254">
-      <p class="small mail"><b class="warn">Hotmail, Outlook, Live and MSN addresses will most likely not get our mail. Use Gmail or another one if you can.</b></p>
-      <button class="btn">MAKE AN ACCOUNT</button><div class="say" role="alert"></div>
-      <p class="small">Your name is shown on your maps. <span class="mail">Your email is not shown to anybody: it is for a new password if you lose yours, and news about apps you send in.</span><span class="noMail">We ask for no email, so we cannot send you a new password: keep it somewhere safe.</span></p>
+      <p class="small" id="microsoft" hidden><b class="warn">Microsoft addresses will most likely not get our mail. Use Gmail or another one if you can.</b></p>
+      <p class="small">By making an account you agree to our <a href="/terms/">terms</a>. The <a href="/privacy/">privacy policy</a> says what we keep.</p>
+      <button class="btn btn-dl">MAKE MY ACCOUNT</button><div class="say" role="alert"></div>
+      <p class="small">Everybody can see your name: 3 to 20 letters, digits, - or _. <span class="mail">Nobody sees your email. It is for a new password if you lose yours, and news about apps you send in.</span><span class="noMail">We ask for no email, so we cannot send you a new password: keep it somewhere safe.</span></p>
     </form>
     <p class="small" id="closed" hidden>New accounts are closed right now.</p>
   </div>
 
   <div id="in" hidden>
     <div class="box">
-      <div class="label">YOUR APPS</div>
-      <p class="small">Made something for the Xbox? Send it in and we will have a look.</p>
-      <a class="btn btn-dl" href="/submit/">SUBMIT AN APP</a>
-    </div>
-    <div class="box">
-      <div class="label">YOUR MAPS</div>
-      <div id="maps"></div>
-    </div>
-    <div class="box">
-      <div class="label">YOUR CONSOLES</div>
-      <p class="small">Link your Xbox once and what it sends in is yours: custom maps, your matches and records. Works for every game that uses the store.</p>
+      <div class="label" style="margin-top:0">YOUR XBOX</div>
+      <p class="small" id="linkWhy">Link your Xbox once. Your matches, records and maps are then yours, in every game that uses the store.</p>
       <div id="consoles"></div>
       <form id="link">
         <p class="small">On the Xbox, start <b>Proteus</b>, press the <b>white</b> button, then A, and type the code it shows:</p>
@@ -172,33 +174,53 @@ nav{line-height:2}
         <div id="newKey" hidden><p class="small">Type this in the game now. It is shown once:</p><div class="key" id="key"></div></div>
       </details>
     </div>
-    <div class="box" id="emailBox" hidden>
-      <div class="label">EMAIL</div>
+    <div class="box" id="discord">
+      <div class="label" style="margin-top:0">DISCORD</div>
+      <div id="discordState"></div>
+      <div id="discordConnect">
+        <p class="small" id="connectWhy"></p>
+        <button class="btn btn-dl" id="connect">CONNECT DISCORD</button><div class="say" id="connectSay" role="status"></div>
+        <p class="small">Everybody who sees your Discord profile then sees the game, and whether you are in a match. We do not read your friends or messages.</p>
+      </div>
+      <form id="discordLink">
+        <p class="small"><span id="orCode">Link it and our Discord server gives you roles for your Gamerscore.</span> Type <b>/link</b> there, then the code it shows you:</p>
+        <input name="code" placeholder="ABC DEF" aria-label="The code from Discord" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <button class="btn">LINK IT</button><div class="say" role="status"></div>
+      </form>
+    </div>
+    <div class="box">
+      <div class="label" style="margin-top:0">YOUR APPS AND MAPS</div>
+      <div id="maps"></div>
+      <p style="margin-top:14px"><a class="btn" href="/submit/">SUBMIT AN APP</a></p>
+    </div>
+    <details class="box" id="emailBox" hidden><summary class="label" style="margin:0">EMAIL</summary>
       <p class="small" id="emailState"></p>
       <button class="btn" id="mailAgain" hidden>SEND THE LINK AGAIN</button><div class="say" id="mailSay" role="status"></div>
       <form id="email">
         <input name="email" type="email" placeholder="Your email" aria-label="Email" autocomplete="email" maxlength="254">
         <input name="current" type="password" placeholder="Your password" aria-label="Your password" autocomplete="current-password" required>
-        <p class="small"><b class="warn">Hotmail, Outlook, Live and MSN addresses will most likely not get our mail. Use Gmail or another one if you can.</b></p>
+        <p class="small"><b class="warn">Microsoft addresses (Hotmail, Outlook, Live, MSN) will most likely not get our mail.</b></p>
         <button class="btn">SAVE</button><div class="say" role="alert"></div>
         <p class="small">Not shown to anybody. Leave it empty to take your address out.</p>
       </form>
-    </div>
-    <div class="box">
-      <div class="label">PASSWORD</div>
-      <form id="change">
+    </details>
+    <details class="box"><summary class="label" style="margin:0">CHANGE YOUR PASSWORD</summary>
+      <form id="change" style="margin-top:14px">
         <input name="current" type="password" placeholder="The one you have" aria-label="Current password" autocomplete="current-password" required>
         <input name="password" type="password" placeholder="A new one" aria-label="New password" autocomplete="new-password" maxlength="200" required>
         <button class="btn">CHANGE IT</button><div class="say" role="alert"></div>
       </form>
-    </div>
+    </details>
     <div class="box"><a class="btn" href="/admin" id="admin" hidden>⚡ ADMIN</a> <button class="btn" id="signOut">SIGN OUT</button></div>
   </div>
 </main>
 
 <div class="more">
-  <a href="https://github.com/Team-Resurgent" target="_blank" rel="noopener">Team Resurgent on GitHub</a>
+  <a href="/discord">Our Discord</a>
   <a href="https://discord.gg/VcdSfajQGK" target="_blank" rel="noopener">Xbox-Scene Discord</a>
+  <a href="https://github.com/Team-Resurgent" target="_blank" rel="noopener">Team Resurgent on GitHub</a>
+  <a href="/terms/">Terms</a>
+  <a href="/privacy/">Privacy</a>
   <a href="/upload/">Team file upload</a>
   <a href="/admin">Admin</a>
 </div>
@@ -214,12 +236,24 @@ async function call(path = '', method = 'GET', body) {
   if (!r.ok) throw new Error(d.message ?? 'Something went wrong');
   return d;
 }
+// sign in, or a new account
+let registration = true, chosen = location.hash === '#new' ? 'signUp' : 'signIn';
+function pick(form) {
+  chosen = registration ? form : 'signIn';
+  for (const f of ['signIn', 'signUp']) $(f).hidden = f !== chosen;
+  $('pick').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.form === chosen));
+}
+$('pick').onclick = e => { const f = e.target.dataset.form; if (f) { pick(f); $(f).username.focus(); } };
+$('showPassword').onchange = e => { $('signUp').password.type = e.target.checked ? 'text' : 'password'; };
+$('signUp').email.oninput = e => { $('microsoft').hidden = !/@(hotmail|outlook|live|msn)\./i.test(e.target.value); };
 async function show() {
   const d = await call().catch(() => null);
   if (!d) { $('sub').textContent = 'Accounts are unavailable right now.'; return; }
   const a = d.account;
   $('out').hidden = !!a; $('in').hidden = !a;
-  $('signUp').hidden = !d.registration; $('closed').hidden = d.registration;
+  registration = d.registration;
+  $('closed').hidden = registration; $('pick').hidden = !registration;
+  if (!a) pick(chosen);
   $('signUp').password.minLength = $('change').password.minLength = d.minPassword;
   $('signUp').password.placeholder = `Password (${d.minPassword} or more)`;
   document.querySelectorAll('.mail').forEach(e => { e.hidden = !d.mail; });
@@ -228,14 +262,24 @@ async function show() {
   $('signUp').email.placeholder = d.emailNeeded ? 'Email' : 'Email (if you like)';
   $('reset').password.minLength = d.minPassword;
   $('title').textContent = a ? a.username : 'ACCOUNT';
+  $('sub').textContent = !a ? 'One account for the store, the maps and the online games' : a.consoles.length ? 'Your Xbox, your apps and your maps' : 'One thing left: link your Xbox';
   if (!a) return;
   $('admin').hidden = !a.staff;
   $('emailBox').hidden = !d.mail && !a.email;
   $('mailAgain').hidden = !d.mail || !a.newEmail;
   $('emailState').innerHTML = [a.email ? `<b class="ok">${esc(a.email)}</b> is confirmed.` : a.newEmail ? '' : 'None yet. Add one, so we can send you a new password if you lose yours.',
     a.newEmail ? `We sent a link to <b>${esc(a.newEmail)}</b>. Open it to confirm that address, and look in spam too.${/@(hotmail|outlook|live|msn)\./i.test(a.newEmail) ? ' <b class="warn">Microsoft will most likely not let it through: if it does not come, put in another address.</b>' : ''}` : ''].filter(Boolean).join('<br>');
+  const p = a.presence;
+  $('discord').hidden = !a.discordOn && !a.discord && !p.on;
+  $('discordLink').hidden = !!a.discord || !a.discordOn;
+  $('orCode').textContent = p.on ? 'Only the roles, without showing what you play?' : 'Link it and our Discord server gives you roles for your Gamerscore.';
+  $('discordConnect').hidden = !p.on || p.connected;
+  $('connectWhy').innerHTML = a.discord ? '<b class="warn">One step left: Discord does not show what you play yet.</b> You are linked, so you have your roles. For the rest, Discord has to ask you once. Use the same Discord account.'
+    : 'Connect it, and Discord shows what you are playing on your Xbox. Our Discord server gives you roles for your Gamerscore, too.';
+  $('connect').textContent = a.discord ? 'SHOW WHAT I PLAY' : 'CONNECT DISCORD';
+  $('discordState').innerHTML = a.discord ? `<div class="line"><span>${esc(a.discord.name)}<br><small>linked ${new Date(a.discord.at).toLocaleDateString()}</small></span><button class="btn" data-discord="1">UNLINK</button></div>${p.connected ? `<label class="small"><input type="checkbox" id="showPlaying" style="width:auto;margin:0 6px 0 0;vertical-align:middle"${p.show ? ' checked' : ''}> Show on Discord what I am playing</label>` : ''}` : '';
   $('maps').innerHTML = a.maps.map(m => `<div class="line"><span><b class="ok">${esc(m.code)}</b> ${esc(m.name)}<br><small>${STATES[m.state] ?? ''} · +${m.up} −${m.down} · ${m.downloads} downloads</small></span>
-    <button class="btn" data-map="${esc(m.code)}">DELETE</button></div>`).join('') || '<p class="small">None yet. Link your Xbox below, then send one in from the game.</p>';
+    <button class="btn" data-map="${esc(m.code)}">DELETE</button></div>`).join('') || '<p class="small">Nothing yet. Made something for the Xbox? Send it in. Maps you send in from a game show up here too.</p>';
   $('consoles').innerHTML = a.consoles.map(c => `<div class="line"><span>${esc(c.name)}<br><small>key <b class="ok">${esc(c.id)}</b> · linked ${new Date(c.createdAt).toLocaleDateString()} · ${c.lastUsedAt ? 'last used ' + new Date(c.lastUsedAt).toLocaleDateString() : 'nothing sent in yet'}</small></span>
     <span class="two"><button class="btn" data-rename="${esc(c.id)}" data-name="${esc(c.name)}">RENAME</button> <button class="btn" data-console="${esc(c.id)}">UNLINK</button></span></div>`).join('');
 }
@@ -250,7 +294,7 @@ function onSubmit(id, fn) {
   });
 }
 onSubmit('signIn', d => call('/login', 'POST', d).then(() => ''));
-onSubmit('signUp', async d => { if (d.password !== d.again) throw new Error('The two passwords differ'); await call('/register', 'POST', d); });
+onSubmit('signUp', async d => { await call('/register', 'POST', d); });
 onSubmit('change', d => call('/password', 'POST', d).then(() => 'Changed. Other devices are signed out.'));
 onSubmit('email', async d => {
   if (!d.email && !confirm('Take your address out? Then we cannot send you a new password.')) return '';
@@ -274,6 +318,7 @@ async function fromMail() {
   const [what, token] = location.hash.slice(1).split('=');
   if (token) history.replaceState(null, '', location.pathname + location.search);
   $('forgotBox').hidden = what !== 'forgot';
+  if (what === 'new') pick('signUp');
   if (what === 'forgot') $('forgot').who.focus();
   if (what === 'reset' && token) { resetToken = token; $('resetBox').hidden = false; $('reset').password.focus(); }
   if (what === 'confirm' && token) {
@@ -284,10 +329,31 @@ async function fromMail() {
 addEventListener('hashchange', fromMail);
 fromMail();
 onSubmit('link', d => call('/link', 'POST', d).then(k => `${k.name} is linked. Your Xbox will say so in a moment.`));
+onSubmit('discordLink', async d => {
+  const { name } = await call('/discord/look', 'POST', d);
+  if (!confirm(`Link the Discord account "${name}" to you? Only say yes if that is yours.`)) return 'Nothing was linked.';
+  await call('/discord', 'POST', d);
+});
+$('connect').onclick = () => call('/discord/connect', 'POST').then(r => { location.href = r.url; }, e => { $('connectSay').textContent = e.message; });
+$('discordState').onchange = e => { if (e.target.id === 'showPlaying') call('/discord/show', 'POST', { show: e.target.checked }).catch(x => alert(x.message)).then(show); };
+// back from Discord
+async function fromDiscord() {
+  const q = new URLSearchParams(location.search), state = q.get('state'), code = q.get('code');
+  if (!state) return;
+  history.replaceState(null, '', location.pathname);
+  // (only Discord's short word for it: anybody can write a sentence into a link)
+  const why = (q.get('error') ?? '').replace(/[^a-z_]/g, '').slice(0, 40);
+  if (!code) return note(why === 'access_denied' ? 'You said no on Discord, so nothing was connected. You can try again at any time.'
+    : why === 'invalid_scope' || why === 'unauthorized_client' || why === 'invalid_request' ? `Discord was not connected, and that is our fault, not yours. Please tell us on our Discord server, with this word: ${why}`
+      : `Discord was not connected.${why ? ` Discord's reason: ${why}.` : ''} Try again in a few minutes.`);
+  await call('/discord/connected', 'POST', { code, state }).then(() => note('Your Discord is connected. Start a game on your Xbox and it shows up there.'), e => note(e.message));
+  await show();
+}
 onSubmit('longKey', async d => { const k = await call('/consoles', 'POST', d); $('key').textContent = k.code; $('newKey').hidden = false; });
 $('signOut').onclick = async () => { await call('/logout', 'POST').catch(() => {}); location.reload(); };
 document.addEventListener('click', async e => {
-  const { map, console: c, rename, name } = e.target.dataset;
+  const { map, console: c, rename, name, discord } = e.target.dataset;
+  if (discord) { if (confirm('Unlink your Discord? Its roles there go too.')) { await call('/discord', 'DELETE').catch(x => alert(x.message)); show(); } return; }
   if (rename) {
     const to = prompt('What to call this Xbox?', name);
     if (to === null) return;
@@ -301,8 +367,8 @@ document.addEventListener('click', async e => {
 });
 // someone who came from another page to sign in goes back there
 const back = new URLSearchParams(location.search).get('next');
-async function goBack() { if (['/submit/', '/players/', '/admin#submissions', '/admin#tsfp'].includes(back) && !$('in').hidden) location.replace(back); }
-show().then(goBack);
+async function goBack() { if (['/submit/', '/players/', '/harbor/', '/admin#submissions', '/admin#tsfp'].includes(back) && !$('in').hidden) location.replace(back); }
+show().then(goBack).then(fromDiscord);
 new MutationObserver(goBack).observe($('in'), { attributes: true });
 </script>
 </body>

@@ -9,7 +9,7 @@ import { requireSafeLine } from '../middleware/adminAuth.js';
 import { Limiter, limitKey } from '../services/Limiter.js';
 import { checkEmail } from '../services/MailService.js';
 
-export default function accountRouter(accounts, auth, tsfp, links, mail) {
+export default function accountRouter(accounts, auth, tsfp, links, mail, discordLinks, presence) {
   const router = Router();
   const codes = new Limiter(15, 15 * 60 * 1000);
   const signUps = new Limiter(3, 24 * 60 * 60 * 1000);
@@ -39,7 +39,7 @@ export default function accountRouter(accounts, auth, tsfp, links, mail) {
     return {
       username: user.displayName, staff: accounts.isStaff(user), role: accounts.view(user).roleName, createdAt: user.createdAt,
       consoles: user.keys.map(({ id, name, createdAt, lastUsedAt }) => ({ id, name, createdAt, lastUsedAt })),
-      maps: tsfp.ofUser(user.id), email: user.email ?? null,
+      maps: tsfp.ofUser(user.id), discordOn: !!discordLinks?.on, discord: discordLinks?.view(user.id) ?? null, presence: presence?.view(user.id) ?? { on: false }, email: user.email ?? null,
       newEmail: user.newEmail && Date.now() < user.newEmail.until ? user.newEmail.address : null,
     };
   }
@@ -150,6 +150,25 @@ export default function accountRouter(accounts, auth, tsfp, links, mail) {
     try { res.status(201).json(links.accept(req.body?.code, req.user)); }
     catch (e) { if (e.status === 404) codes.add(req.user.id); throw e; }
   }));
+  // the code /link shows on Discord: first whose it is, then, when they said yes, it is linked
+  const discord = fn => route((req, res) => {
+    if (!discordLinks) throw new AccountError('There is nothing here', 404);
+    if (codes.full(req.user.id)) throw new AccountError('Too many wrong codes: wait 15 minutes', 429);
+    try { res.json(fn(req)); }
+    catch (e) { if (e.status === 404) codes.add(req.user.id); throw e; }
+  });
+  router.post('/discord/look', signedIn, discord(req => discordLinks.look(req.body?.code)));
+  router.post('/discord', signedIn, discord(req => discordLinks.accept(req.body?.code, req.user)));
+  // or Discord says itself who they are, and we may show what they play
+  const playing = fn => route(async (req, res) => {
+    if (!presence?.on) throw new AccountError('There is nothing here', 404);
+    res.json(await fn(req));
+  });
+  router.post('/discord/connect', signedIn, playing(req => presence.begin(req.user)));
+  router.post('/discord/connected', signedIn, playing(req => presence.finish(req.user, req.body)));
+  router.post('/discord/show', signedIn, playing(req => presence.setShow(req.user.id, req.body?.show === true)));
+  router.delete('/discord', signedIn, route((req, res) => { discordLinks?.forget(req.user.id); res.json({ ok: true }); }));
+
   router.post('/consoles/:id', signedIn, route((req, res) => res.json(accounts.renameKey(req.user, req.params.id, req.body?.name))));
   router.delete('/consoles/:id', signedIn, route((req, res) => { accounts.removeKey(req.user, req.params.id); res.json({ ok: true }); }));
 

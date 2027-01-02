@@ -53,6 +53,18 @@ test('messages: friends only, unread until read, seen by the other', async () =>
   assert.throws(() => messages.text(id.ann, 'bob', 'hey'), { status: 403 });
 });
 
+test('two who write at the same moment: neither message counts as read', async () => {
+  const { messages, id, befriend } = await people('ann', 'bob');
+  befriend('ann', 'bob');
+  const first = messages.text(id.ann, 'bob', 'want to play?');
+  messages.text(id.bob, 'ann', 'on my way');            // bob was not told of ann's yet
+  assert.deepEqual([messages.unread(id.ann), messages.unread(id.bob)], [1, 1]);
+  assert.deepEqual(messages.news(id.bob).map(m => m.text), ['want to play?']);
+  assert.equal(messages.thread(id.ann, 'bob').seen, 0);
+  messages.read(id.bob, 'ann', first.id);
+  assert.deepEqual([messages.unread(id.bob), messages.thread(id.ann, 'bob').seen], [0, first.id]);
+});
+
 test('thirty messages a minute, wherever they come from', async () => {
   const { messages, id, befriend, clock } = await people('ann', 'bob');
   befriend('ann', 'bob');
@@ -148,7 +160,7 @@ test('Gamerscore, how far, and how many have it', async () => {
   Object.assign(q, { matches: 1, awards: { first: 7 } });
   assert.deepEqual(social.scores(), [{ name: 'ann', score: 30, awards: 2 }, { name: 'bob', score: 10, awards: 1 }]);
   const [g] = social.achievements(id.ann), of = k => g.awards.find(a => a.id === k);
-  assert.deepEqual([g.mine, g.points, g.players, of('first').have, of('sharp').have], [30, 260, 2, 100, 50]);
+  assert.deepEqual([g.mine, g.points, g.players, of('first').have, of('sharp').have], [30, 1000, 2, 100, 50]);
   assert.deepEqual([of('hundred').progress, of('tour').progress, of('clean').progress, of('first').progress], [[40, 100], [2, 9], null, undefined]);
   assert.equal(social.achievements()[0].awards[0].progress, undefined);
   social.setSettings(id.ann, { boards: false });
@@ -157,6 +169,11 @@ test('Gamerscore, how far, and how many have it', async () => {
 
 test('every achievement has a picture of ours', () => {
   for (const [g, { awards }] of Object.entries(GAMES)) for (const a of Object.keys(awards)) assert.ok(existsSync(join(repo, 'site/players/icons', g, a + '.svg')), `${g}/${a}`);
+  // a browser draws nothing at all when a tag has the same attribute twice
+  for (const [g, { awards }] of Object.entries(GAMES)) for (const a of Object.keys(awards)) for (const [tag] of readFileSync(join(repo, 'site/players/icons', g, a + '.svg'), 'utf8').matchAll(/<[a-z][^>]*>/gi)) {
+    const names = [...tag.matchAll(/\s([\w:-]+)=/g)].map(m => m[1]);
+    assert.equal(new Set(names).size, names.length, `${g}/${a}: ${tag}`);
+  }
 });
 
 test('a console: hears of messages and events only when it asks, and can answer', async () => {
@@ -231,7 +248,7 @@ test('over the real server: pages, voices, live lines, staff only', async t => {
       assert.match(got.headers.get('cache-control'), /immutable/);
       assert.equal((await boss('/staff/icons/bruteforce/first', Buffer.from('<svg onload="x"/>'), 'image/png')).status, 400);
       assert.equal((await boss('/staff/icons/bruteforce/constructor', picture, 'image/png')).status, 404);
-      assert.equal((await (await boss('/staff/icons/reset', { game: 'bruteforce', award: 'first' })).json()).icon, '/players/icons/bruteforce/first.svg');
+      assert.equal((await (await boss('/staff/icons/reset', { game: 'bruteforce', award: 'first' })).json()).icon.split('?')[0], '/players/icons/bruteforce/first.svg');
       assert.deepEqual(await (await boss('/staff/reports', { id, remove: true })).json(), []);
     });
     const e = await (await ann('/events', { title: 'Tonight', game: 'timesplitters', at: Date.now() + HOUR, minutes: 60, who: 'all' })).json();
